@@ -79,6 +79,13 @@ Save the configuration file to immediately apply the changes.
 
 IMPORTANT - don't forget to disable logging (e.g. `Enabled = False`) when you are done with it, as it consumes extra resources to log information; especially if you are using the Debug log level!
 
+# Enable / Disable Logging
+
+Edit the `/config/smartinspect.cfg` file and change the `Enabled` setting:
+- specify `Enabled = True` to enable logging, or `Enabled = False` to disable logging.
+- save your changes to the file.
+- you DO NOT need to restart Home Assistant.  
+
 # More Information
 
 Check out the following links for more information on SmartInspect.
