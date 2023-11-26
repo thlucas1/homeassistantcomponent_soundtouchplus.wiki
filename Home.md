@@ -1,1 +1,3 @@
-Welcome to the homeassistantcomponent_soundtouchplus wiki!
+Welcome to the Home Assistant SoundTouchPlus custom integration wiki!
+
+
