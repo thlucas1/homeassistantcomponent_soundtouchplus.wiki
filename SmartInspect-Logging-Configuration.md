@@ -13,6 +13,8 @@ An SI Console Viewer can be downloaded from the <a href="https://code-partners.c
 
 As of this writing, the SI Console Viewers can only be installed on a Windows OS computer running on your network.  You can then add a `Connection =` to your configuration file to route logging activity to the IP address of the machine running the SI Console viewer.  To be clear, the Si Console Viewer can only run on Windows OS, but integrations (or applications) using the SmartInspect logger package can run on any OS platform (e.g. Windows, Unix, Linux, MacOS, etc) that supports Python3 and the SmartInspectPython package.  
 
+The SI Console Viewer communicates on port 4228, so you may need to add a firewall rule (or allow inbound activity) to the machine the Console Viewer is running on.
+
 Here is an example of an SI Console and what it captures:
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/62161e5c-a299-4ae6-9189-a1c08dd6b188)
 
