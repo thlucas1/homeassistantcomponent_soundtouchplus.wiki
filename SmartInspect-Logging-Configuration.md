@@ -1,3 +1,4 @@
+# Overview
 The SmartInspectPython package (installed with this integration) can be used to easily debug the integration; furthermore, you can see the logged events as they happen if you have the SmartInspect Redistributable Console application installed.
 
 SmartInspect logging is controlled for the integration by creating a configuration file (e.g. `smartinspect.cfg`) in the Home Assistant `config` folder.  The file contains the logging level (e.g. Debug, Verbose, Message, Warning, Error), the type of connection to log to (e.g. a local file, another computer on the network running the SI Console, both, etc), as well as session-specific colors and logging levels.  See the example below for a sample configuration file.
@@ -5,6 +6,13 @@ SmartInspect logging is controlled for the integration by creating a configurati
 SmartInspect logging support can be turned on and off without changing code or restarting Home Assistant.
 
 SmartInspect logging CANNOT log data from other applications or Home Assistant base code.  The information logged by the integration is controlled by lines of code embedded in the integration source code.  It's the same thing as using a standard Python logger - it won't log anything unless you tell it to via coding.
+
+# SmartInspect Redistributable Console
+
+The SI Redistributable Console can be installed on a Windows OS computer running on your network.  You can then add a connection to your `smartinspect.cfg` file to route logging activity to the console viewer to the SI Console machine.  This could be on the same machine, or it could be different machines.  The SI Console can accept connections from multiple machines, so you can capture logging information from many sources simultaneously.
+
+Here is an example of an SI Console and what it captures:
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/62161e5c-a299-4ae6-9189-a1c08dd6b188)
 
 Click on the topics below to expand the section and reveal more information.  
 
