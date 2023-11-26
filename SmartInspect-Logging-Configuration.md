@@ -71,20 +71,20 @@ Session.bosesoundtouchapi.soundtouchdiscovery.ColorBG = 0xFBD340
 Session.bosesoundtouchapi.websockets.soundtouchwebsocket.ColorBG = 0xFBD340
 ```
 
-The settings (as listed above) tell SmartInspect to route all logging activity to an SI Console viewer that is running on a Windows OS machine IP address of 192.168.1.1.  Tracing is enabled (e.g. `Enabled = True`) with a verbose logging level (e.g. `Level = Verbose`).
+The settings (as listed above) tell SmartInspect to route all logging activity to an SI Console viewer that is running on a Windows OS machine IP address of 192.168.1.1.  Tracing is enabled (e.g. `Enabled=True`) with a verbose logging level (e.g. `Level=Verbose`).
 
 If you prefer not to log packets over the network, then adjust the `Connection =` setting by commenting out (semi-colon ';' in position 1) the option you don't want and uncommenting the one you DO want.  I have included several commented `Connection =` options to route log data to various types of connections, including encrypted files.
 
-SmartInspect Logging support can be turned on and off for the integration without restarting Home Assistant.  Just set `Enabled = True` or `Enabled = False` and save the file.  The SmartInspect logger will detect the change, and reload the configuration to enable or disable logging immediately.
+SmartInspect Logging support can be turned on and off for the integration without restarting Home Assistant.  Just set `Enabled=True` or `Enabled=False` and save the file.  The SmartInspect logger will detect the change, and reload the configuration to enable or disable logging immediately.
 
 Save the configuration file to immediately apply the changes.
 
-IMPORTANT - don't forget to disable logging (e.g. `Enabled = False`) when you are done with it, as it consumes extra resources to log information; especially if you are using the Debug log level!
+IMPORTANT - don't forget to disable logging (e.g. `Enabled=False`) when you are done with it, as it consumes extra resources to log information; especially if you are using the Debug log level!
 
 # Enable / Disable Logging
 
 Edit the `/config/smartinspect.cfg` file and change the `Enabled` setting:
-- specify `Enabled = True` to enable logging, or `Enabled = False` to disable logging.
+- specify `Enabled=True` to enable logging, or `Enabled=False` to disable logging.
 - save your changes to the file.
 - you DO NOT need to restart Home Assistant.  
 
