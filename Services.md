@@ -110,6 +110,32 @@ Play Text-To-Speech notification on a SoundTouch device.  Note that this is limi
 
 The default service to use is Google Translate, with an american translation language.
 
+There are models of Bose SoundTouch speakers that do not support notifications. Only the 
+Bose SoundTouch 10, 20, and 30 in the III series support notifications, as far as I know.
+I could not get this to work on my SoundTouch 300, but it did work on my ST 10.
+
+The notification message is played at the level specified by the volume_level argument.
+Specify a volume_level of zero to play the notification at the current volume level.
+The volume level is restored to the level it was before the notification message was 
+played after the notification is complete; e.g. if you made changes to the volume while
+the notification is playing then they are changed back to the volume level that was in
+effect prior to playing the notification.  The SoundTouch device automatically takes 
+care of the volume level switching; there are no calls in the method to change the 
+volume or currently playing content status.  The SoundTouch device also limits the
+volume range between 10 (min) and 70 (max); this is a Bose limitation, and is not
+imposed by this API.
+
+The currently playing content (if any) is paused while the notification message
+content is played, and then resumed once the notification ends.
+
+If the device is the master controller of a zone, then the notification message will 
+be played on all devices that are members of the zone.
+
+A small delay can be inserted at the start of the message by prefixing the message
+argument value with "a.".  Example: "a.This is a test message".  It's not a perfect
+solution, but works for me since my SoundTouch speaker takes a second or two to switch
+into active mode, and the first second of the played message is lost.
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - entity_id - Entity ID of the SoundTouch device to play the message.
@@ -122,29 +148,27 @@ default: `http://translate.google.com/translate_tts?ie=UTF-8&tl=EN&client=tw-ob&
 - volume_level - (optional) The temporary volume level that will be used when the message is played.  Specify a value of zero to play at the current volume.  Default is zero, range is 0 to 100.
 - app_key - (optional) Bose Developer API application key; if omitted, defaults to a pre-defined App Developer Key.
 
-#### Example YAML - English Voice
+#### Example YAML
 ```
+# play message using default english voice.
 service: soundtouchplus.play_tts
 data:
   entity_id: media_player.soundtouch_livingroom
-  message: Hello World
+  message: Hello World, How are you today?
   volume_level: 50
-  ```
-#### Example YAML - Dutch Voice
 ```
+```
+# play message using dutch voice.
 service: soundtouchplus.play_tts
 data:
   entity_id: media_player.soundtouch_livingroom
-  message: Hello World
-  artist: TTS Notification
-  album: Google TTS
-  track: Hello World
+  message: Hello World, How are you today?
   tts_url: >-
     http://translate.google.com/translate_tts?ie=UTF-8&tl=DE&client=tw-ob&q={saytext}
   volume_level: 50
-  ```
-#### Example YAML - Custom Status Messages
 ```
+```
+# play message using custom status messages.
 service: soundtouchplus.play_tts
 data:
   entity_id: media_player.soundtouch_livingroom
@@ -170,8 +194,9 @@ All parameters are required unless otherwise noted.
 - app_key - (optional) Bose Developer API application key; if omitted, defaults to a pre-defined App Developer Key.
 - get_metadata_from_url_file - (optional) If True, the artist, album, and song title metadata details will be retrieved from the ID3 header of the url content (if available); otherwise, False to use the artist, album, and song title arguments specified.
 
-#### Example YAML - Play HTTPS URL
+#### Example YAML
 ```
+# play the given https url at the current volume level.
 service: soundtouchplus.play_url
 data:
   entity_id: media_player.soundtouch_livingroom
@@ -181,9 +206,9 @@ data:
   album: MP3 Test Data
   track: Free_Test_Data_1MB_MP3
   volume_level: 0
-  ```
-#### Example YAML - Play HTTP URL
 ```
+```
+# play the given http url at the current volume level.
 service: soundtouchplus.play_url
 data:
   entity_id: media_player.soundtouch_livingroom
@@ -193,9 +218,9 @@ data:
   album: Movements Album
   track: Piano Sonata in D major
   volume_level: 0
-  ```
-#### Example YAML - Play HTTP URL with embedded MetaData
 ```
+```
+# play the given url, retrieving metadata (artist,album,track) from the url content.
 service: soundtouchplus.play_url
 data:
   entity_id: media_player.soundtouch_livingroom
@@ -203,4 +228,194 @@ data:
     http://homeassistant.local:8123/media/local/06%20Flawless.mp3?authSig=xxxx
   volume_level: 0
   get_metadata_from_url_file: true
-  ```
+```
+
+
+# Service: Get Preset List
+Retrieves the list of presets defined to the device.  
+The returned list is sorted by `@id` ascending.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device whose preset list will be retrieved.
+
+#### Example YAML
+```
+service: soundtouchplus.preset_list
+data:
+  entity_id: media_player.soundtouch_livingroom
+```
+
+#### Example Response
+```
+presets:
+  preset:
+    - "@id": "1"
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s33828
+        "@isPresetable": "true"
+        itemName: K-LOVE Radio
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
+    - "@id": "2"
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s309606
+        "@isPresetable": "true"
+        itemName: K-LOVE 2000s
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000
+    - "@id": "6"
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s320961
+        "@isPresetable": "true"
+        itemName: K-LOVE Birthday Blend
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000
+```
+
+
+# Service: Get Recent List
+Retrieves the list of recently played items defined to the device.  
+The returned list is sorted by `@createdOn` date descending.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device whose recently played list will be retrieved.
+
+#### Example YAML
+```
+service: soundtouchplus.recent_list
+data:
+  entity_id: media_player.soundtouch_livingroom
+```
+
+#### Example Response
+```
+recents:
+  recent:
+    - "@id": "2482521126"
+      "@createdOn": "1700942079"
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s309605
+        "@isPresetable": "true"
+        itemName: My Copy K-Love 90s
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000
+    - "@id": "2482862902"
+      "@createdOn": "1700941687"
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s33828
+        "@isPresetable": "true"
+        itemName: K-LOVE Radio
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
+    - "@id": "2488101313"
+      "@createdOn": "1700619022"
+      ContentItem:
+        "@source": STORED_MUSIC
+        "@location": 7_91f120c3
+        "@sourceAccount": d09708a1-5953-44bc-a413-7d516e04b819/0
+        "@isPresetable": "true"
+        itemName: A Fabulous Fifties Christmas - Great Holiday Hits
+```
+
+
+# Service: Remote Keypress
+Simulates the press and release of a key on the SoundTouch device remote control.
+
+Note that some keys on the SoundTouch remote control are not sent to the SoundTouch device, and therefore are not supported by this service.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device to be controlled.
+- key_id - SoundTouch remote control key identifier. 
+
+#### Example YAML
+```
+# press and release the mute button.
+service: soundtouchplus.remote_keypress
+data:
+  entity_id: media_player.soundtouch_10
+  key_id: MUTE
+```
+```
+# press and release the power button.
+service: soundtouchplus.remote_keypress
+data:
+  entity_id: media_player.soundtouch_10
+  key_id: POWER
+```
+```
+# press and release the preset 2 button.
+service: soundtouchplus.remote_keypress
+data:
+  entity_id: media_player.soundtouch_10
+  key_id: PRESET_2
+```
+
+
+# Service: Snapshot Restore
+Restore SoundTouch device settings from a snapshot.
+
+Restores selected portions of the configuration from a snapshot that was previously taken with the `Snapshot Store` service.
+
+The following settings will be restored from the snapshot:
+- nowPlaying - playing content.  
+- volume - volume level and mute status.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device whose settings will be restored from a snapshot.
+- restore_volume - Indicates if the volume also needs to be restored (True, default) or not (False).
+
+#### Example YAML
+```
+# restore snapshot data, including volume level.
+service: soundtouchplus.snapshot_restore
+data:
+  entity_id: media_player.soundtouch_livingroom
+  restore_volume: true
+```
+```
+# restore snapshot data; do not restore volume level.
+service: soundtouchplus.snapshot_restore
+data:
+  entity_id: media_player.soundtouch_livingroom
+  restore_volume: false
+```
+
+
+# Service: Snapshot Restore
+Store SoundTouch device settings to a snapshot.
+
+Stores selected portions of the configuration so that they can be easily restored with the `Restore Snapshot` service.
+
+The following settings will be stored in the snapshot:
+- nowPlaying - playing content.  
+- volume - volume level and mute status.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device whose settings will be stored to a snapshot.
+
+#### Example YAML
+```
+# store snapshot data.
+service: soundtouchplus.snapshot_store
+data:
+  entity_id: media_player.soundtouch_livingroom
+```
