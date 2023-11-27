@@ -115,8 +115,8 @@ All parameters are required unless otherwise noted.
 - artist - (optional) The message text that will appear in the NowPlaying Artist node; if omitted, default is "TTS Notification".
 - album - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Google TTS".
 - track - (optional) The message text that will appear in the NowPlaying Track node; if omitted, default is the message value.
-- tts_url - (optional) The Text-To-Speech url used to translate the message.  The value should contain a "{saytext}" format parameter, that will be used to insert the encoded message text.
-example: "http://translate.google.com/translate_tts?ie=UTF-8&tl=EN&client=tw-ob&q={saytext}"
+- tts_url - (optional) The Text-To-Speech url used to translate the message.  The value should contain a "{saytext}" format parameter, that will be used to insert the encoded message text.  
+example: `http://translate.google.com/translate_tts?ie=UTF-8&tl=EN&client=tw-ob&q={saytext}``
 - volume_level - (optional) The temporary volume level that will be used when the message is played.  Specify a value of zero to play at the current volume.  Default is zero, range is 0 to 100.
 - app_key - (optional) Bose Developer API application key; if omitted, defaults to a pre-defined App Developer Key.
 
