@@ -108,6 +108,8 @@ data:
 # Service: Play TTS Message
 Play Text-To-Speech notification on a SoundTouch device.  Note that this is limited to ST-10,20,30 devices, as Bose ST-300 does not support notifications (AFAIK).
 
+The default service to use is Google Translate, with an american translation language.
+
 #### Parameters
 All parameters are required unless otherwise noted.
 - entity_id - Entity ID of the SoundTouch device to play the message.
@@ -116,11 +118,19 @@ All parameters are required unless otherwise noted.
 - album - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Google TTS".
 - track - (optional) The message text that will appear in the NowPlaying Track node; if omitted, default is the message value.
 - tts_url - (optional) The Text-To-Speech url used to translate the message.  The value should contain a "{saytext}" format parameter, that will be used to insert the encoded message text.  
-example: `http://translate.google.com/translate_tts?ie=UTF-8&tl=EN&client=tw-ob&q={saytext}``
+default: `http://translate.google.com/translate_tts?ie=UTF-8&tl=EN&client=tw-ob&q={saytext}``
 - volume_level - (optional) The temporary volume level that will be used when the message is played.  Specify a value of zero to play at the current volume.  Default is zero, range is 0 to 100.
 - app_key - (optional) Bose Developer API application key; if omitted, defaults to a pre-defined App Developer Key.
 
-#### Example YAML
+#### Example YAML - English Voice
+```
+service: soundtouchplus.play_tts
+data:
+  entity_id: media_player.soundtouch_livingroom
+  message: Hello World
+  volume_level: 50
+  ```
+#### Example YAML - Dutch Voice
 ```
 service: soundtouchplus.play_tts
 data:
@@ -130,7 +140,67 @@ data:
   album: Google TTS
   track: Hello World
   tts_url: >-
-    http://translate.google.com/translate_tts?ie=UTF-8&tl=EN&client=tw-ob&q={saytext}
+    http://translate.google.com/translate_tts?ie=UTF-8&tl=DE&client=tw-ob&q={saytext}
   volume_level: 50
-  app_key: abcdefghijklmnopqrstuvwxyz
+  ```
+#### Example YAML - Custom Status Messages
+```
+service: soundtouchplus.play_tts
+data:
+  entity_id: media_player.soundtouch_livingroom
+  message: There is someone at the front door.
+  artist: Camera Alert
+  album: Motion Detected
+  track: Front Door
+  volume_level: 75
+  ```
+
+
+# Service: Play URL Media
+Play media content from a URL on a SoundTouch device.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device to play the media.
+- url - The url to play; value must start with http or https.
+- artist - (optional) The message text that will appear in the NowPlaying Artist node; if omitted, default is "Unknown Artist".
+- album - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Unknown Album".
+- track - (optional) The message text that will appear in the NowPlaying Track node; if omitted, default is "Unknown Track".
+- volume_level - (optional) The temporary volume level that will be used when the media is played.  Specify a value of zero to play at the current volume.  Default is zero, range is 0 - 100.
+- app_key - (optional) Bose Developer API application key; if omitted, defaults to a pre-defined App Developer Key.
+- get_metadata_from_url_file - (optional) If True, the artist, album, and song title metadata details will be retrieved from the ID3 header of the url content (if available); otherwise, False to use the artist, album, and song title arguments specified.
+
+#### Example YAML - Play HTTPS URL
+```
+service: soundtouchplus.play_url
+data:
+  entity_id: media_player.soundtouch_livingroom
+  url: >-
+    https://freetestdata.com/wp-content/uploads/2021/09/Free_Test_Data_1MB_MP3.mp3
+  artist: FreeTestData.com
+  album: MP3 Test Data
+  track: Free_Test_Data_1MB_MP3
+  volume_level: 0
+  ```
+#### Example YAML - Play HTTP URL
+```
+service: soundtouchplus.play_url
+data:
+  entity_id: media_player.soundtouch_livingroom
+  url: >-
+    http://www.hyperion-records.co.uk/audiotest/14%20Clementi%20Piano%20Sonata%20in%20D%20major,%20Op%2025%20No%206%20-%20Movement%202%20Un%20poco%20andante.MP3
+  artist: Clementi
+  album: Movements Album
+  track: Piano Sonata in D major
+  volume_level: 0
+  ```
+#### Example YAML - Play HTTP URL with embedded MetaData
+```
+service: soundtouchplus.play_url
+data:
+  entity_id: media_player.soundtouch_livingroom
+  url: >-
+    http://homeassistant.local:8123/media/local/06%20Flawless.mp3?authSig=xxxx
+  volume_level: 0
+  get_metadata_from_url_file: true
   ```
