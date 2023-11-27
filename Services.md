@@ -65,9 +65,15 @@ Command Output (ST-300 SoundBar with Wireless Subwoofer):
 ```
 
 # Service: Adjust Audio Tone Levels
-This service adjusts the Bass and Treble values for SoundTouch devices that support the `audiotonecontrols` feature.
+This service adjusts the Bass and Treble values for SoundTouch devices that support the `/audiotonecontrols` feature.  This allows both the bass and treble values to be adjusted.
 
-## Example YAML
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device whose audio tone levels will be adjusted.
+- bass_level - The bass level to set; range is -100 to +100.
+- treble_level - The treble level to set; range is -100 to +100.
+
+#### Example YAML
 ```
 service: soundtouchplus.audio_tone_levels
 data:
@@ -75,36 +81,3 @@ data:
   bass_level: 50
   treble_level: 50
 ```
-
-  fields:
-    entity_id:
-      name: Entity ID
-      description: Entity ID of the SoundTouch device whose audio tone levels will be adjusted.
-      example: "media_player.soundtouch_livingroom"
-      required: true
-      selector:
-        entity:
-          integration: soundtouchplus
-          domain: media_player
-    bass_level:
-      name: Bass Level
-      description: The bass level to set.
-      example: 50
-      required: true
-      selector:
-        number:
-          min: -100
-          max: 100
-          step: 25
-          mode: slider
-    treble_level:
-      name: Treble Level
-      description: The treble level to set.
-      example: 50
-      required: true
-      selector:
-        number:
-          min: -100
-          max: 100
-          step: 25
-          mode: slider
