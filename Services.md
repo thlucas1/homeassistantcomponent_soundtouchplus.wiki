@@ -399,7 +399,7 @@ data:
 ```
 
 
-# Service: Snapshot Restore
+# Service: Snapshot Store
 Store SoundTouch device settings to a snapshot.
 
 Stores selected portions of the configuration so that they can be easily restored with the `Restore Snapshot` service.
