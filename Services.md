@@ -1,17 +1,17 @@
 # Introduction
 
-Each SoundTouch device hosts a webservices API, which responds to standard http GET and PUT requests on port 8090 of the IPv4 address assigned to the device.  In our examples below, the IPv4 address of the ST-10 device is `192.168.0.10` and the ST-300 device is 192.168.0.30; change the IPv4 address of any example commands to your environment specifics when issuing these commands in your environment.
+Each SoundTouch device hosts a webservices API, which responds to standard http GET and PUT requests on port 8090 of the IPv4 address assigned to the device.  In our examples below, the IPv4 address of the ST-10 device is `192.168.0.10` and the ST-300 device is `192.168.0.30`; change the IPv4 address of any example commands to your environment specifics when issuing these commands in your environment.
 
 SoundTouch devices can support different features between devices; which features a device supports can be determined by querying the `/capabilities` and `/supportedURLs` webservice API's.  The output of these service calls will determine if the device that was queried supports a given feature or not.
 
 The following shows the webservices API command output generated from two different SoundTouch devices, an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer.  Notice the differences in the `<capability name=...` items, as well as the `<networkConfig>` child nodes.
 
-Command: 
+Command (ST-10 Bookshelf Speaker): 
 ```
-http://192.168.1.1/capabilities
+http://192.168.0.10/capabilities
 ```
 
-Command Output (ST-10 Bookshelf Speaker):
+Command Output:
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <capabilities deviceID="123456789010">
@@ -34,7 +34,13 @@ Command Output (ST-10 Bookshelf Speaker):
     <disablePowerSaving>true</disablePowerSaving>
 </capabilities>
 ```
-Command Output (ST-300 SoundBar with Wireless Subwoofer):
+
+Command (ST-300 SoundBar with Wireless Subwoofer): 
+```
+http://192.168.0.30/capabilities
+```
+
+Command Output:
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <capabilities deviceID="123456789300">
