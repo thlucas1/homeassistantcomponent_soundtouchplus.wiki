@@ -64,8 +64,9 @@ Command Output (ST-300 SoundBar with Wireless Subwoofer):
 </capabilities>
 ```
 
+
 # Service: Adjust Audio Tone Levels
-This service adjusts the Bass and Treble values for SoundTouch devices that support the `/audiotonecontrols` feature.  This allows both the bass and treble values to be adjusted.
+Adjusts the Bass and Treble values for SoundTouch devices that support the `/audioproducttonecontrols` feature.  This allows both the bass and treble values to be adjusted.
 
 #### Parameters
 All parameters are required unless otherwise noted.
@@ -80,4 +81,25 @@ data:
   entity_id: media_player.soundtouch_livingroom
   bass_level: 50
   treble_level: 50
+```
+
+
+# Service: Play Handoff
+Handoff playing source from one SoundTouch device to another.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id_from - Entity ID of the SoundTouch device that is currently playing.
+- entity_id_to - Entity ID of the SoundTouch device that needs to play what the 'from' device is currently playing.
+- restore_volume - True to handoff the FROM device volume level to the TO device; False (default) to leave the TO device volume level as-is.
+- snapshot_only - True to only handoff the snapshot and not trigger the restore and power off; False (default) to handoff the snapshot, restore it, and power off the FROM device.
+
+#### Example YAML
+```
+service: soundtouchplus.play_handoff
+data:
+  entity_id_from: media_player.soundtouch_livingroom
+  entity_id_to: media_player.soundtouch_bedroom
+  restore_volume: true
+  snapshot_only: true
 ```
