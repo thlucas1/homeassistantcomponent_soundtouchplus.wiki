@@ -7,7 +7,18 @@ Once you have your static IPv4 addresses defined for your speakers, it's very si
 192.168.1.130 = ST-300 Wired SoundBar Speaker with SubWoofer  
 192.168.1.131 = ST-10 Wireless Speaker  
 ```
-You can then make requests to a device's services at the assigned IPv4 address on port 8090.  The rest of this document describes the various services provided by a SoundTouch device.
+You can then make requests to a device's services at the assigned IPv4 address on port 8090, like so:
+
+_Figure 1 - Request Syntax, `/info` Service, ST-300_
+```
+http://192.168.1.130:8090/info
+```
+_Figure 2 - Request Syntax, `/info` Service, ST-10_
+```
+http://192.168.1.131:8090/info
+```
+
+The rest of this document describes the various services provided by the SoundTouch device WebServices API.
 
 # Information
 
@@ -185,7 +196,7 @@ _Figure 1b - Response Output, ST-300 SoundBar Speaker_
 
 # Now Playing Status
 
-The `/nowPlaying` service will return all information about the currently playing media.  This includes the source (e.g. "TUNEIN", "LOCAL_MEDIA", etc), location of the content, a descriptive name, covert art url, artist, album, track, if the item is a favorite or not, repeat settings, shuffle settings, and more.
+The `/nowPlaying` service returns information about the currently playing media.  This includes the source (e.g. "TUNEIN", "LOCAL_MEDIA", etc), location of the content, a descriptive name, covert art url, artist, album, track, if the item is a favorite or not, repeat settings, shuffle settings, and more.
 
 The information returned is identical regardless of the device, as it is a feature that is supported by all SoundTouch devices.
 
