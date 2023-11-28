@@ -26,11 +26,11 @@ The `/info` service returns basic information that is common to all SoundTouch d
 
 The following shows the request and response for this service for two different SoundTouch devices: an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer.  Notice that the ST-300 speaker information response contained more output than the ST-10 speaker information response.  It's because the ST-300 has more capabilities than the ST-10: it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc. 
 
-_Figure 1 - Request Syntax, `/info` Service_
+_Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/info
 ```
-_Figure 1a - Response Output, ST-10 Speaker_
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <info deviceID="9070658C9D4A">
@@ -65,7 +65,7 @@ _Figure 1a - Response Output, ST-10 Speaker_
     <regionCode>US</regionCode>
 </info>
 ```
-_Figure 1b - Response Output, ST-300 SoundBar Speaker_
+_Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <info deviceID="E8EB11B9B723">
@@ -137,11 +137,11 @@ The `/capabilities` service returns information about what capabilities (or feat
 
 The following shows the request and response for this service for two different SoundTouch devices: an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer.  Notice the differences in the response `<capability name=...` items, and the `<networkConfig>` child nodes.  The ST-300 has more capabilities than the ST-10, as it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc; the ST-10 does not have these features.
 
-_Figure 1 - Request Syntax, `/capabilities` Service_
+_Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/capabilities
 ```
-_Figure 1a - Response Output, ST-10 Speaker_
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <capabilities deviceID="9070658C9D4A">
@@ -164,7 +164,7 @@ _Figure 1a - Response Output, ST-10 Speaker_
     <disablePowerSaving>true</disablePowerSaving>
 </capabilities>
 ```
-_Figure 1b - Response Output, ST-300 SoundBar Speaker_
+_Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <capabilities deviceID="E8EB11B9B723">
@@ -202,14 +202,13 @@ The information returned is identical regardless of the device, as it is a featu
 
 The information returned can vary slightly based upon the source of the media.  For example, the `sourceAccount` value is not required for "TUNEIN" content, but is required for "SPOTIFY" content.
 
-The following shows the request and response for this service, with response output obtained while various sources were playing.
+The following shows the request for this service, with service responses obtained while various sources were playing.
 
-_Figure 1 - /nowPlaying Request Syntax_
+_Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/nowPlaying
 ```
-
-_Figure 2 - /nowPlaying Response, Radio Station (TUNEIN)_
+_Figure 1a - Service Response, Radio Station (TUNEIN)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <nowPlaying deviceID="9070658C9D4A" source="TUNEIN" sourceAccount="">
@@ -228,8 +227,7 @@ _Figure 2 - /nowPlaying Response, Radio Station (TUNEIN)_
     <isFavorite />
 </nowPlaying>
 ```
-
-_Figure 3 - /nowPlaying Response, Music Library on Local Computer (LOCAL\_MEDIA)_
+_Figure 1b - Service Response, Music Library on Local Computer (LOCAL\_MEDIA)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <nowPlaying deviceID="9070658C9D4A" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2">
@@ -253,7 +251,7 @@ _Figure 3 - /nowPlaying Response, Music Library on Local Computer (LOCAL\_MEDIA)
     <trackID>2579</trackID>
 </nowPlaying>
 ```
-_Figure 4 - /nowPlaying Response, Music Library on NAS (STORED\_MUSIC)_
+_Figure 1c - Service Response, Music Library on NAS (STORED\_MUSIC)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <nowPlaying deviceID="9070658C9D4A" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
