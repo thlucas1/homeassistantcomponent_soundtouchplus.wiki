@@ -201,7 +201,7 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 
 # List Media Servers
 
-The `/listMediaServers` service returns information about what UPnP (DLNA) media servers are detected by the device.  The devices returned should also have corresponding sourceAccount values in the `/sources` list.
+The `/listMediaServers` service returns information about what UPnP (DLNA) media servers are detected by the device.  The devices returned should also have corresponding sourceAccount values in the [`/sources`](#sources) list.
 
 _Figure 1 - Service Request_
 ```
