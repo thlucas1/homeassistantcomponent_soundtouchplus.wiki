@@ -10,7 +10,7 @@ Once you have your static IPv4 addresses defined for your speakers, it's very si
 192.168.1.131 = ST-10 Wireless Speaker  
 ```
 You can then browse to the IPv4 address of each speaker to view the details:  
-_ST-10 Wireless Speaker Information_
+_Figure 1 - ST-10 Wireless Speaker Information_
 ```
 http://192.168.1.131:8090/info
 ```
@@ -48,7 +48,7 @@ http://192.168.1.131:8090/info
     <regionCode>US</regionCode>
 </info>
 ```
-_ST-300 Wired SoundBar Speaker with SubWoofer Information_
+_Figure 2 - ST-300 Wired SoundBar Speaker with SubWoofer Information_
 ```
 http://192.168.1.130:8090/info
 ```
@@ -123,9 +123,9 @@ Did you notice that the ST-300 speaker information details contained much more i
 
 SoundTouch devices can support different features between devices; which features a device supports can be determined by querying the `/capabilities` and `/supportedURLs` webservice API endpoints. The output of these service calls will determine if the device that was queried supports a given feature or not.
 
-The following shows the webservices API command output generated from two different SoundTouch devices, an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer. Notice the differences in the <capability name=... items, as well as the <networkConfig> child nodes.
+The following shows the webservices API command output generated from two different SoundTouch devices, an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer. Notice the differences in the `<capability name=...` items, as well as the `<networkConfig>` child nodes.
 
-_ST-10 Wireless Speaker Capabilities_
+_Figure 1 - ST-10 Wireless Speaker Capabilities_
 ```
 http://192.168.1.131:8090/capabilities
 ```
@@ -151,7 +151,7 @@ http://192.168.1.131:8090/capabilities
     <disablePowerSaving>true</disablePowerSaving>
 </capabilities>
 ```
-_ST-300 Wired SoundBar Speaker with SubWoofer Capabilities_
+_Figure 2 - ST-300 Wired SoundBar Speaker with SubWoofer Capabilities_
 ```
 http://192.168.1.131:8090/capabilities
 ```
