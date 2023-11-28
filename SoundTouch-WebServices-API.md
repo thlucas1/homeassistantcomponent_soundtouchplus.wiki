@@ -1,4 +1,6 @@
-Each SoundTouch device hosts a webservices API, which responds to standard http GET and POST requests on port 8090 of the IPv4 address assigned to the device.  The webservices API can be accessed using a standard browser (e.g. Chrome, Edge, FireFox, etc) for endpoints that retrieve data, or via advanced utilities (e.g. PostMan, curl, etc) for endpoints that allow settings to be updated via POST methods.
+Each SoundTouch device hosts a webservices API, which responds to standard http GET and POST requests on port 8090 of the IPv4 address assigned to the device.  The webservices API can be accessed using a standard browser (e.g. Chrome, Edge, FireFox, etc) for services that retrieve data, or via advanced utilities (e.g. PostMan, curl, etc) for services that allow settings to be updated via POST methods.
+
+IMPORTANT - Service names are CaSe-SeNsItIvE!
 
 If you have not done so, it would be best to assign ALL of your SoundTouch speakers their own static IPv4 address.  This makes it much easier to diagnose problems in the future, as well as avoids confusion on what IPv4 address is assigned to which device.  Some applications may require static addresses as well (e.g. Home Assistant, etc).  Refer to you router documentation on how to configure static IPv4 addresses for attached devices - it usually involves knowing the MAC address of your device, and what IPv4 address you want to assign to it.
 
@@ -270,4 +272,36 @@ _Figure 1c - Service Response, Music Library on NAS (STORED\_MUSIC)_
     <repeatSetting>REPEAT_OFF</repeatSetting>
     <skipPreviousEnabled />
 </nowPlaying>
+```
+
+# Sources
+
+The `/sources` service returns information about what sources the device supports.  The response to this request will determine if the device is capable of supporting a given feature or not.
+
+The following shows the request and response for this service for two different SoundTouch devices: an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer.  Notice the differences in the response `<capability name=...` items, and the `<networkConfig>` child nodes.  The ST-300 has more capabilities than the ST-10, as it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc; the ST-10 does not have these features.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/sources
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<sources deviceID="9070658C9D4A">
+    <sourceItem source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="false">AirPlay2DefaultUserName</sourceItem>
+    <sourceItem source="AUX" sourceAccount="AUX" status="READY" isLocal="true" multiroomallowed="true">AUX IN</sourceItem>
+    <sourceItem source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" status="READY" isLocal="false" multiroomallowed="true">My Local Music</sourceItem>
+    <sourceItem source="BLUETOOTH" status="UNAVAILABLE" isLocal="true" multiroomallowed="true" />
+    <sourceItem source="NOTIFICATION" status="UNAVAILABLE" isLocal="false" multiroomallowed="true" />
+    <sourceItem source="SPOTIFY" sourceAccount="SpotifyConnectUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">SpotifyConnectUserName</sourceItem>
+    <sourceItem source="SPOTIFY" sourceAccount="SpotifyAlexaUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">SpotifyAlexaUserName</sourceItem>
+    <sourceItem source="QPLAY" sourceAccount="QPlay1UserName" status="UNAVAILABLE" isLocal="true" multiroomallowed="true">QPlay1UserName</sourceItem>
+    <sourceItem source="QPLAY" sourceAccount="QPlay2UserName" status="UNAVAILABLE" isLocal="true" multiroomallowed="true">QPlay2UserName</sourceItem>
+    <sourceItem source="UPNP" sourceAccount="UPnPUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">UPnPUserName</sourceItem>
+    <sourceItem source="STORED_MUSIC_MEDIA_RENDERER" sourceAccount="StoredMusicUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">StoredMusicUserName</sourceItem>
+    <sourceItem source="ALEXA" status="READY" isLocal="false" multiroomallowed="true" />
+    <sourceItem source="TUNEIN" status="READY" isLocal="false" multiroomallowed="true" />
+    <sourceItem source="LOCAL_INTERNET_RADIO" status="READY" isLocal="false" multiroomallowed="true" />
+    <sourceItem source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" status="READY" isLocal="false" multiroomallowed="true">My Media Library</sourceItem>
+</sources>
 ```
