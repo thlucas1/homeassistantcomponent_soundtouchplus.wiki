@@ -235,13 +235,13 @@ _Figure 3 - /nowPlaying Response, Music Library on Local Computer (LOCAL\_MEDIA)
 <nowPlaying deviceID="9070658C9D4A" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2">
     <ContentItem source="LOCAL_MUSIC" type="album" location="album:983" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
         <itemName>Welcome to the New</itemName>
-        <containerArt>http://192.168.1.1:8085/v1/albums/983/image?_=1&amp;w=62</containerArt>
+        <containerArt>http://192.168.1.12:8085/v1/albums/983/image?_=1&amp;w=62</containerArt>
     </ContentItem>
     <track>Finish What He Started</track>
     <artist>MercyMe</artist>
     <album>Welcome to the New</album>
     <stationName></stationName>
-    <art artImageStatus="IMAGE_PRESENT">http://192.168.1.1:8085/v1/albums/983/image?_=1</art>
+    <art artImageStatus="IMAGE_PRESENT">http://192.168.1.12:8085/v1/albums/983/image?_=1</art>
     <time total="268">4</time>
     <skipEnabled />
     <playStatus>PLAY_STATE</playStatus>
@@ -257,15 +257,16 @@ _Figure 4 - /nowPlaying Response, Music Library on NAS (STORED\_MUSIC)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <nowPlaying deviceID="9070658C9D4A" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
-    <ContentItem source="STORED_MUSIC" location="107_e3ac2faa_43a02203" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
-        <itemName>This Christmas</itemName>
+    <ContentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+        <itemName>MercyMe, It&apos;s Christmas!</itemName>
     </ContentItem>
-    <track>Christmas Wish</track>
-    <artist>98°</artist>
-    <album>This Christmas</album>
+    <track>A Holly Jolly Christmas</track>
+    <artist>MercyMe</artist>
+    <album>MercyMe, It&apos;s Christmas!</album>
     <offset>0</offset>
-    <art artImageStatus="IMAGE_PRESENT">http://192.168.1.1:10243/WMPNSSv4/2050238549/0_MTA3X2UzYWMyZmFhXzQzYTAyMjAzLTc4Mzg.jpg?albumArt=true</art>
-    <time total="229">12</time>
+    <art artImageStatus="IMAGE_PRESENT">http://192.168.1.12:10243/WMPNSSv4/2050238549/0_Nl9hMjg3NGI1ZF80ZjgzZDk5OS04MDcz.jpg?albumArt=true</art>
+    <time total="203">3</time>
+    <skipEnabled />
     <playStatus>PLAY_STATE</playStatus>
     <shuffleSetting>SHUFFLE_OFF</shuffleSetting>
     <repeatSetting>REPEAT_OFF</repeatSetting>
