@@ -119,7 +119,7 @@ http://192.168.1.130:8090/info
 
 Did you notice that the ST-300 speaker information details contained much more information output than the ST-10 speaker information?  It's because the ST-300 supports more features than the ST-10, with the point being that not all SoundTouch devices support the same features.  We will talk about that in the next section of this document.
 
-# SoundTouch Device Capabilities
+# Device Capabilities
 
 SoundTouch devices can support different features between devices; which features a device supports can be determined by querying the `/capabilities` and `/supportedURLs` webservice API endpoints. The output of these service calls will determine if the device that was queried supports a given feature or not.
 
