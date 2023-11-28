@@ -1,4 +1,4 @@
-# Introduction to WebServices API
+# Introduction
 
 Each SoundTouch device hosts a webservices API, which responds to standard http GET and POST requests on port 8090 of the IPv4 address assigned to the device.  The webservices API can be accessed using a standard browser (e.g. Chrome, Edge, FireFox, etc) for endpoints that retrieve data, or via advanced utilities (e.g. PostMan, curl, etc) for endpoints that allow settings to be updated via POST methods.
 
@@ -9,12 +9,19 @@ Once you have your static IPv4 addresses defined for your speakers, it's very si
 192.168.1.130 = ST-300 Wired SoundBar Speaker with SubWoofer  
 192.168.1.131 = ST-10 Wireless Speaker  
 ```
-You can then browse to the IPv4 address of each speaker to view the details:  
+You can then make requests to a device's services at the assigned IPv4 address on port 8090.  The rest of this document describes the various services provided by a SoundTouch device.
 
-_Figure 1 - ST-10 Wireless Speaker Information_
+# Information
+
+The `/info` service returns basic information that is common to all SoundTouch devices.The response contains such details as device name, device type, what software components are installed and their versions, region codes, and other valuable information.
+
+The following shows the request and response for this service for two different SoundTouch devices: an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer.  Notice that the ST-300 speaker information response contained more output than the ST-10 speaker information response.  It's because the ST-300 has more capabilities than the ST-10: it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc. 
+
+_Figure 1 - Request Syntax, `/info` Service_
 ```
 http://192.168.1.131:8090/info
 ```
+_Figure 1a - Response Output, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <info deviceID="9070658C9D4A">
@@ -49,10 +56,7 @@ http://192.168.1.131:8090/info
     <regionCode>US</regionCode>
 </info>
 ```
-_Figure 2 - ST-300 Wired SoundBar Speaker with SubWoofer Information_
-```
-http://192.168.1.130:8090/info
-```
+_Figure 1b - Response Output, ST-300 SoundBar Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <info deviceID="E8EB11B9B723">
@@ -118,20 +122,17 @@ http://192.168.1.130:8090/info
 </info>
 ```
 
-Did you notice that the ST-300 speaker information details contained more output than the ST-10 speaker information output?  It's because the ST-300 has more capabilities than the ST-10, as it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc.  The point being, not all SoundTouch devices have (nor support) the same capabilities.  
+# Capabilities
 
-We will talk more about that in the next section of this document.
+The `/capabilities` service returns information about what capabilities (or features) the device supports.  The response to this request will determine if the device is capable of supporting a given feature or not.
 
-# Device Capabilities
+The following shows the request and response for this service for two different SoundTouch devices: an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer.  Notice the differences in the response `<capability name=...` items, and the `<networkConfig>` child nodes.  The ST-300 has more capabilities than the ST-10, as it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc; the ST-10 does not have these features.
 
-SoundTouch devices can support different features between devices; which features a device supports can be determined by querying the `/capabilities` and `/supportedURLs` webservice API endpoints. The output of these service calls will determine if the device is capable of supporting a given feature or not.
-
-The following shows the webservices API command output generated from two different SoundTouch devices, an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer. Notice the differences in the `<capability name=...` items, as well as the `<networkConfig>` child nodes.
-
-_Figure 1 - ST-10 Wireless Speaker Capabilities_
+_Figure 1 - Request Syntax, `/capabilities` Service_
 ```
 http://192.168.1.131:8090/capabilities
 ```
+_Figure 1a - Response Output, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <capabilities deviceID="9070658C9D4A">
@@ -154,10 +155,7 @@ http://192.168.1.131:8090/capabilities
     <disablePowerSaving>true</disablePowerSaving>
 </capabilities>
 ```
-_Figure 2 - ST-300 Wired SoundBar Speaker with SubWoofer Capabilities_
-```
-http://192.168.1.131:8090/capabilities
-```
+_Figure 1b - Response Output, ST-300 SoundBar Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <capabilities deviceID="E8EB11B9B723">
@@ -187,5 +185,62 @@ http://192.168.1.131:8090/capabilities
 </capabilities>
 ```
 
-The ST-300 has more capabilities than the ST-10, as it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc.  Versus the ST-10, which is simply a wireless bookshelf speaker.
+# Now Playing Status
 
+The `/nowPlaying` service will return all information about the currently playing media.  This includes the source (e.g. "TUNEIN", "LOCAL_MEDIA", etc), location of the content, a descriptive name, covert art url, artist, album, track, if the item is a favorite or not, repeat settings, shuffle settings, and more.
+
+The information returned is identical regardless of the device, as it is a feature that is supported by all SoundTouch devices.
+
+The information returned can vary slightly based upon the source of the media.  For example, the `sourceAccount` value is not required for "TUNEIN" content, but is required for "SPOTIFY" content.
+
+The following shows the request and response for this service.
+
+_Figure 1 - /nowPlaying Request Syntax_
+```
+http://192.168.1.131:8090/nowPlaying
+```
+
+_Figure 2 - /nowPlaying Response, TUNEIN Radio Station_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<nowPlaying deviceID="9070658C9D4A" source="TUNEIN" sourceAccount="">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
+        <itemName>K-LOVE Radio</itemName>
+        <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+    </ContentItem>
+    <track>K-LOVE Radio</track>
+    <artist>Cochren - Running Home (Running Home)</artist>
+    <album></album>
+    <stationName>K-LOVE Radio</stationName>
+    <art artImageStatus="IMAGE_PRESENT">http://cdn-profiles.tunein.com/s33828/images/logog.png?t=1</art>
+    <favoriteEnabled />
+    <playStatus>PLAY_STATE</playStatus>
+    <streamType>RADIO_STREAMING</streamType>
+    <isFavorite />
+</nowPlaying>
+```
+
+_Figure 3 - /nowPlaying Response, LOCAL\_MEDIA DLNA Track_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<nowPlaying deviceID="9070658C9D4A" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2">
+    <ContentItem source="LOCAL_MUSIC" type="album" location="album:983" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
+        <itemName>Welcome to the New</itemName>
+        <containerArt>http://192.168.1.1:8085/v1/albums/983/image?_=1&amp;w=62</containerArt>
+    </ContentItem>
+    <track>Finish What He Started</track>
+    <artist>MercyMe</artist>
+    <album>Welcome to the New</album>
+    <stationName></stationName>
+    <art artImageStatus="IMAGE_PRESENT">http://192.168.1.1:8085/v1/albums/983/image?_=1</art>
+    <time total="268">4</time>
+    <skipEnabled />
+    <playStatus>PLAY_STATE</playStatus>
+    <shuffleSetting>SHUFFLE_OFF</shuffleSetting>
+    <repeatSetting>REPEAT_OFF</repeatSetting>
+    <skipPreviousEnabled />
+    <streamType>TRACK_ONDEMAND</streamType>
+    <artistID>31</artistID>
+    <trackID>2579</trackID>
+</nowPlaying>
+```
