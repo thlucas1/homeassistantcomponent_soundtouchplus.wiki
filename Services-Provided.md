@@ -1,6 +1,6 @@
 The following services are provided by this integration:
 
-# Service: Adjust Audio Tone Levels
+# Adjust Audio Tone Levels
 Adjusts the Bass and Treble values for SoundTouch devices that support the `/audioproducttonecontrols` feature.  This allows both the bass and treble values to be adjusted.
 
 #### Parameters
@@ -19,7 +19,7 @@ data:
 ```
 
 
-# Service: Play Content Item
+# Play Content Item
 Play media content from a content item source (e.g. TUNEIN station, etc) on a SoundTouch device.
 
 #### Parameters
@@ -61,7 +61,7 @@ data:
 ```
 
 
-# Service: Play Handoff
+# Play Handoff
 Handoff playing source from one SoundTouch device to another.
 
 #### Parameters
@@ -82,7 +82,7 @@ data:
 ```
 
 
-# Service: Play TTS Message
+# Play TTS Message
 Play Text-To-Speech notification on a SoundTouch device.  Note that this is limited to ST-10,20,30 devices, as Bose ST-300 does not support notifications (AFAIK).
 
 The default service to use is Google Translate, with an american translation language.
@@ -157,7 +157,7 @@ data:
   ```
 
 
-# Service: Play URL Media
+# Play URL Media
 Play media content from a URL on a SoundTouch device.
 
 #### Parameters
@@ -208,8 +208,9 @@ data:
 ```
 
 
-# Service: Get Preset List
-Retrieves the list of presets defined to the device.  
+# Get Preset List
+Retrieves the list of presets defined to the device.  The SoundTouch App limits preset storage to 6 items.
+
 The returned list is sorted by `@id` ascending.
 
 This service will return service response data.
@@ -247,20 +248,13 @@ presets:
         itemName: K-LOVE 2000s
         containerArt: >-
           http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000
-    - "@id": "6"
-      ContentItem:
-        "@source": TUNEIN
-        "@type": stationurl
-        "@location": /v1/playback/station/s320961
-        "@isPresetable": "true"
-        itemName: K-LOVE Birthday Blend
-        containerArt: >-
-          http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000
+    ...      
 ```
 
 
-# Service: Get Recent List
+# Get Recent List
 Retrieves the list of recently played items defined to the device.  
+
 The returned list is sorted by `@createdOn` date descending.
 
 This service will return service response data.
@@ -300,18 +294,11 @@ recents:
         itemName: K-LOVE Radio
         containerArt: >-
           http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
-    - "@id": "2488101313"
-      "@createdOn": "1700619022"
-      ContentItem:
-        "@source": STORED_MUSIC
-        "@location": 7_91f120c3
-        "@sourceAccount": d09708a1-5953-44bc-a413-7d516e04b819/0
-        "@isPresetable": "true"
-        itemName: A Fabulous Fifties Christmas - Great Holiday Hits
+...          
 ```
 
 
-# Service: Remote Keypress
+# Remote Keypress
 Simulates the press and release of a key on the SoundTouch device remote control.
 
 Note that some keys on the SoundTouch remote control are not sent to the SoundTouch device, and therefore are not supported by this service.
@@ -345,7 +332,7 @@ data:
 ```
 
 
-# Service: Snapshot Restore
+# Snapshot Restore
 Restore SoundTouch device settings from a snapshot.
 
 Restores selected portions of the configuration from a snapshot that was previously taken with the `Snapshot Store` service.
@@ -376,7 +363,7 @@ data:
 ```
 
 
-# Service: Snapshot Store
+# Snapshot Store
 Store SoundTouch device settings to a snapshot.
 
 Stores selected portions of the configuration so that they can be easily restored with the `Restore Snapshot` service.
