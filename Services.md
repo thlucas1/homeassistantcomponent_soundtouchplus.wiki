@@ -90,6 +90,35 @@ data:
 ```
 
 
+# Service: Play Content Item
+Play media content from a content item source (e.g. TUNEIN station, etc) on a SoundTouch device.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device that is currently playing.
+- name - Name of the content item.
+- source - Source to select to play the content; the value is case-sensitive, and should normally be UPPER case.
+- source_account - (optional )Source account this content item is played with.  Default is none.
+- item_type - Type of content item to play; the value is case-sensitive, and should normally be lower case.
+- location - A direct link to the media content that will be played.
+- container_art - A direct link to the container art (if present).
+- is_presetable - true if this item can be saved as a Preset; otherwise, false.
+
+#### Example YAML
+```
+# play tunein radio station content.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.soundtouch_10
+  name: K-LOVE Radio
+  source: TUNEIN
+  item_type: stationurl
+  location: /v1/playback/station/s33828
+  container_art: http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
+  is_presetable: false
+```
+
+
 # Service: Play Handoff
 Handoff playing source from one SoundTouch device to another.
 
