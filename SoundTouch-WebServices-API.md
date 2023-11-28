@@ -22,6 +22,7 @@ http://192.168.1.131:8090/info
 
 The rest of this document describes the various services provided by the SoundTouch device WebServices API.
 
+
 # Capabilities
 
 The `/capabilities` service returns information about what capabilities (or features) the device supports.  The response to this request will determine if the device is capable of supporting a given feature or not.
@@ -84,6 +85,7 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
     <disablePowerSaving>false</disablePowerSaving>
 </capabilities>
 ```
+
 
 # Information
 
@@ -196,6 +198,25 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 </info>
 ```
 
+
+# List Media Servers
+
+The `/listMediaServers` service returns information about what UPnP (DLNA) media servers are detected by the device.  The devices returned should also have corresponding sourceAccount values in the `/sources` list.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/sources
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<ListMediaServersResponse>
+    <media_server id="2f402f80-da50-11e1-9b23-123456789012" mac="0017886e13fe" ip="192.168.1.4" manufacturer="Signify" model_name="Philips hue bridge 2015" friendly_name="Hue Bridge (192.168.1.4)" model_description="Philips hue Personal Wireless Lighting" location="http://192.168.1.4:80/description.xml" />
+    <media_server id="d09708a1-5953-44bc-a413-123456789012" mac="S-1-5-21-240303764-901663538-1234567890-1001" ip="192.168.1.5" manufacturer="Microsoft Corporation" model_name="Windows Media Player Sharing" friendly_name="My NAS Media Library" model_description="" location="http://192.168.1.5:2869/upnphost/udhisapi.dll?content=uuid:d09708a1-5953-44bc-a413-123456789012" />
+</ListMediaServersResponse>
+```
+
+
 # Now Playing Status
 
 The `/nowPlaying` service returns information about the currently playing media.  This includes the source (e.g. "TUNEIN", "LOCAL_MEDIA", etc), location of the content, a descriptive name, covert art url, artist, album, track, if the item is a favorite or not, repeat settings, shuffle settings, and more.
@@ -232,8 +253,8 @@ _Figure 1a - Service Response, Radio Station (TUNEIN)_
 _Figure 1b - Service Response, Music Library on Local Computer (LOCAL\_MEDIA)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<nowPlaying deviceID="9070658C9D4A" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2">
-    <ContentItem source="LOCAL_MUSIC" type="album" location="album:983" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
+<nowPlaying deviceID="9070658C9D4A" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-123456789012">
+    <ContentItem source="LOCAL_MUSIC" type="album" location="album:983" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
         <itemName>Welcome to the New</itemName>
         <containerArt>http://192.168.1.12:8085/v1/albums/983/image?_=1&amp;w=62</containerArt>
     </ContentItem>
@@ -256,8 +277,8 @@ _Figure 1b - Service Response, Music Library on Local Computer (LOCAL\_MEDIA)_
 _Figure 1c - Service Response, Music Library on NAS (STORED\_MUSIC)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<nowPlaying deviceID="9070658C9D4A" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
-    <ContentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+<nowPlaying deviceID="9070658C9D4A" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+    <ContentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
         <itemName>MercyMe, It&apos;s Christmas!</itemName>
     </ContentItem>
     <track>A Holly Jolly Christmas</track>
@@ -273,6 +294,7 @@ _Figure 1c - Service Response, Music Library on NAS (STORED\_MUSIC)_
     <skipPreviousEnabled />
 </nowPlaying>
 ```
+
 
 # Sources
 
