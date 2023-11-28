@@ -276,9 +276,7 @@ _Figure 1c - Service Response, Music Library on NAS (STORED\_MUSIC)_
 
 # Sources
 
-The `/sources` service returns information about what sources the device supports.  The response to this request will determine if the device is capable of supporting a given feature or not.
-
-The following shows the request and response for this service for two different SoundTouch devices: an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer.  Notice the differences in the response `<capability name=...` items, and the `<networkConfig>` child nodes.  The ST-300 has more capabilities than the ST-10, as it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc; the ST-10 does not have these features.
+The `/sources` service returns information about what sources the device supports (e.g. AIRPLAY, AUX, LOCAL_MUSIC, STORED_MUSIC, BLUETOOTH, SPOTIFY, ALEXA, QPLAY, TUNEIN, etc).
 
 _Figure 1 - Service Request_
 ```
@@ -290,7 +288,7 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 <sources deviceID="9070658C9D4A">
     <sourceItem source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="false">AirPlay2DefaultUserName</sourceItem>
     <sourceItem source="AUX" sourceAccount="AUX" status="READY" isLocal="true" multiroomallowed="true">AUX IN</sourceItem>
-    <sourceItem source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" status="READY" isLocal="false" multiroomallowed="true">My Local Music</sourceItem>
+    <sourceItem source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-123456789012" status="READY" isLocal="false" multiroomallowed="true">My Local Music</sourceItem>
     <sourceItem source="BLUETOOTH" status="UNAVAILABLE" isLocal="true" multiroomallowed="true" />
     <sourceItem source="NOTIFICATION" status="UNAVAILABLE" isLocal="false" multiroomallowed="true" />
     <sourceItem source="SPOTIFY" sourceAccount="SpotifyConnectUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">SpotifyConnectUserName</sourceItem>
@@ -302,6 +300,6 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
     <sourceItem source="ALEXA" status="READY" isLocal="false" multiroomallowed="true" />
     <sourceItem source="TUNEIN" status="READY" isLocal="false" multiroomallowed="true" />
     <sourceItem source="LOCAL_INTERNET_RADIO" status="READY" isLocal="false" multiroomallowed="true" />
-    <sourceItem source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" status="READY" isLocal="false" multiroomallowed="true">My Media Library</sourceItem>
+    <sourceItem source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" status="READY" isLocal="false" multiroomallowed="true">My Media Library</sourceItem>
 </sources>
 ```
