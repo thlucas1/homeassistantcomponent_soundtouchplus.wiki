@@ -10,6 +10,7 @@ Once you have your static IPv4 addresses defined for your speakers, it's very si
 192.168.1.131 = ST-10 Wireless Speaker  
 ```
 You can then browse to the IPv4 address of each speaker to view the details:  
+
 _Figure 1 - ST-10 Wireless Speaker Information_
 ```
 http://192.168.1.131:8090/info
@@ -117,11 +118,13 @@ http://192.168.1.130:8090/info
 </info>
 ```
 
-Did you notice that the ST-300 speaker information details contained much more information output than the ST-10 speaker information?  It's because the ST-300 supports more features than the ST-10, with the point being that not all SoundTouch devices support the same features.  We will talk about that in the next section of this document.
+Did you notice that the ST-300 speaker information details contained more output than the ST-10 speaker information output?  It's because the ST-300 has more capabilities than the ST-10, as it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc.  The point being, not all SoundTouch devices have (nor support) the same capabilities.  
+
+We will talk more about that in the next section of this document.
 
 # Device Capabilities
 
-SoundTouch devices can support different features between devices; which features a device supports can be determined by querying the `/capabilities` and `/supportedURLs` webservice API endpoints. The output of these service calls will determine if the device that was queried supports a given feature or not.
+SoundTouch devices can support different features between devices; which features a device supports can be determined by querying the `/capabilities` and `/supportedURLs` webservice API endpoints. The output of these service calls will determine if the device is capable of supporting a given feature or not.
 
 The following shows the webservices API command output generated from two different SoundTouch devices, an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer. Notice the differences in the `<capability name=...` items, as well as the `<networkConfig>` child nodes.
 
@@ -183,3 +186,6 @@ http://192.168.1.131:8090/capabilities
     <disablePowerSaving>false</disablePowerSaving>
 </capabilities>
 ```
+
+The ST-300 has more capabilities than the ST-10, as it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc.  Versus the ST-10, which is simply a wireless bookshelf speaker.
+
