@@ -117,6 +117,19 @@ data:
   container_art: http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
   is_presetable: false
 ```
+```
+# play dlna local music content.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.soundtouch_10
+  name: Welcome to the New
+  source: LOCAL_MUSIC
+  source_account: 3f205110-4a57-4e91-810a-ad949d25abb2
+  item_type: album
+  location: album:983
+  container_art: http://192.168.1.1:8085/v1/albums/983/image?_=1&amp;w=62
+  is_presetable: true
+```
 
 
 # Service: Play Handoff
