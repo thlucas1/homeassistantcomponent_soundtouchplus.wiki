@@ -20,6 +20,69 @@ http://192.168.1.131:8090/info
 
 The rest of this document describes the various services provided by the SoundTouch device WebServices API.
 
+# Capabilities
+
+The `/capabilities` service returns information about what capabilities (or features) the device supports.  The response to this request will determine if the device is capable of supporting a given feature or not.
+
+The following shows the request and response for this service for two different SoundTouch devices: an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer.  Notice the differences in the response `<capability name=...` items, and the `<networkConfig>` child nodes.  The ST-300 has more capabilities than the ST-10, as it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc; the ST-10 does not have these features.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/capabilities
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<capabilities deviceID="9070658C9D4A">
+    <networkConfig>
+        <dualMode>true</dualMode>
+        <wsapiproxy>true</wsapiproxy>
+        <allInterfacesSupported />
+        <wlanInterfaces />
+        <security />
+    </networkConfig>
+    <dspCapabilities>
+        <dspMonoStereo available="false" />
+    </dspCapabilities>
+    <lightswitch>false</lightswitch>
+    <clockDisplay>false</clockDisplay>
+    <capability name="systemtimeout" url="/systemtimeout" info="" />
+    <capability name="rebroadcastlatencymode" url="/rebroadcastlatencymode" info="" />
+    <lrStereoCapable>true</lrStereoCapable>
+    <bcoresetCapable>false</bcoresetCapable>
+    <disablePowerSaving>true</disablePowerSaving>
+</capabilities>
+```
+_Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<capabilities deviceID="E8EB11B9B723">
+    <networkConfig>
+        <dualMode>true</dualMode>
+        <wsapiproxy>true</wsapiproxy>
+        <allInterfacesSupported />
+        <wlanInterfaces />
+        <security />
+    </networkConfig>
+    <dspCapabilities>
+        <dspMonoStereo available="false" />
+    </dspCapabilities>
+    <lightswitch>false</lightswitch>
+    <clockDisplay>false</clockDisplay>
+    <capability name="audiodspcontrols" url="/audiodspcontrols" info="" />
+    <capability name="audiospeakerattributeandsetting" url="/audiospeakerattributeandsetting" info="" />
+    <capability name="productcechdmicontrol" url="/productcechdmicontrol" info="" />
+    <capability name="producthdmiassignmentcontrols" url="/producthdmiassignmentcontrols" info="" />
+    <capability name="audioproducttonecontrols" url="/audioproducttonecontrols" info="" />
+    <capability name="audioproductlevelcontrols" url="/audioproductlevelcontrols" info="" />
+    <capability name="systemtimeoutcontrol" url="/systemtimeoutcontrol" info="" />
+    <capability name="rebroadcastlatencymode" url="/rebroadcastlatencymode" info="" />
+    <lrStereoCapable>false</lrStereoCapable>
+    <bcoresetCapable>false</bcoresetCapable>
+    <disablePowerSaving>false</disablePowerSaving>
+</capabilities>
+```
+
 # Information
 
 The `/info` service returns basic information that is common to all SoundTouch devices.The response contains such details as device name, device type, what software components are installed and their versions, region codes, and other valuable information.
@@ -129,69 +192,6 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
     <countryCode>US</countryCode>
     <regionCode>US</regionCode>
 </info>
-```
-
-# Capabilities
-
-The `/capabilities` service returns information about what capabilities (or features) the device supports.  The response to this request will determine if the device is capable of supporting a given feature or not.
-
-The following shows the request and response for this service for two different SoundTouch devices: an ST-10 Wireless Bookshelf Speaker, and an ST-300 SoundBar with Wireless Subwoofer.  Notice the differences in the response `<capability name=...` items, and the `<networkConfig>` child nodes.  The ST-300 has more capabilities than the ST-10, as it has the soundbar and subwoofer components, tone controls, HDMI CEC features, etc; the ST-10 does not have these features.
-
-_Figure 1 - Service Request_
-```
-http://192.168.1.131:8090/capabilities
-```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
-```
-<?xml version="1.0" encoding="UTF-8" ?>
-<capabilities deviceID="9070658C9D4A">
-    <networkConfig>
-        <dualMode>true</dualMode>
-        <wsapiproxy>true</wsapiproxy>
-        <allInterfacesSupported />
-        <wlanInterfaces />
-        <security />
-    </networkConfig>
-    <dspCapabilities>
-        <dspMonoStereo available="false" />
-    </dspCapabilities>
-    <lightswitch>false</lightswitch>
-    <clockDisplay>false</clockDisplay>
-    <capability name="systemtimeout" url="/systemtimeout" info="" />
-    <capability name="rebroadcastlatencymode" url="/rebroadcastlatencymode" info="" />
-    <lrStereoCapable>true</lrStereoCapable>
-    <bcoresetCapable>false</bcoresetCapable>
-    <disablePowerSaving>true</disablePowerSaving>
-</capabilities>
-```
-_Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
-```
-<?xml version="1.0" encoding="UTF-8" ?>
-<capabilities deviceID="E8EB11B9B723">
-    <networkConfig>
-        <dualMode>true</dualMode>
-        <wsapiproxy>true</wsapiproxy>
-        <allInterfacesSupported />
-        <wlanInterfaces />
-        <security />
-    </networkConfig>
-    <dspCapabilities>
-        <dspMonoStereo available="false" />
-    </dspCapabilities>
-    <lightswitch>false</lightswitch>
-    <clockDisplay>false</clockDisplay>
-    <capability name="audiodspcontrols" url="/audiodspcontrols" info="" />
-    <capability name="audiospeakerattributeandsetting" url="/audiospeakerattributeandsetting" info="" />
-    <capability name="productcechdmicontrol" url="/productcechdmicontrol" info="" />
-    <capability name="producthdmiassignmentcontrols" url="/producthdmiassignmentcontrols" info="" />
-    <capability name="audioproducttonecontrols" url="/audioproducttonecontrols" info="" />
-    <capability name="audioproductlevelcontrols" url="/audioproductlevelcontrols" info="" />
-    <capability name="systemtimeoutcontrol" url="/systemtimeoutcontrol" info="" />
-    <capability name="rebroadcastlatencymode" url="/rebroadcastlatencymode" info="" />
-    <lrStereoCapable>false</lrStereoCapable>
-    <bcoresetCapable>false</bcoresetCapable>
-    <disablePowerSaving>false</disablePowerSaving>
-</capabilities>
 ```
 
 # Now Playing Status
