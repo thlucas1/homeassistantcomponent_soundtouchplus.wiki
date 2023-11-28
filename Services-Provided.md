@@ -19,6 +19,96 @@ data:
 ```
 
 
+# Get Preset List
+Retrieves the list of presets defined to the device.  The SoundTouch App limits preset storage to 6 items.
+
+The returned list is sorted by `@id` ascending.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device whose preset list will be retrieved.
+
+#### Example YAML
+```
+service: soundtouchplus.preset_list
+data:
+  entity_id: media_player.soundtouch_livingroom
+```
+
+#### Example Response
+```
+presets:
+  preset:
+    - "@id": "1"
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s33828
+        "@isPresetable": "true"
+        itemName: K-LOVE Radio
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
+    - "@id": "2"
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s309606
+        "@isPresetable": "true"
+        itemName: K-LOVE 2000s
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000
+    ...      
+```
+
+
+# Get Recent List
+Retrieves the list of recently played items defined to the device.  
+
+The returned list is sorted by `@createdOn` date descending.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device whose recently played list will be retrieved.
+
+#### Example YAML
+```
+service: soundtouchplus.recent_list
+data:
+  entity_id: media_player.soundtouch_livingroom
+```
+
+#### Example Response
+```
+recents:
+  recent:
+    - "@id": "2482521126"
+      "@createdOn": "1700942079"
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s309605
+        "@isPresetable": "true"
+        itemName: My Copy K-Love 90s
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000
+    - "@id": "2482862902"
+      "@createdOn": "1700941687"
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s33828
+        "@isPresetable": "true"
+        itemName: K-LOVE Radio
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
+...          
+```
+
+
 # Play Content Item
 Play media content from a content item source (e.g. TUNEIN station, etc) on a SoundTouch device.
 
@@ -205,96 +295,6 @@ data:
     http://homeassistant.local:8123/media/local/06%20Flawless.mp3?authSig=xxxx
   volume_level: 0
   get_metadata_from_url_file: true
-```
-
-
-# Get Preset List
-Retrieves the list of presets defined to the device.  The SoundTouch App limits preset storage to 6 items.
-
-The returned list is sorted by `@id` ascending.
-
-This service will return service response data.
-
-#### Parameters
-All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device whose preset list will be retrieved.
-
-#### Example YAML
-```
-service: soundtouchplus.preset_list
-data:
-  entity_id: media_player.soundtouch_livingroom
-```
-
-#### Example Response
-```
-presets:
-  preset:
-    - "@id": "1"
-      ContentItem:
-        "@source": TUNEIN
-        "@type": stationurl
-        "@location": /v1/playback/station/s33828
-        "@isPresetable": "true"
-        itemName: K-LOVE Radio
-        containerArt: >-
-          http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
-    - "@id": "2"
-      ContentItem:
-        "@source": TUNEIN
-        "@type": stationurl
-        "@location": /v1/playback/station/s309606
-        "@isPresetable": "true"
-        itemName: K-LOVE 2000s
-        containerArt: >-
-          http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000
-    ...      
-```
-
-
-# Get Recent List
-Retrieves the list of recently played items defined to the device.  
-
-The returned list is sorted by `@createdOn` date descending.
-
-This service will return service response data.
-
-#### Parameters
-All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device whose recently played list will be retrieved.
-
-#### Example YAML
-```
-service: soundtouchplus.recent_list
-data:
-  entity_id: media_player.soundtouch_livingroom
-```
-
-#### Example Response
-```
-recents:
-  recent:
-    - "@id": "2482521126"
-      "@createdOn": "1700942079"
-      ContentItem:
-        "@source": TUNEIN
-        "@type": stationurl
-        "@location": /v1/playback/station/s309605
-        "@isPresetable": "true"
-        itemName: My Copy K-Love 90s
-        containerArt: >-
-          http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000
-    - "@id": "2482862902"
-      "@createdOn": "1700941687"
-      ContentItem:
-        "@source": TUNEIN
-        "@type": stationurl
-        "@location": /v1/playback/station/s33828
-        "@isPresetable": "true"
-        itemName: K-LOVE Radio
-        containerArt: >-
-          http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
-...          
 ```
 
 
