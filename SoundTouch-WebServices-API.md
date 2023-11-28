@@ -1,6 +1,6 @@
 Each SoundTouch device hosts a webservices API, which responds to standard http GET and POST requests on port 8090 of the IPv4 address assigned to the device.  The webservices API can be accessed using a standard browser (e.g. Chrome, Edge, FireFox, etc) for services that retrieve data, or via advanced utilities (e.g. PostMan, curl, etc) for services that allow settings to be updated via POST methods.
 
-IMPORTANT - Service names are CaSe-SeNsItIvE!
+**IMPORTANT - Service names are CaSe-SeNsItIvE!**
 
 If you have not done so, it would be best to assign ALL of your SoundTouch speakers their own static IPv4 address.  This makes it much easier to diagnose problems in the future, as well as avoids confusion on what IPv4 address is assigned to which device.  Some applications may require static addresses as well (e.g. Home Assistant, etc).  Refer to you router documentation on how to configure static IPv4 addresses for attached devices - it usually involves knowing the MAC address of your device, and what IPv4 address you want to assign to it.
 
