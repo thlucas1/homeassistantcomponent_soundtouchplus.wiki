@@ -202,14 +202,14 @@ The information returned is identical regardless of the device, as it is a featu
 
 The information returned can vary slightly based upon the source of the media.  For example, the `sourceAccount` value is not required for "TUNEIN" content, but is required for "SPOTIFY" content.
 
-The following shows the request and response for this service.
+The following shows the request and response for this service, with response output obtained while various sources were playing.
 
 _Figure 1 - /nowPlaying Request Syntax_
 ```
 http://192.168.1.131:8090/nowPlaying
 ```
 
-_Figure 2 - /nowPlaying Response, TUNEIN Radio Station_
+_Figure 2 - /nowPlaying Response, Radio Station (TUNEIN)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <nowPlaying deviceID="9070658C9D4A" source="TUNEIN" sourceAccount="">
@@ -229,7 +229,7 @@ _Figure 2 - /nowPlaying Response, TUNEIN Radio Station_
 </nowPlaying>
 ```
 
-_Figure 3 - /nowPlaying Response, LOCAL\_MEDIA DLNA Track_
+_Figure 3 - /nowPlaying Response, Music Library on Local Computer (LOCAL\_MEDIA)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <nowPlaying deviceID="9070658C9D4A" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2">
@@ -251,5 +251,24 @@ _Figure 3 - /nowPlaying Response, LOCAL\_MEDIA DLNA Track_
     <streamType>TRACK_ONDEMAND</streamType>
     <artistID>31</artistID>
     <trackID>2579</trackID>
+</nowPlaying>
+```
+_Figure 4 - /nowPlaying Response, Music Library on NAS (STORED\_MUSIC)_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<nowPlaying deviceID="9070658C9D4A" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
+    <ContentItem source="STORED_MUSIC" location="107_e3ac2faa_43a02203" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+        <itemName>This Christmas</itemName>
+    </ContentItem>
+    <track>Christmas Wish</track>
+    <artist>98°</artist>
+    <album>This Christmas</album>
+    <offset>0</offset>
+    <art artImageStatus="IMAGE_PRESENT">http://192.168.1.1:10243/WMPNSSv4/2050238549/0_MTA3X2UzYWMyZmFhXzQzYTAyMjAzLTc4Mzg.jpg?albumArt=true</art>
+    <time total="229">12</time>
+    <playStatus>PLAY_STATE</playStatus>
+    <shuffleSetting>SHUFFLE_OFF</shuffleSetting>
+    <repeatSetting>REPEAT_OFF</repeatSetting>
+    <skipPreviousEnabled />
 </nowPlaying>
 ```
