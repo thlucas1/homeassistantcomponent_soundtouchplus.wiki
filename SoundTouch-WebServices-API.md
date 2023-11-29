@@ -476,6 +476,42 @@ _Figure 1c - Service Websocket Update Event_
 ```
 
 
+# Service Availability
+
+The `/serviceAvailability` service returns information about what source services that the device supports.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/serviceAvailability
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<serviceAvailability>
+    <services>
+        <service type="AIRPLAY" isAvailable="true" />
+        <service type="ALEXA" isAvailable="false" />
+        <service type="AMAZON" isAvailable="true" />
+        <service type="BLUETOOTH" isAvailable="false" reason="INVALID_SOURCE_TYPE" />
+        <service type="BMX" isAvailable="false" />
+        <service type="DEEZER" isAvailable="true" />
+        <service type="IHEART" isAvailable="true" />
+        <service type="LOCAL_INTERNET_RADIO" isAvailable="true" />
+        <service type="LOCAL_MUSIC" isAvailable="true" />
+        <service type="NOTIFICATION" isAvailable="false" />
+        <service type="PANDORA" isAvailable="true" />
+        <service type="QPLAY" isAvailable="false" />
+        <service type="RADIOPLAYER" isAvailable="true" />
+        <service type="SIRIUSXM_EVEREST" isAvailable="true" />
+        <service type="SPOTIFY" isAvailable="true" />
+        <service type="STORED_MUSIC_MEDIA_RENDERER" isAvailable="false" />
+        <service type="TUNEIN" isAvailable="true" />
+        <service type="UPNP" isAvailable="false" />
+    </services>
+</serviceAvailability>
+```
+
+
 # Sources
 
 The `/sources` service returns information about what sources the device supports (e.g. AIRPLAY, AUX, LOCAL_MUSIC, STORED_MUSIC, BLUETOOTH, SPOTIFY, ALEXA, QPLAY, TUNEIN, etc).
@@ -625,6 +661,135 @@ _Figure 1c - Service Websocket Update Event_
 		</presets>
 	</presetsUpdated>
 </updates>
+```
+
+
+# SupportedURLs
+
+The `/supportedURLs` service returns information about what webservices API URL's the device supports.  You can query this list to see if a device supports a certain feature or capability.  For example, the ST-300 supports the `/audioproducttonecontrols` URL, but the ST-10 does not.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/supportedURLs
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<supportedURLs deviceID="9070658C9D4A">
+	<URL location="/addGroup" />
+	<URL location="/addStation" />
+	<URL location="/addWirelessProfile" />
+	<URL location="/addZoneSlave" />
+	<URL location="/balance" />
+	<URL location="/bass" />
+	<URL location="/bassCapabilities" />
+	<URL location="/bluetoothInfo" />
+	<URL location="/bookmark" />
+	<URL location="/cancelPairLightswitch" />
+	<URL location="/capabilities" />
+	<URL location="/clearBluetoothPaired" />
+	<URL location="/clearPairedList" />
+	<URL location="/clockDisplay" />
+	<URL location="/clockTime" />
+	<URL location="/criticalError" />
+	<URL location="/DSPMonoStereo" />
+	<URL location="/enterBluetoothPairing" />
+	<URL location="/enterPairingMode" />
+	<URL location="/factoryDefault" />
+	<URL location="/genreStations" />
+	<URL location="/getActiveWirelessProfile" />
+	<URL location="/getBCOReset" />
+	<URL location="/getGroup" />
+	<URL location="/getZone" />
+	<URL location="/info" />
+	<URL location="/introspect" />
+	<URL location="/key" />
+	<URL location="/language" />
+	<URL location="/listMediaServers" />
+	<URL location="/lowPowerStandby" />
+	<URL location="/marge" />
+	<URL location="/marge" />
+	<URL location="/masterMsg" />
+	<URL location="/name" />
+	<URL location="/nameSource" />
+	<URL location="/navigate" />
+	<URL location="/netStats" />
+	<URL location="/networkInfo" />
+	<URL location="/notification" />
+	<URL location="/now_playing" />
+	<URL location="/nowPlaying" />
+	<URL location="/nowSelection" />
+	<URL location="/pairLightswitch" />
+	<URL location="/pdo" />
+	<URL location="/performWirelessSiteSurvey" />
+	<URL location="/playbackRequest" />
+	<URL location="/playNotification" />
+	<URL location="/powerManagement" />
+	<URL location="/powersaving" />
+	<URL location="/presets" />
+	<URL location="/pushCustomerSupportInfoToMarge" />
+	<URL location="/rebroadcastlatencymode" />
+	<URL location="/recents" />
+	<URL location="/removeGroup" />
+	<URL location="/removeMusicServiceAccount" />
+	<URL location="/removePreset" />
+	<URL location="/removeStation" />
+	<URL location="/removeZoneSlave" />
+	<URL location="/requestToken" />
+	<URL location="/search" />
+	<URL location="/searchStation" />
+	<URL location="/select" />
+	<URL location="/selectLastSoundTouchSource" />
+	<URL location="/selectLastSource" />
+	<URL location="/selectLastWiFiSource" />
+	<URL location="/selectLocalSource" />
+	<URL location="/selectPreset" />
+	<URL location="/serviceAvailability" />
+	<URL location="/setBCOReset" />
+	<URL location="/setComponentSoftwareVersion" />
+	<URL location="/setMargeAccount" />
+	<URL location="/setMusicServiceAccount" />
+	<URL location="/setMusicServiceOAuthAccount" />
+	<URL location="/setPairedStatus" />
+	<URL location="/setPairingStatus" />
+	<URL location="/setProductSerialNumber" />
+	<URL location="/setProductSoftwareVersion" />
+	<URL location="/setup" />
+	<URL location="/setWiFiRadio" />
+	<URL location="/setZone" />
+	<URL location="/slaveMsg" />
+	<URL location="/soundTouchConfigurationStatus" />
+	<URL location="/sourceDiscoveryStatus" />
+	<URL location="/sources" />
+	<URL location="/speaker" />
+	<URL location="/standby" />
+	<URL location="/stationInfo" />
+	<URL location="/storePreset" />
+	<URL location="/supportedURLs" />
+	<URL location="/swUpdateAbort" />
+	<URL location="/swUpdateCheck" />
+	<URL location="/swUpdateQuery" />
+	<URL location="/swUpdateStart" />
+	<URL location="/systemtimeout" />
+	<URL location="/test" />
+	<URL location="/trackInfo" />
+	<URL location="/updateGroup" />
+	<URL location="/userActivity" />
+	<URL location="/userPlayControl" />
+	<URL location="/userRating" />
+	<URL location="/userTrackControl" />
+	<URL location="/volume" />
+</supportedURLs>
+```
+_Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
+```
+... same list as Figure 1a above, but with the following additions:
+    <URL location="/audiodspcontrols" />
+    <URL location="/audioproductlevelcontrols" />
+    <URL location="/audioproducttonecontrols" />
+    <URL location="/audiospeakerattributeandsetting" />
+    <URL location="/productcechdmicontrol" />
+    <URL location="/producthdmiassignmentcontrols" />
 ```
 
 
