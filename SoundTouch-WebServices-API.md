@@ -11,11 +11,11 @@ Once you have your static IPv4 addresses defined for your speakers, it's very si
 ```
 You can then make requests to a device's services at the assigned IPv4 address on port 8090, like so:
 
-_Figure 1 - Request Syntax, `/info` Service, ST-300_
+_Figure 1 - Service Request, `/info` Service, ST-300_
 ```
 http://192.168.1.130:8090/info
 ```
-_Figure 2 - Request Syntax, `/info` Service, ST-10_
+_Figure 2 - Service Request, `/info` Service, ST-10_
 ```
 http://192.168.1.131:8090/info
 ```
@@ -395,7 +395,7 @@ The `/removePreset` service removes an existing preset from the device.  A maxim
 
 The response of this request contains the updated preset list.
 
-This service will also generate a `presetsUpdated` websocket event, which contains the updated preset list.
+The POST method of this service request will generate a `presetsUpdated` websocket event, which contains the updated preset list.
 
 _Figure 1 - Service Request_
 ```
@@ -515,7 +515,7 @@ If the preset id value already exists in the preset list, then the existing pres
 
 The response of this request contains the updated preset list.
 
-This service will also generate a `presetsUpdated` websocket event, which contains the updated preset list.
+The POST method of this service request will generate a `presetsUpdated` websocket event, which contains the updated preset list.
 
 _Figure 1 - Service Request_
 ```
@@ -597,5 +597,42 @@ _Figure 1c - Service Websocket Update Event_
 			</preset>
 		</presets>
 	</presetsUpdated>
+</updates>
+```
+
+
+# Volume
+
+The `/volume` service returns or updates the current volume level on the device.  A maximum of 6 presets may be removed from the device.
+
+The POST method of this service request will generate a `volumeUpdated` websocket event, which contains the updated volume information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/volume
+```
+_Figure 1a - Service Request, POST Body_
+```
+<volume>15</volume>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<volume deviceID="9070658C9D4A">
+    <targetvolume>15</targetvolume>
+    <actualvolume>15</actualvolume>
+    <muteenabled>false</muteenabled>
+</volume>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="9070658C9D4A">
+	<volumeUpdated>
+		<volume>
+			<targetvolume>15</targetvolume>
+			<actualvolume>15</actualvolume>
+			<muteenabled>false</muteenabled>
+		</volume>
+	</volumeUpdated>
 </updates>
 ```
