@@ -296,6 +296,139 @@ _Figure 1c - Service Response, Music Library on NAS (STORED\_MUSIC)_
 ```
 
 
+# Presets
+
+The `/presets` service returns information about what presets have been stored to the device.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/presets
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<presets>
+    <preset id="1">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" isPresetable="true">
+            <itemName>K-LOVE Radio</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="2">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" isPresetable="true">
+            <itemName>K-LOVE 2000s</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="3" createdOn="1701220500" updatedOn="1701220500">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+            <itemName>My Copy K-Love 90s</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="5">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" isPresetable="true">
+            <itemName>K-LOVE Christmas Radio</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="6">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s320961" isPresetable="true">
+            <itemName>K-LOVE Birthday Blend</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000</containerArt>
+        </ContentItem>
+    </preset>
+</presets>
+```
+
+
+# Remove Preset
+
+The `/removePreset` service removes an existing preset from the device.  A maximum of 6 presets may be removed from the device.
+
+The response of this request contains the updated preset list.
+
+This service will also generate a `presetsUpdated` websocket event, which contains the updated preset list.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/removePreset
+```
+_Figure 1a - Service Request, POST Body_
+```
+<preset id="4"></preset>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<presets>
+    <preset id="1">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" isPresetable="true">
+            <itemName>K-LOVE Radio</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="2">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" isPresetable="true">
+            <itemName>K-LOVE 2000s</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="3" createdOn="1701220500" updatedOn="1701220500">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+            <itemName>K-LOVE 90s</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="5">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" isPresetable="true">
+            <itemName>K-LOVE Christmas Radio</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="6">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s320961" isPresetable="true">
+            <itemName>K-LOVE Birthday Blend</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000</containerArt>
+        </ContentItem>
+    </preset>
+</presets>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="E8EB11B9B723">
+	<presetsUpdated>
+		<presets>
+			<preset id="1" createdOn="1700536011" updatedOn="1700536011">
+				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
+					<itemName>K-LOVE Radio</itemName>
+					<containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+				</ContentItem>
+			</preset>
+			<preset id="2" createdOn="1700536010" updatedOn="1700536010">
+				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
+					<itemName>K-LOVE 2000s</itemName>
+					<containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+				</ContentItem>
+			</preset>
+			<preset id="3" createdOn="1701220837" updatedOn="1701220837">
+				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+					<itemName>My Copy K-Love 90s</itemName>
+					<containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+				</ContentItem>
+			</preset>
+			<preset id="5" createdOn="1700536011" updatedOn="1700536011">
+				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" sourceAccount="" isPresetable="true">
+					<itemName>K-LOVE Christmas Radio</itemName>
+					<containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+				</ContentItem>
+			</preset>
+		</presets>
+	</presetsUpdated>
+</updates>
+```
+
+
 # Sources
 
 The `/sources` service returns information about what sources the device supports (e.g. AIRPLAY, AUX, LOCAL_MUSIC, STORED_MUSIC, BLUETOOTH, SPOTIFY, ALEXA, QPLAY, TUNEIN, etc).
@@ -324,4 +457,98 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
     <sourceItem source="TUNEIN" status="READY" isLocal="false" multiroomallowed="true" />
     <sourceItem source="UPNP" sourceAccount="UPnPUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">UPnPUserName</sourceItem>
 </sources>
+```
+
+
+# Store Preset
+
+The `/storePreset` service stores a preset to the device.  A maximum of 6 presets may be stored to the device.
+
+If the preset id value already exists in the preset list, then the existing preset information is overlaid.  If the preset content item values match an existing preset content item in the preset list, then the existing preset item is moved to the slot (1-6) specified by the new preset `id` value.
+
+The response of this request contains the updated preset list.
+
+This service will also generate a `presetsUpdated` websocket event, which contains the updated preset list.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/storePreset
+```
+_Figure 1a - Service Request, POST Body_
+```
+<preset id="3" createdOn="1696133215" updatedOn="1696133215">
+  <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+    <itemName>K-LOVE 90s</itemName>
+    <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+  </ContentItem>
+</preset>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<presets>
+    <preset id="1">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" isPresetable="true">
+            <itemName>K-LOVE Radio</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="2">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" isPresetable="true">
+            <itemName>K-LOVE 2000s</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="3" createdOn="1701220500" updatedOn="1701220500">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+            <itemName>K-LOVE 90s</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="5">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" isPresetable="true">
+            <itemName>K-LOVE Christmas Radio</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+        </ContentItem>
+    </preset>
+    <preset id="6">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s320961" isPresetable="true">
+            <itemName>K-LOVE Birthday Blend</itemName>
+            <containerArt>http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000</containerArt>
+        </ContentItem>
+    </preset>
+</presets>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="E8EB11B9B723">
+	<presetsUpdated>
+		<presets>
+			<preset id="1" createdOn="1700536011" updatedOn="1700536011">
+				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
+					<itemName>K-LOVE Radio</itemName>
+					<containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+				</ContentItem>
+			</preset>
+			<preset id="2" createdOn="1700536010" updatedOn="1700536010">
+				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
+					<itemName>K-LOVE 2000s</itemName>
+					<containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+				</ContentItem>
+			</preset>
+			<preset id="3" createdOn="1701220837" updatedOn="1701220837">
+				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+					<itemName>My Copy K-Love 90s</itemName>
+					<containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+				</ContentItem>
+			</preset>
+			<preset id="5" createdOn="1700536011" updatedOn="1700536011">
+				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" sourceAccount="" isPresetable="true">
+					<itemName>K-LOVE Christmas Radio</itemName>
+					<containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+				</ContentItem>
+			</preset>
+		</presets>
+	</presetsUpdated>
+</updates>
 ```
