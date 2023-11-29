@@ -489,11 +489,102 @@ _Figure 1c - Service Websocket Update Event_
 ```
 
 
+# Select (AIRPLAY iPhone)
+
+The `/select` service selects new media content to play on the device.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/select
+```
+_Figure 1a - Service Request, POST Body_
+```
+<ContentItem source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName" isPresetable="false">
+  <itemName>Todds iPhone</itemName>
+</ContentItem>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="9070658C9D4A">
+  <nowPlayingUpdated>
+    <nowPlaying deviceID="9070658C9D4A" source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName">
+      <ContentItem source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName" isPresetable="false" />
+      <track>Dixieland Delight</track>
+      <artist>Alabama</artist>
+      <album>Alabama Live</album>
+      <stationName>
+      </stationName>
+      <art artImageStatus="SHOW_DEFAULT_IMAGE" />
+      <time total="309">247</time>
+      <skipEnabled />
+      <playStatus>PLAY_STATE</playStatus>
+      <skipPreviousEnabled />
+      <skipPreviousSupported value="true" />
+      <seekSupported value="false" />
+      <streamType>TRACK_ONDEMAND</streamType>
+    </nowPlaying>
+  </nowPlayingUpdated>
+</updates>
+```
+
+
+# Select (BLUETOOTH iPhone)
+
+The `/select` service selects new media content to play on the device.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/select
+```
+_Figure 1a - Service Request, POST Body_
+```
+<ContentItem source="BLUETOOTH" location="" sourceAccount="" isPresetable="false">
+  <itemName>Todds iPhone</itemName>
+</ContentItem>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="9070658C9D4A">
+  <nowPlayingUpdated>
+    <nowPlaying deviceID="9070658C9D4A" source="BLUETOOTH" sourceAccount="">
+      <ContentItem source="BLUETOOTH" location="" sourceAccount="" isPresetable="false">
+        <itemName>Todds iPhone</itemName>
+      </ContentItem>
+      <track>Love in the First Degree</track>
+      <artist>Alabama</artist>
+      <album>Alabama Live</album>
+      <stationName>Todds iPhone</stationName>
+      <art artImageStatus="SHOW_DEFAULT_IMAGE" />
+      <skipEnabled />
+      <playStatus>PLAY_STATE</playStatus>
+      <skipPreviousEnabled />
+      <genre>Other</genre>
+      <connectionStatusInfo status="CONNECTED" deviceName="Todds iPhone" />
+    </nowPlaying>
+  </nowPlayingUpdated>
+</updates>
+```
+
+
 # Select (LOCAL_INTERNET_RADIO)
 
 The `/select` service selects new media content to play on the device.
 
-The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.  A `nowSelectionUpdated` websocket event will also be generated (before the `nowPlayingUpdated` websocket event) if the selection changes, which contains the updated Selection status information.
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
 
 _Figure 1 - Service Request_
 ```
@@ -513,31 +604,21 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 _Figure 1c - Service Websocket Update Event_
 ```
 <updates deviceID="9070658C9D4A">
-  <nowSelectionUpdated>
-    <preset id="0">
-      <ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoiWFhYWFhYWFhYWCIsImltYWdlVXJsIjoiIiwic3RyZWFtVXJsIjoiaHR0cHM6Ly9mcmVldGVzdGRhdGEuY29tL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDIxLzA5L0ZyZWVfVGVzdF9EYXRhXzFNQl9NUDMubXAzIn0%3D" isPresetable="true">
+  <nowPlayingUpdated>
+    <nowPlaying deviceID="9070658C9D4A" source="LOCAL_INTERNET_RADIO" sourceAccount="">
+      <ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoiWFhYWFhYWFhYWCIsImltYWdlVXJsIjoiIiwic3RyZWFtVXJsIjoiaHR0cHM6Ly9mcmVldGVzdGRhdGEuY29tL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDIxLzA5L0ZyZWVfVGVzdF9EYXRhXzFNQl9NUDMubXAzIn0%3D" sourceAccount="" isPresetable="true">
         <itemName>Jmn 8096</itemName>
       </ContentItem>
-    </preset>
-  </nowSelectionUpdated>
+      <track>XXXXXXXXXX</track>
+      <artist />
+      <album />
+      <stationName>XXXXXXXXXX</stationName>
+      <art artImageStatus="SHOW_DEFAULT_IMAGE" />
+      <playStatus>BUFFERING_STATE</playStatus>
+      <streamType>RADIO_STREAMING</streamType>
+    </nowPlaying>
+  </nowPlayingUpdated>
 </updates>
-```
-_Figure 1d - Service Websocket Update Event_
-```
-<nowPlayingUpdated>
-  <nowPlaying deviceID="9070658C9D4A" source="LOCAL_INTERNET_RADIO" sourceAccount="">
-    <ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoiWFhYWFhYWFhYWCIsImltYWdlVXJsIjoiIiwic3RyZWFtVXJsIjoiaHR0cHM6Ly9mcmVldGVzdGRhdGEuY29tL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDIxLzA5L0ZyZWVfVGVzdF9EYXRhXzFNQl9NUDMubXAzIn0%3D" sourceAccount="" isPresetable="true">
-      <itemName>Jmn 8096</itemName>
-    </ContentItem>
-    <track>XXXXXXXXXX</track>
-    <artist />
-    <album />
-    <stationName>XXXXXXXXXX</stationName>
-    <art artImageStatus="SHOW_DEFAULT_IMAGE" />
-    <playStatus>BUFFERING_STATE</playStatus>
-    <streamType>RADIO_STREAMING</streamType>
-  </nowPlaying>
-</nowPlayingUpdated>
 ```
 
 
@@ -545,7 +626,7 @@ _Figure 1d - Service Websocket Update Event_
 
 The `/select` service selects new media content to play on the device.
 
-The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.  A `nowSelectionUpdated` websocket event will also be generated (before the `nowPlayingUpdated` websocket event) if the selection changes, which contains the updated Selection status information.
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
 
 _Figure 1 - Service Request_
 ```
@@ -566,35 +647,24 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 _Figure 1c - Service Websocket Update Event_
 ```
 <updates deviceID="9070658C9D4A">
-  <nowSelectionUpdated>
-    <preset id="2">
+  <nowPlayingUpdated>
+    <nowPlaying deviceID="9070658C9D4A" source="TUNEIN" sourceAccount="">
       <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
         <itemName>K-LOVE 2000s</itemName>
         <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
       </ContentItem>
-    </preset>
-  </nowSelectionUpdated>
+      <track>K-LOVE 2000s</track>
+      <artist>Third Day - Call My Name (Revelation)</artist>
+      <album />
+      <stationName>K-LOVE 2000s</stationName>
+      <art artImageStatus="IMAGE_PRESENT">http://cdn-albums.tunein.com/gn/QBV6BPZVK6g.jpg</art>
+      <favoriteEnabled />
+      <playStatus>PLAY_STATE</playStatus>
+      <streamType>RADIO_STREAMING</streamType>
+      <isFavorite />
+    </nowPlaying>
+  </nowPlayingUpdated>
 </updates>
-```
-_Figure 1d - Service Websocket Update Event_
-```
-<nowPlayingUpdated>
-  <nowPlaying deviceID="9070658C9D4A" source="TUNEIN" sourceAccount="">
-    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
-      <itemName>K-LOVE 2000s</itemName>
-      <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
-    </ContentItem>
-    <track>K-LOVE 2000s</track>
-    <artist>Third Day - Call My Name (Revelation)</artist>
-    <album />
-    <stationName>K-LOVE 2000s</stationName>
-    <art artImageStatus="IMAGE_PRESENT">http://cdn-albums.tunein.com/gn/QBV6BPZVK6g.jpg</art>
-    <favoriteEnabled />
-    <playStatus>PLAY_STATE</playStatus>
-    <streamType>RADIO_STREAMING</streamType>
-    <isFavorite />
-  </nowPlaying>
-</nowPlayingUpdated>
 ```
 
 
