@@ -507,6 +507,33 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 
 
+# Standby
+
+The `/standby` service places the device into standby (e.g. power-saving) mode.
+
+The GET method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated source status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/standby
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/standby</status>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="9070658C9D4A">
+	<nowPlayingUpdated>
+		<nowPlaying deviceID="9070658C9D4A" source="STANDBY">
+			<ContentItem source="STANDBY" isPresetable="false" />
+		</nowPlaying>
+	</nowPlayingUpdated>
+</updates>
+```
+
+
 # Store Preset
 
 The `/storePreset` service stores a preset to the device.  A maximum of 6 presets may be stored to the device.
@@ -603,7 +630,7 @@ _Figure 1c - Service Websocket Update Event_
 
 # Volume
 
-The `/volume` service returns or updates the current volume level on the device.  A maximum of 6 presets may be removed from the device.
+The `/volume` service returns or updates the current volume level on the device.  Volume is an integer in the range of 0 (muted) to 100 (max volume).
 
 The POST method of this service request will generate a `volumeUpdated` websocket event, which contains the updated volume information.
 
