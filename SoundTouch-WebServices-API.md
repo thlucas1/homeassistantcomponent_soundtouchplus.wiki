@@ -321,7 +321,7 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
         </ContentItem>
     </preset>
     <preset id="3" createdOn="1701220500" updatedOn="1701220500">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" isPresetable="true">
             <itemName>My Copy K-Love 90s</itemName>
             <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
         </ContentItem>
@@ -375,7 +375,7 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
         </ContentItem>
     </preset>
     <preset id="3" createdOn="1701220500" updatedOn="1701220500">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" isPresetable="true">
             <itemName>K-LOVE 90s</itemName>
             <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
         </ContentItem>
@@ -500,7 +500,7 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
         </ContentItem>
     </preset>
     <preset id="3" createdOn="1701220500" updatedOn="1701220500">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" isPresetable="true">
             <itemName>K-LOVE 90s</itemName>
             <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
         </ContentItem>
