@@ -694,7 +694,7 @@ _Figure 1a - Service Request, POST Body_
 Music Library on NAS
 Windows Media Player Music Streaming must be enabled on the sourceAccount computer 
 -->
-<ContentItem source="STORED_MUSIC" location="6_cf99cb10_2cad80d9" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+<ContentItem source="STORED_MUSIC" location="6_cf99cb10_2cad80d9" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
   <itemName>Grown-Up Christmas List - Michael Bublé - Other</itemName>
 </ContentItem>
 ```
@@ -707,15 +707,15 @@ _Figure 1c - Service Websocket Update Event_
 ```
 <updates deviceID="9070658C9D4A">
   <nowPlayingUpdated>
-    <nowPlaying deviceID="9070658C9D4A" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
-      <ContentItem source="STORED_MUSIC" location="6_cf99cb10_2cad80d9" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+    <nowPlaying deviceID="9070658C9D4A" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+      <ContentItem source="STORED_MUSIC" location="6_cf99cb10_2cad80d9" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
         <itemName>Other</itemName>
       </ContentItem>
       <track>Grown-Up Christmas List</track>
       <artist>Michael Bublé</artist>
       <album>Other</album>
       <offset>0</offset>
-      <art artImageStatus="IMAGE_PRESENT">http://192.168.1.1:10243/WMPNSSv4/2050238549/0_Nl9jZjk5Y2IxMF8yY2FkODBkOS03ODY1.jpg?albumArt=true</art>
+      <art artImageStatus="IMAGE_PRESENT">http://192.168.1.14:10243/WMPNSSv4/2050238549/0_Nl9jZjk5Y2IxMF8yY2FkODBkOS03ODY1.jpg?albumArt=true</art>
       <time total="221">61</time>
       <playStatus>PLAY_STATE</playStatus>
       <shuffleSetting>SHUFFLE_OFF</shuffleSetting>
