@@ -375,17 +375,17 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 <?xml version="1.0" encoding="UTF-8"?>
 <recents>
   <recent deviceID="9070658C9D4A" utcTime="1701202831">
-    <contentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+    <contentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
       <itemName>MercyMe, It's Christmas!</itemName>
     </contentItem>
   </recent>
   <recent deviceID="9070658C9D4A" utcTime="1700232917" id="2487503626">
-    <contentItem source="LOCAL_MUSIC" type="track" location="track:2590" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
+    <contentItem source="LOCAL_MUSIC" type="track" location="track:2590" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
       <itemName>Baby It's Cold Outside - ANNE MURRAY</itemName>
     </contentItem>
   </recent>
   <recent deviceID="9070658C9D4A" utcTime="1700232868" id="2487503618">
-    <contentItem source="LOCAL_MUSIC" type="track" location="track:2281" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
+    <contentItem source="LOCAL_MUSIC" type="track" location="track:2281" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
       <itemName>You're Worthy of My Praise (feat. Barlowgirl)</itemName>
     </contentItem>
   </recent>
@@ -616,6 +616,111 @@ _Figure 1c - Service Websocket Update Event_
       <art artImageStatus="SHOW_DEFAULT_IMAGE" />
       <playStatus>BUFFERING_STATE</playStatus>
       <streamType>RADIO_STREAMING</streamType>
+    </nowPlaying>
+  </nowPlayingUpdated>
+</updates>
+```
+
+
+# Select (LOCAL_MUSIC)
+
+The `/select` service selects new media content to play on the device.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/select
+```
+_Figure 1a - Service Request, POST Body_
+```
+<!-- 
+Music Library on Computer
+SoundTouch App Media Server must be running on the sourceAccount computer 
+-->
+<ContentItem source="LOCAL_MUSIC" type="album" location="album:983" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
+  <itemName>Welcome to the New</itemName>
+  <containerArt>http://192.168.1.14:8085/v1/albums/983/image?_=1&amp;w=62</containerArt>
+</ContentItem>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="9070658C9D4A">
+  <nowPlayingUpdated>
+    <nowPlaying deviceID="9070658C9D4A" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-123456789012">
+      <ContentItem source="LOCAL_MUSIC" type="album" location="album:983" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
+        <itemName>Welcome to the New</itemName>
+        <containerArt>http://192.168.1.14:8085/v1/albums/983/image?_=1&amp;w=62</containerArt>
+      </ContentItem>
+      <track>Flawless</track>
+      <artist>MercyMe</artist>
+      <album>Welcome to the New</album>
+      <stationName>
+      </stationName>
+      <art artImageStatus="IMAGE_PRESENT">http://192.168.1.14:8085/v1/albums/983/image?_=1</art>
+      <time total="255">121</time>
+      <skipEnabled />
+      <playStatus>PLAY_STATE</playStatus>
+      <shuffleSetting>SHUFFLE_OFF</shuffleSetting>
+      <repeatSetting>REPEAT_OFF</repeatSetting>
+      <skipPreviousEnabled />
+      <streamType>TRACK_ONDEMAND</streamType>
+      <artistID>31</artistID>
+      <trackID>2662</trackID>
+    </nowPlaying>
+  </nowPlayingUpdated>
+</updates>
+```
+
+
+# Select (STORED_MUSIC)
+
+The `/select` service selects new media content to play on the device.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/select
+```
+_Figure 1a - Service Request, POST Body_
+```
+<!-- 
+Music Library on NAS
+Windows Media Player Music Streaming must be enabled on the sourceAccount computer 
+-->
+<ContentItem source="STORED_MUSIC" location="6_cf99cb10_2cad80d9" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+  <itemName>Grown-Up Christmas List - Michael Bublé - Other</itemName>
+</ContentItem>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="9070658C9D4A">
+  <nowPlayingUpdated>
+    <nowPlaying deviceID="9070658C9D4A" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
+      <ContentItem source="STORED_MUSIC" location="6_cf99cb10_2cad80d9" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+        <itemName>Other</itemName>
+      </ContentItem>
+      <track>Grown-Up Christmas List</track>
+      <artist>Michael Bublé</artist>
+      <album>Other</album>
+      <offset>0</offset>
+      <art artImageStatus="IMAGE_PRESENT">http://192.168.1.1:10243/WMPNSSv4/2050238549/0_Nl9jZjk5Y2IxMF8yY2FkODBkOS03ODY1.jpg?albumArt=true</art>
+      <time total="221">61</time>
+      <playStatus>PLAY_STATE</playStatus>
+      <shuffleSetting>SHUFFLE_OFF</shuffleSetting>
+      <repeatSetting>REPEAT_OFF</repeatSetting>
+      <skipPreviousEnabled />
     </nowPlaying>
   </nowPlayingUpdated>
 </updates>
