@@ -296,6 +296,26 @@ _Figure 1c - Service Response, Music Library on NAS (STORED\_MUSIC)_
 ```
 
 
+# Power Management
+
+The `/powerManagement` service returns information about the power state and battery capability of the device.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/powerManagement
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<powerManagementResponse>
+  <powerState>FullPower</powerState>
+  <battery>
+    <capable>false</capable>
+  </battery>
+</powerManagementResponse>
+```
+
+
 # Presets
 
 The `/presets` service returns information about what presets have been stored to the device.
@@ -466,6 +486,115 @@ _Figure 1c - Service Websocket Update Event_
     </presets>
   </presetsUpdated>
 </updates>
+```
+
+
+# Select (LOCAL_INTERNET_RADIO)
+
+The `/select` service selects new media content to play on the device.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.  A `nowSelectionUpdated` websocket event will also be generated (before the `nowPlayingUpdated` websocket event) if the selection changes, which contains the updated Selection status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/select
+```
+_Figure 1a - Service Request, POST Body_
+```
+<ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoiWFhYWFhYWFhYWCIsImltYWdlVXJsIjoiIiwic3RyZWFtVXJsIjoiaHR0cHM6Ly9mcmVldGVzdGRhdGEuY29tL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDIxLzA5L0ZyZWVfVGVzdF9EYXRhXzFNQl9NUDMubXAzIn0%3D" isPresetable="true">
+    <itemName>Jmn 8096</itemName>
+</ContentItem>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="9070658C9D4A">
+  <nowSelectionUpdated>
+    <preset id="0">
+      <ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoiWFhYWFhYWFhYWCIsImltYWdlVXJsIjoiIiwic3RyZWFtVXJsIjoiaHR0cHM6Ly9mcmVldGVzdGRhdGEuY29tL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDIxLzA5L0ZyZWVfVGVzdF9EYXRhXzFNQl9NUDMubXAzIn0%3D" isPresetable="true">
+        <itemName>Jmn 8096</itemName>
+      </ContentItem>
+    </preset>
+  </nowSelectionUpdated>
+</updates>
+```
+_Figure 1d - Service Websocket Update Event_
+```
+<nowPlayingUpdated>
+  <nowPlaying deviceID="9070658C9D4A" source="LOCAL_INTERNET_RADIO" sourceAccount="">
+    <ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoiWFhYWFhYWFhYWCIsImltYWdlVXJsIjoiIiwic3RyZWFtVXJsIjoiaHR0cHM6Ly9mcmVldGVzdGRhdGEuY29tL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDIxLzA5L0ZyZWVfVGVzdF9EYXRhXzFNQl9NUDMubXAzIn0%3D" sourceAccount="" isPresetable="true">
+      <itemName>Jmn 8096</itemName>
+    </ContentItem>
+    <track>XXXXXXXXXX</track>
+    <artist />
+    <album />
+    <stationName>XXXXXXXXXX</stationName>
+    <art artImageStatus="SHOW_DEFAULT_IMAGE" />
+    <playStatus>BUFFERING_STATE</playStatus>
+    <streamType>RADIO_STREAMING</streamType>
+  </nowPlaying>
+</nowPlayingUpdated>
+```
+
+
+# Select (TUNEIN radio station)
+
+The `/select` service selects new media content to play on the device.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.  A `nowSelectionUpdated` websocket event will also be generated (before the `nowPlayingUpdated` websocket event) if the selection changes, which contains the updated Selection status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/select
+```
+_Figure 1a - Service Request, POST Body_
+```
+<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
+  <itemName>K-LOVE 2000s</itemName>
+  <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+</ContentItem>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="9070658C9D4A">
+  <nowSelectionUpdated>
+    <preset id="2">
+      <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
+        <itemName>K-LOVE 2000s</itemName>
+        <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+      </ContentItem>
+    </preset>
+  </nowSelectionUpdated>
+</updates>
+```
+_Figure 1d - Service Websocket Update Event_
+```
+<nowPlayingUpdated>
+  <nowPlaying deviceID="9070658C9D4A" source="TUNEIN" sourceAccount="">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
+      <itemName>K-LOVE 2000s</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+    </ContentItem>
+    <track>K-LOVE 2000s</track>
+    <artist>Third Day - Call My Name (Revelation)</artist>
+    <album />
+    <stationName>K-LOVE 2000s</stationName>
+    <art artImageStatus="IMAGE_PRESENT">http://cdn-albums.tunein.com/gn/QBV6BPZVK6g.jpg</art>
+    <favoriteEnabled />
+    <playStatus>PLAY_STATE</playStatus>
+    <streamType>RADIO_STREAMING</streamType>
+    <isFavorite />
+  </nowPlaying>
+</nowPlayingUpdated>
 ```
 
 
