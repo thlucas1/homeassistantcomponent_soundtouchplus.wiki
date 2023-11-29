@@ -37,52 +37,52 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <capabilities deviceID="9070658C9D4A">
-    <networkConfig>
-        <dualMode>true</dualMode>
-        <wsapiproxy>true</wsapiproxy>
-        <allInterfacesSupported />
-        <wlanInterfaces />
-        <security />
-    </networkConfig>
-    <dspCapabilities>
-        <dspMonoStereo available="false" />
-    </dspCapabilities>
-    <lightswitch>false</lightswitch>
-    <clockDisplay>false</clockDisplay>
-    <capability name="systemtimeout" url="/systemtimeout" info="" />
-    <capability name="rebroadcastlatencymode" url="/rebroadcastlatencymode" info="" />
-    <lrStereoCapable>true</lrStereoCapable>
-    <bcoresetCapable>false</bcoresetCapable>
-    <disablePowerSaving>true</disablePowerSaving>
+  <networkConfig>
+    <dualMode>true</dualMode>
+    <wsapiproxy>true</wsapiproxy>
+    <allInterfacesSupported />
+    <wlanInterfaces />
+    <security />
+  </networkConfig>
+  <dspCapabilities>
+    <dspMonoStereo available="false" />
+  </dspCapabilities>
+  <lightswitch>false</lightswitch>
+  <clockDisplay>false</clockDisplay>
+  <capability name="systemtimeout" url="/systemtimeout" info="" />
+  <capability name="rebroadcastlatencymode" url="/rebroadcastlatencymode" info="" />
+  <lrStereoCapable>true</lrStereoCapable>
+  <bcoresetCapable>false</bcoresetCapable>
+  <disablePowerSaving>true</disablePowerSaving>
 </capabilities>
 ```
 _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <capabilities deviceID="E8EB11B9B723">
-    <networkConfig>
-        <dualMode>true</dualMode>
-        <wsapiproxy>true</wsapiproxy>
-        <allInterfacesSupported />
-        <wlanInterfaces />
-        <security />
-    </networkConfig>
-    <dspCapabilities>
-        <dspMonoStereo available="false" />
-    </dspCapabilities>
-    <lightswitch>false</lightswitch>
-    <clockDisplay>false</clockDisplay>
-    <capability name="audiodspcontrols" url="/audiodspcontrols" info="" />
-    <capability name="audiospeakerattributeandsetting" url="/audiospeakerattributeandsetting" info="" />
-    <capability name="productcechdmicontrol" url="/productcechdmicontrol" info="" />
-    <capability name="producthdmiassignmentcontrols" url="/producthdmiassignmentcontrols" info="" />
-    <capability name="audioproducttonecontrols" url="/audioproducttonecontrols" info="" />
-    <capability name="audioproductlevelcontrols" url="/audioproductlevelcontrols" info="" />
-    <capability name="systemtimeoutcontrol" url="/systemtimeoutcontrol" info="" />
-    <capability name="rebroadcastlatencymode" url="/rebroadcastlatencymode" info="" />
-    <lrStereoCapable>false</lrStereoCapable>
-    <bcoresetCapable>false</bcoresetCapable>
-    <disablePowerSaving>false</disablePowerSaving>
+  <networkConfig>
+    <dualMode>true</dualMode>
+    <wsapiproxy>true</wsapiproxy>
+    <allInterfacesSupported />
+    <wlanInterfaces />
+    <security />
+  </networkConfig>
+  <dspCapabilities>
+    <dspMonoStereo available="false" />
+  </dspCapabilities>
+  <lightswitch>false</lightswitch>
+  <clockDisplay>false</clockDisplay>
+  <capability name="audiodspcontrols" url="/audiodspcontrols" info="" />
+  <capability name="audiospeakerattributeandsetting" url="/audiospeakerattributeandsetting" info="" />
+  <capability name="productcechdmicontrol" url="/productcechdmicontrol" info="" />
+  <capability name="producthdmiassignmentcontrols" url="/producthdmiassignmentcontrols" info="" />
+  <capability name="audioproducttonecontrols" url="/audioproducttonecontrols" info="" />
+  <capability name="audioproductlevelcontrols" url="/audioproductlevelcontrols" info="" />
+  <capability name="systemtimeoutcontrol" url="/systemtimeoutcontrol" info="" />
+  <capability name="rebroadcastlatencymode" url="/rebroadcastlatencymode" info="" />
+  <lrStereoCapable>false</lrStereoCapable>
+  <bcoresetCapable>false</bcoresetCapable>
+  <disablePowerSaving>false</disablePowerSaving>
 </capabilities>
 ```
 
@@ -101,100 +101,100 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <info deviceID="9070658C9D4A">
-    <name>SoundTouch 10</name>
-    <type>SoundTouch 10</type>
-    <margeAccountUUID>6146078</margeAccountUUID>
-    <components>
-        <component>
-            <componentCategory>SCM</componentCategory>
-            <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
-            <serialNumber>P7277179802739342030120</serialNumber>
-        </component>
-        <component>
-            <componentCategory>PackagedProduct</componentCategory>
-            <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
-            <serialNumber>069234P72787710AE</serialNumber>
-        </component>
-    </components>
-    <margeURL>https://streaming.bose.com</margeURL>
-    <networkInfo type="SCM">
-        <macAddress>9070658C9D4A</macAddress>
-        <ipAddress>192.168.1.131</ipAddress>
-    </networkInfo>
-    <networkInfo type="SMSC">
-        <macAddress>341513FBEEAE</macAddress>
-        <ipAddress>192.168.1.131</ipAddress>
-    </networkInfo>
-    <moduleType>sm2</moduleType>
-    <variant>rhino</variant>
-    <variantMode>normal</variantMode>
-    <countryCode>US</countryCode>
-    <regionCode>US</regionCode>
+  <name>SoundTouch 10</name>
+  <type>SoundTouch 10</type>
+  <margeAccountUUID>6146078</margeAccountUUID>
+  <components>
+    <component>
+      <componentCategory>SCM</componentCategory>
+      <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
+      <serialNumber>P7277179802739342030120</serialNumber>
+    </component>
+    <component>
+      <componentCategory>PackagedProduct</componentCategory>
+      <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
+      <serialNumber>069234P72787710AE</serialNumber>
+    </component>
+  </components>
+  <margeURL>https://streaming.bose.com</margeURL>
+  <networkInfo type="SCM">
+    <macAddress>9070658C9D4A</macAddress>
+    <ipAddress>192.168.1.131</ipAddress>
+  </networkInfo>
+  <networkInfo type="SMSC">
+    <macAddress>341513FBEEAE</macAddress>
+    <ipAddress>192.168.1.131</ipAddress>
+  </networkInfo>
+  <moduleType>sm2</moduleType>
+  <variant>rhino</variant>
+  <variantMode>normal</variantMode>
+  <countryCode>US</countryCode>
+  <regionCode>US</regionCode>
 </info>
 ```
 _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <info deviceID="E8EB11B9B723">
-    <name>Bose SoundTouch 300</name>
-    <type>SoundTouch 300</type>
-    <margeAccountUUID>6146078</margeAccountUUID>
-    <components>
-        <component>
-            <componentCategory>SCM</componentCategory>
-            <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
-            <serialNumber>e8eb11b9b723</serialNumber>
-        </component>
-        <component>
-            <componentCategory>PackagedProduct</componentCategory>
-            <softwareVersion>1.16.7.5043495</softwareVersion>
-            <serialNumber>073992P72221440AE</serialNumber>
-        </component>
-        <component>
-            <componentCategory>F0</componentCategory>
-            <softwareVersion>1.8.1.12410</softwareVersion>
-            <serialNumber>n/a</serialNumber>
-        </component>
-        <component>
-            <componentCategory>BLOB</componentCategory>
-            <softwareVersion>1.16.7.5043495</softwareVersion>
-            <serialNumber>n/a</serialNumber>
-        </component>
-        <component>
-            <componentCategory>BASS</componentCategory>
-            <softwareVersion>01.09.15</softwareVersion>
-            <serialNumber>n/a</serialNumber>
-        </component>
-        <component>
-            <componentCategory>LPM</componentCategory>
-            <softwareVersion>1.16.7.12619: 2021-06-15T12:16:01 (Release)</softwareVersion>
-            <serialNumber>n/a</serialNumber>
-        </component>
-        <component>
-            <componentCategory>LPMBL</componentCategory>
-            <softwareVersion>1.0.0.7617</softwareVersion>
-            <serialNumber>n/a</serialNumber>
-        </component>
-        <component>
-            <componentCategory>LLW</componentCategory>
-            <softwareVersion>25</softwareVersion>
-            <serialNumber>n/a</serialNumber>
-        </component>
-    </components>
-    <margeURL>https://streaming.bose.com</margeURL>
-    <networkInfo type="SCM">
-        <macAddress>E8EB11B9B723</macAddress>
-        <ipAddress>192.168.1.130</ipAddress>
-    </networkInfo>
-    <networkInfo type="SMSC">
-        <macAddress>D43639610922</macAddress>
-        <ipAddress>192.168.1.130</ipAddress>
-    </networkInfo>
-    <moduleType>sm2</moduleType>
-    <variant>ginger</variant>
-    <variantMode>noap</variantMode>
-    <countryCode>US</countryCode>
-    <regionCode>US</regionCode>
+  <name>Bose SoundTouch 300</name>
+  <type>SoundTouch 300</type>
+  <margeAccountUUID>6146078</margeAccountUUID>
+  <components>
+    <component>
+      <componentCategory>SCM</componentCategory>
+      <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
+      <serialNumber>e8eb11b9b723</serialNumber>
+    </component>
+    <component>
+      <componentCategory>PackagedProduct</componentCategory>
+      <softwareVersion>1.16.7.5043495</softwareVersion>
+      <serialNumber>073992P72221440AE</serialNumber>
+    </component>
+    <component>
+      <componentCategory>F0</componentCategory>
+      <softwareVersion>1.8.1.12410</softwareVersion>
+      <serialNumber>n/a</serialNumber>
+    </component>
+    <component>
+      <componentCategory>BLOB</componentCategory>
+      <softwareVersion>1.16.7.5043495</softwareVersion>
+      <serialNumber>n/a</serialNumber>
+    </component>
+    <component>
+      <componentCategory>BASS</componentCategory>
+      <softwareVersion>01.09.15</softwareVersion>
+      <serialNumber>n/a</serialNumber>
+    </component>
+    <component>
+      <componentCategory>LPM</componentCategory>
+      <softwareVersion>1.16.7.12619: 2021-06-15T12:16:01 (Release)</softwareVersion>
+      <serialNumber>n/a</serialNumber>
+    </component>
+    <component>
+      <componentCategory>LPMBL</componentCategory>
+      <softwareVersion>1.0.0.7617</softwareVersion>
+      <serialNumber>n/a</serialNumber>
+    </component>
+    <component>
+      <componentCategory>LLW</componentCategory>
+      <softwareVersion>25</softwareVersion>
+      <serialNumber>n/a</serialNumber>
+    </component>
+  </components>
+  <margeURL>https://streaming.bose.com</margeURL>
+  <networkInfo type="SCM">
+    <macAddress>E8EB11B9B723</macAddress>
+    <ipAddress>192.168.1.130</ipAddress>
+  </networkInfo>
+  <networkInfo type="SMSC">
+    <macAddress>D43639610922</macAddress>
+    <ipAddress>192.168.1.130</ipAddress>
+  </networkInfo>
+  <moduleType>sm2</moduleType>
+  <variant>ginger</variant>
+  <variantMode>noap</variantMode>
+  <countryCode>US</countryCode>
+  <regionCode>US</regionCode>
 </info>
 ```
 
@@ -471,7 +471,7 @@ _Figure 1c - Service Websocket Update Event_
 
 # Service Availability
 
-The `/serviceAvailability` service returns information about what source services that the device supports.
+The `/serviceAvailability` service returns information about what [`/sources`](#source) services the device supports.
 
 _Figure 1 - Service Request_
 ```
