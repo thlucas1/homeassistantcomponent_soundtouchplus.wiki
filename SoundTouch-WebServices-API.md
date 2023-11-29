@@ -199,7 +199,7 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 
 
-# List Media Servers
+# Media Servers List
 
 The `/listMediaServers` service returns information about what UPnP (DLNA) media servers are detected by the device.  The devices returned should also have corresponding sourceAccount values in the [sources](#sources) list.
 
@@ -316,7 +316,7 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 
 
-# Presets
+# Preset List
 
 The `/presets` service returns information about what presets have been stored to the device.
 
@@ -362,53 +362,7 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 
 
-# Recents
-
-The `/recents` service returns information about media content that has been played on the device recently.
-
-_Figure 1 - Service Request_
-```
-http://192.168.1.131:8090/recents
-```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<recents>
-  <recent deviceID="9070658C9D4A" utcTime="1701202831">
-    <contentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
-      <itemName>MercyMe, It's Christmas!</itemName>
-    </contentItem>
-  </recent>
-  <recent deviceID="9070658C9D4A" utcTime="1700232917" id="2487503626">
-    <contentItem source="LOCAL_MUSIC" type="track" location="track:2590" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
-      <itemName>Baby It's Cold Outside - ANNE MURRAY</itemName>
-    </contentItem>
-  </recent>
-  <recent deviceID="9070658C9D4A" utcTime="1700232868" id="2487503618">
-    <contentItem source="LOCAL_MUSIC" type="track" location="track:2281" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
-      <itemName>You're Worthy of My Praise (feat. Barlowgirl)</itemName>
-    </contentItem>
-  </recent>
-  <recent deviceID="9070658C9D4A" utcTime="1699027517" id="2485930515">
-    <contentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoidGVzdCBzdGF0aW9uIiwiaW1hZ2VVcmwiOiIiLCJzdHJlYW1VcmwiOiJodHRwczovL2ZyZWV0ZXN0ZGF0YS5jb20vd3AtY29udGVudC91cGxvYWRzLzIwMjEvMDkvRnJlZV9UZXN0X0RhdGFfMU1CX01QMy5tcDMifQ%3D%3D" sourceAccount="" isPresetable="true">
-      <itemName>test station</itemName>
-    </contentItem>
-  </recent>
-  <recent deviceID="9070658C9D4A" utcTime="1697087351" id="2482861958">
-    <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33255" sourceAccount="" isPresetable="true">
-      <itemName>89.7 | The River (College Radio)</itemName>
-    </contentItem>
-  </recent>
-  <recent deviceID="9070658C9D4A" utcTime="1697084775" id="2482052465">
-    <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s297990" sourceAccount="" isPresetable="true">
-      <itemName>MSNBC</itemName>
-    </contentItem>
-  </recent>
-</recents>
-```
-
-
-# Remove Preset
+# Preset Remove
 
 The `/removePreset` service removes an existing preset from the device.  A maximum of 6 presets may be removed from the device.
 
@@ -486,6 +440,146 @@ _Figure 1c - Service Websocket Update Event_
     </presets>
   </presetsUpdated>
 </updates>
+```
+
+
+# Preset Store
+
+The `/storePreset` service stores a preset to the device.  A maximum of 6 presets may be stored to the device.
+
+If the preset id value already exists in the preset list, then the existing preset information is overlaid.  If the preset content item values match an existing preset content item in the preset list, then the existing preset item is moved to the slot (1-6) specified by the new preset `id` value.
+
+The response of this request contains the updated preset list.
+
+The POST method of this service request will generate a `presetsUpdated` websocket event, which contains the updated preset list.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/storePreset
+```
+_Figure 1a - Service Request, POST Body_
+```
+<preset id="3" createdOn="1696133215" updatedOn="1696133215">
+  <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+    <itemName>K-LOVE 90s</itemName>
+    <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+  </ContentItem>
+</preset>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<presets>
+  <preset id="1">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" isPresetable="true">
+      <itemName>K-LOVE Radio</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="2">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" isPresetable="true">
+      <itemName>K-LOVE 2000s</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="3" createdOn="1701220500" updatedOn="1701220500">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" isPresetable="true">
+      <itemName>K-LOVE 90s</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="5">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" isPresetable="true">
+      <itemName>K-LOVE Christmas Radio</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="6">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s320961" isPresetable="true">
+      <itemName>K-LOVE Birthday Blend</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000</containerArt>
+    </ContentItem>
+  </preset>
+</presets>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="E8EB11B9B723">
+  <presetsUpdated>
+    <presets>
+      <preset id="1" createdOn="1700536011" updatedOn="1700536011">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
+          <itemName>K-LOVE Radio</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+        </ContentItem>
+      </preset>
+      <preset id="2" createdOn="1700536010" updatedOn="1700536010">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
+          <itemName>K-LOVE 2000s</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+        </ContentItem>
+      </preset>
+      <preset id="3" createdOn="1701220837" updatedOn="1701220837">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+          <itemName>My Copy K-Love 90s</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+        </ContentItem>
+      </preset>
+      <preset id="5" createdOn="1700536011" updatedOn="1700536011">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" sourceAccount="" isPresetable="true">
+          <itemName>K-LOVE Christmas Radio</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+        </ContentItem>
+      </preset>
+    </presets>
+  </presetsUpdated>
+</updates>
+```
+
+
+# Recents List
+
+The `/recents` service returns information about media content that has been played on the device recently.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/recents
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<recents>
+  <recent deviceID="9070658C9D4A" utcTime="1701202831">
+    <contentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
+      <itemName>MercyMe, It's Christmas!</itemName>
+    </contentItem>
+  </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1700232917" id="2487503626">
+    <contentItem source="LOCAL_MUSIC" type="track" location="track:2590" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
+      <itemName>Baby It's Cold Outside - ANNE MURRAY</itemName>
+    </contentItem>
+  </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1700232868" id="2487503618">
+    <contentItem source="LOCAL_MUSIC" type="track" location="track:2281" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
+      <itemName>You're Worthy of My Praise (feat. Barlowgirl)</itemName>
+    </contentItem>
+  </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1699027517" id="2485930515">
+    <contentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoidGVzdCBzdGF0aW9uIiwiaW1hZ2VVcmwiOiIiLCJzdHJlYW1VcmwiOiJodHRwczovL2ZyZWV0ZXN0ZGF0YS5jb20vd3AtY29udGVudC91cGxvYWRzLzIwMjEvMDkvRnJlZV9UZXN0X0RhdGFfMU1CX01QMy5tcDMifQ%3D%3D" sourceAccount="" isPresetable="true">
+      <itemName>test station</itemName>
+    </contentItem>
+  </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1697087351" id="2482861958">
+    <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33255" sourceAccount="" isPresetable="true">
+      <itemName>89.7 | The River (College Radio)</itemName>
+    </contentItem>
+  </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1697084775" id="2482052465">
+    <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s297990" sourceAccount="" isPresetable="true">
+      <itemName>MSNBC</itemName>
+    </contentItem>
+  </recent>
+</recents>
 ```
 
 
@@ -809,7 +903,7 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 
 
-# Sources
+# Sources List
 
 The `/sources` service returns information about what sources the device supports (e.g. AIRPLAY, AUX, LOCAL_MUSIC, STORED_MUSIC, BLUETOOTH, SPOTIFY, ALEXA, QPLAY, TUNEIN, etc).
 
@@ -863,100 +957,6 @@ _Figure 1c - Service Websocket Update Event_
       <ContentItem source="STANDBY" isPresetable="false" />
     </nowPlaying>
   </nowPlayingUpdated>
-</updates>
-```
-
-
-# Store Preset
-
-The `/storePreset` service stores a preset to the device.  A maximum of 6 presets may be stored to the device.
-
-If the preset id value already exists in the preset list, then the existing preset information is overlaid.  If the preset content item values match an existing preset content item in the preset list, then the existing preset item is moved to the slot (1-6) specified by the new preset `id` value.
-
-The response of this request contains the updated preset list.
-
-The POST method of this service request will generate a `presetsUpdated` websocket event, which contains the updated preset list.
-
-_Figure 1 - Service Request_
-```
-http://192.168.1.131:8090/storePreset
-```
-_Figure 1a - Service Request, POST Body_
-```
-<preset id="3" createdOn="1696133215" updatedOn="1696133215">
-  <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
-    <itemName>K-LOVE 90s</itemName>
-    <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
-  </ContentItem>
-</preset>
-```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<presets>
-  <preset id="1">
-    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" isPresetable="true">
-      <itemName>K-LOVE Radio</itemName>
-      <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
-    </ContentItem>
-  </preset>
-  <preset id="2">
-    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" isPresetable="true">
-      <itemName>K-LOVE 2000s</itemName>
-      <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
-    </ContentItem>
-  </preset>
-  <preset id="3" createdOn="1701220500" updatedOn="1701220500">
-    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" isPresetable="true">
-      <itemName>K-LOVE 90s</itemName>
-      <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
-    </ContentItem>
-  </preset>
-  <preset id="5">
-    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" isPresetable="true">
-      <itemName>K-LOVE Christmas Radio</itemName>
-      <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
-    </ContentItem>
-  </preset>
-  <preset id="6">
-    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s320961" isPresetable="true">
-      <itemName>K-LOVE Birthday Blend</itemName>
-      <containerArt>http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000</containerArt>
-    </ContentItem>
-  </preset>
-</presets>
-```
-_Figure 1c - Service Websocket Update Event_
-```
-<updates deviceID="E8EB11B9B723">
-  <presetsUpdated>
-    <presets>
-      <preset id="1" createdOn="1700536011" updatedOn="1700536011">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
-          <itemName>K-LOVE Radio</itemName>
-          <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
-        </ContentItem>
-      </preset>
-      <preset id="2" createdOn="1700536010" updatedOn="1700536010">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
-          <itemName>K-LOVE 2000s</itemName>
-          <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
-        </ContentItem>
-      </preset>
-      <preset id="3" createdOn="1701220837" updatedOn="1701220837">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
-          <itemName>My Copy K-Love 90s</itemName>
-          <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
-        </ContentItem>
-      </preset>
-      <preset id="5" createdOn="1700536011" updatedOn="1700536011">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" sourceAccount="" isPresetable="true">
-          <itemName>K-LOVE Christmas Radio</itemName>
-          <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
-        </ContentItem>
-      </preset>
-    </presets>
-  </presetsUpdated>
 </updates>
 ```
 
@@ -1124,4 +1124,185 @@ _Figure 1c - Service Websocket Update Event_
     </volume>
   </volumeUpdated>
 </updates>
+```
+
+
+# Zone Add Member
+
+The `/addZoneSlave` service adds new members to an existing multi-room zone for the device.  A multi-room zone must exist prior to issuing this service call (use the `setZone` service to create a new zone if necessary).
+
+The POST method of this service request will generate a `zoneUpdated` websocket event, which contains the updated zone information.  A `zoneUpdated` websocket event will also be sent to each MEMBER device (both new and existing members) of the zone.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/addZoneSlave
+```
+_Figure 1a - Service Request, POST Body_  
+Ensure that the `zone master` attribute value contains the MASTER zone device id.
+```
+<zone master="9070658C9D4A">
+  <member ipaddress="192.168.1.132">F9BC35A6D825</member>
+  <member ipaddress="192.168.1.133">B8BD47C7F452</member>
+</zone>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_  
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/addZoneSlave</status>
+```
+_Figure 1c - Service Websocket Update Events_  
+Update received by the MASTER device that created the zone.  The response will contain ALL members that are currently part of the zone.
+```
+<updates deviceID="9070658C9D4A">
+  <zoneUpdated>
+    <zone master="9070658C9D4A">
+      <member ipaddress="192.168.1.131">9070658C9D4A</member>
+      <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+      <member ipaddress="192.168.1.132">F9BC35A6D825</member>
+      <member ipaddress="192.168.1.133">B8BD47C7F452</member>
+    </zone>
+  </zoneUpdated>
+</updates>
+```
+Update received by each MEMBER device that is a part of the new zone.  The response will contain ALL members that are currently part of the zone.
+```
+<updates deviceID="E8EB11B9B723">
+  <zoneUpdated>
+    <zone master="9070658C9D4A" senderIPAddress="192.168.1.131" senderIsMaster="true">
+      <member ipaddress="192.168.1.131">9070658C9D4A</member>
+      <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+      <member ipaddress="192.168.1.132">F9BC35A6D825</member>
+      <member ipaddress="192.168.1.133">B8BD47C7F452</member>
+    </zone>
+  </zoneUpdated>
+</updates>
+```
+
+
+# Zone Create
+
+The `/setZone` service creates a new multi-room zone for the device.  The device that issues the command is the MASTER device by default.
+
+The POST method of this service request will generate a `zoneUpdated` websocket event, which contains the updated zone information.  A `zoneUpdated` websocket event will also be sent to each MEMBER device of the zone.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/setZone
+```
+_Figure 1a - Service Request, POST Body_  
+When creating a zone, ensure that the `zone master` attribute value and the first `member` node value are the same.
+```
+<zone master="9070658C9D4A">
+  <member ipaddress="192.168.1.131">9070658C9D4A</member>
+  <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+</zone>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/setZone</status>
+```
+_Figure 1c - Service Websocket Update Events_  
+Update received by the MASTER device that created the new zone.
+```
+<updates deviceID="9070658C9D4A">
+  <zoneUpdated>
+    <zone master="9070658C9D4A">
+      <member ipaddress="192.168.1.131">9070658C9D4A</member>
+      <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+    </zone>
+  </zoneUpdated>
+</updates>
+```
+Update received by each MEMBER device that is a part of the new zone.
+```
+<updates deviceID="E8EB11B9B723">
+  <zoneUpdated>
+    <zone master="9070658C9D4A" senderIPAddress="192.168.1.131" senderIsMaster="true">
+      <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+    </zone>
+  </zoneUpdated>
+</updates>
+```
+
+
+# Zone Remove Member
+
+The `/removeZoneSlave` service adds new members to an existing multi-room zone for the device.  A multi-room zone must exist prior to issuing this service call (use the `setZone` service to create a new zone if necessary).
+
+The POST method of this service request will generate a `zoneUpdated` websocket event, which contains the updated zone information.  A `zoneUpdated` websocket event will also be sent to each MEMBER device (both new and existing members) of the zone.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/removeZoneSlave
+```
+_Figure 1a - Service Request, POST Body_  
+Ensure that the `zone master` attribute value contains the MASTER zone device id.
+```
+<zone master="9070658C9D4A">
+  <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+</zone>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/removeZoneSlave</status>
+```
+_Figure 1c - Service Websocket Update Events_  
+Update received by the MASTER device that created the zone.  The response will contain ALL members that are currently part of the zone.
+```
+<updates deviceID="9070658C9D4A">
+  <zoneUpdated>
+    <zone master="9070658C9D4A">
+      <member ipaddress="192.168.1.131">9070658C9D4A</member>
+      <member ipaddress="192.168.1.132">F9BC35A6D825</member>
+      <member ipaddress="192.168.1.133">B8BD47C7F452</member>
+    </zone>
+  </zoneUpdated>
+</updates>
+```
+Update received by each MEMBER device that is a part of the new zone.  The response will contain ALL members that are currently part of the zone.
+```
+<updates deviceID="E8EB11B9B723">
+  <zoneUpdated>
+    <zone master="9070658C9D4A" senderIPAddress="192.168.1.131" senderIsMaster="true">
+      <member ipaddress="192.168.1.131">9070658C9D4A</member>
+      <member ipaddress="192.168.1.132">F9BC35A6D825</member>
+      <member ipaddress="192.168.1.133">B8BD47C7F452</member>
+    </zone>
+  </zoneUpdated>
+</updates>
+```
+
+
+# Zone Status
+
+The `/getZone` service returns information about multi-room zone setup for the device.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/getZone
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_  
+ Response returned if the device is not part of a zone.
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<zone />
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_  
+ Response returned if the device is a MASTER of a zone.  In this case, the MASTER is the ST-10 device and the (one and only) group member is the ST-300.
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<zone master="9070658C9D4A">
+  <member ipaddress="192.168.1.131">9070658C9D4A</member>
+  <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+</zone>
+```
+_Figure 1c - Service Response, ST-10 Wireless Speaker_  
+ Response returned if the device is a MEMBER of a zone.  In this case, the MASTER is the ST-10 device and the (one and only) group member is the ST-300.
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<zone master="9070658C9D4A" senderIPAddress="192.168.1.131" senderIsMaster="true">
+  <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+</zone>
 ```
