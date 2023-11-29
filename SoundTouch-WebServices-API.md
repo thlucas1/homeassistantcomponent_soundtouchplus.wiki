@@ -211,8 +211,8 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <ListMediaServersResponse>
-    <media_server id="2f402f80-da50-11e1-9b23-123456789012" mac="0017886e13fe" ip="192.168.1.4" manufacturer="Signify" model_name="Philips hue bridge 2015" friendly_name="Hue Bridge (192.168.1.4)" model_description="Philips hue Personal Wireless Lighting" location="http://192.168.1.4:80/description.xml" />
-    <media_server id="d09708a1-5953-44bc-a413-123456789012" mac="S-1-5-21-240303764-901663538-1234567890-1001" ip="192.168.1.5" manufacturer="Microsoft Corporation" model_name="Windows Media Player Sharing" friendly_name="My NAS Media Library" model_description="" location="http://192.168.1.5:2869/upnphost/udhisapi.dll?content=uuid:d09708a1-5953-44bc-a413-123456789012" />
+  <media_server id="2f402f80-da50-11e1-9b23-123456789012" mac="0017886e13fe" ip="192.168.1.4" manufacturer="Signify" model_name="Philips hue bridge 2015" friendly_name="Hue Bridge (192.168.1.4)" model_description="Philips hue Personal Wireless Lighting" location="http://192.168.1.4:80/description.xml" />
+  <media_server id="d09708a1-5953-44bc-a413-123456789012" mac="S-1-5-21-240303764-901663538-1234567890-1001" ip="192.168.1.5" manufacturer="Microsoft Corporation" model_name="Windows Media Player Sharing" friendly_name="My NAS Media Library" model_description="" location="http://192.168.1.5:2869/upnphost/udhisapi.dll?content=uuid:d09708a1-5953-44bc-a413-123456789012" />
 </ListMediaServersResponse>
 ```
 
@@ -306,38 +306,38 @@ http://192.168.1.131:8090/presets
 ```
 _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <presets>
-    <preset id="1">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" isPresetable="true">
-            <itemName>K-LOVE Radio</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="2">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" isPresetable="true">
-            <itemName>K-LOVE 2000s</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="3" createdOn="1701220500" updatedOn="1701220500">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" isPresetable="true">
-            <itemName>My Copy K-Love 90s</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="5">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" isPresetable="true">
-            <itemName>K-LOVE Christmas Radio</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="6">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s320961" isPresetable="true">
-            <itemName>K-LOVE Birthday Blend</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000</containerArt>
-        </ContentItem>
-    </preset>
+  <preset id="1">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" isPresetable="true">
+      <itemName>K-LOVE Radio</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="2">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" isPresetable="true">
+      <itemName>K-LOVE 2000s</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="3" createdOn="1701220500" updatedOn="1701220500">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" isPresetable="true">
+      <itemName>My Copy K-Love 90s</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="5">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" isPresetable="true">
+      <itemName>K-LOVE Christmas Radio</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="6">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s320961" isPresetable="true">
+      <itemName>K-LOVE Birthday Blend</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000</containerArt>
+    </ContentItem>
+  </preset>
 </presets>
 ```
 
@@ -352,39 +352,38 @@ http://192.168.1.131:8090/recents
 ```
 _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <recents>
-    <recent deviceID="9070658C9D4A" utcTime="1701202831">
-        <contentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
-            <itemName>MercyMe, It&apos;s Christmas!</itemName>
-        </contentItem>
-    </recent>
-    <recent deviceID="9070658C9D4A" utcTime="1700232917" id="2487503626">
-        <contentItem source="LOCAL_MUSIC" type="track" location="track:2590" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
-            <itemName>Baby It&apos;s Cold Outside - ANNE MURRAY</itemName>
-        </contentItem>
-    </recent>
-    <recent deviceID="9070658C9D4A" utcTime="1700232868" id="2487503618">
-        <contentItem source="LOCAL_MUSIC" type="track" location="track:2281" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
-            <itemName>You&apos;re Worthy of My Praise (feat. Barlowgirl)</itemName>
-        </contentItem>
-    </recent>
-    <recent deviceID="9070658C9D4A" utcTime="1699027517" id="2485930515">
-        <contentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoidGVzdCBzdGF0aW9uIiwiaW1hZ2VVcmwiOiIiLCJzdHJlYW1VcmwiOiJodHRwczovL2ZyZWV0ZXN0ZGF0YS5jb20vd3AtY29udGVudC91cGxvYWRzLzIwMjEvMDkvRnJlZV9UZXN0X0RhdGFfMU1CX01QMy5tcDMifQ%3D%3D" sourceAccount="" isPresetable="true">
-            <itemName>test station</itemName>
-        </contentItem>
-    </recent>
-    <recent deviceID="9070658C9D4A" utcTime="1697087351" id="2482861958">
-        <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33255" sourceAccount="" isPresetable="true">
-            <itemName>89.7 | The River (College Radio)</itemName>
-        </contentItem>
-    </recent>
-    <recent deviceID="9070658C9D4A" utcTime="1697084775" id="2482052465">
-        <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s297990" sourceAccount="" isPresetable="true">
-            <itemName>MSNBC</itemName>
-        </contentItem>
-    </recent>
-    </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1701202831">
+    <contentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+      <itemName>MercyMe, It's Christmas!</itemName>
+    </contentItem>
+  </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1700232917" id="2487503626">
+    <contentItem source="LOCAL_MUSIC" type="track" location="track:2590" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
+      <itemName>Baby It's Cold Outside - ANNE MURRAY</itemName>
+    </contentItem>
+  </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1700232868" id="2487503618">
+    <contentItem source="LOCAL_MUSIC" type="track" location="track:2281" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
+      <itemName>You're Worthy of My Praise (feat. Barlowgirl)</itemName>
+    </contentItem>
+  </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1699027517" id="2485930515">
+    <contentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoidGVzdCBzdGF0aW9uIiwiaW1hZ2VVcmwiOiIiLCJzdHJlYW1VcmwiOiJodHRwczovL2ZyZWV0ZXN0ZGF0YS5jb20vd3AtY29udGVudC91cGxvYWRzLzIwMjEvMDkvRnJlZV9UZXN0X0RhdGFfMU1CX01QMy5tcDMifQ%3D%3D" sourceAccount="" isPresetable="true">
+      <itemName>test station</itemName>
+    </contentItem>
+  </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1697087351" id="2482861958">
+    <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33255" sourceAccount="" isPresetable="true">
+      <itemName>89.7 | The River (College Radio)</itemName>
+    </contentItem>
+  </recent>
+  <recent deviceID="9070658C9D4A" utcTime="1697084775" id="2482052465">
+    <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s297990" sourceAccount="" isPresetable="true">
+      <itemName>MSNBC</itemName>
+    </contentItem>
+  </recent>
 </recents>
 ```
 
@@ -407,71 +406,65 @@ _Figure 1a - Service Request, POST Body_
 ```
 _Figure 1b - Service Response, ST-10 Wireless Speaker_
 ```
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <presets>
-    <preset id="1">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" isPresetable="true">
-            <itemName>K-LOVE Radio</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="2">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" isPresetable="true">
-            <itemName>K-LOVE 2000s</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="3" createdOn="1701220500" updatedOn="1701220500">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" isPresetable="true">
-            <itemName>K-LOVE 90s</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="5">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" isPresetable="true">
-            <itemName>K-LOVE Christmas Radio</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="6">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s320961" isPresetable="true">
-            <itemName>K-LOVE Birthday Blend</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000</containerArt>
-        </ContentItem>
-    </preset>
+  <preset id="1" createdOn="1700536011" updatedOn="1700536011">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
+      <itemName>K-LOVE Radio</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="2" createdOn="1700536010" updatedOn="1700536010">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
+      <itemName>K-LOVE 2000s</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="3" createdOn="1701220837" updatedOn="1701220837">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+      <itemName>My Copy K-Love 90s</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="5" createdOn="1700536011" updatedOn="1700536011">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" sourceAccount="" isPresetable="true">
+      <itemName>K-LOVE Christmas Radio</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+    </ContentItem>
+  </preset>
 </presets>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
 <updates deviceID="E8EB11B9B723">
-	<presetsUpdated>
-		<presets>
-			<preset id="1" createdOn="1700536011" updatedOn="1700536011">
-				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
-					<itemName>K-LOVE Radio</itemName>
-					<containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
-				</ContentItem>
-			</preset>
-			<preset id="2" createdOn="1700536010" updatedOn="1700536010">
-				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
-					<itemName>K-LOVE 2000s</itemName>
-					<containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
-				</ContentItem>
-			</preset>
-			<preset id="3" createdOn="1701220837" updatedOn="1701220837">
-				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
-					<itemName>My Copy K-Love 90s</itemName>
-					<containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
-				</ContentItem>
-			</preset>
-			<preset id="5" createdOn="1700536011" updatedOn="1700536011">
-				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" sourceAccount="" isPresetable="true">
-					<itemName>K-LOVE Christmas Radio</itemName>
-					<containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
-				</ContentItem>
-			</preset>
-		</presets>
-	</presetsUpdated>
+  <presetsUpdated>
+    <presets>
+      <preset id="1" createdOn="1700536011" updatedOn="1700536011">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
+          <itemName>K-LOVE Radio</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+        </ContentItem>
+      </preset>
+      <preset id="2" createdOn="1700536010" updatedOn="1700536010">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
+          <itemName>K-LOVE 2000s</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+        </ContentItem>
+      </preset>
+      <preset id="3" createdOn="1701220837" updatedOn="1701220837">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+          <itemName>My Copy K-Love 90s</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+        </ContentItem>
+      </preset>
+      <preset id="5" createdOn="1700536011" updatedOn="1700536011">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" sourceAccount="" isPresetable="true">
+          <itemName>K-LOVE Christmas Radio</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+        </ContentItem>
+      </preset>
+    </presets>
+  </presetsUpdated>
 </updates>
 ```
 
@@ -486,28 +479,28 @@ http://192.168.1.131:8090/serviceAvailability
 ```
 _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <serviceAvailability>
-    <services>
-        <service type="AIRPLAY" isAvailable="true" />
-        <service type="ALEXA" isAvailable="false" />
-        <service type="AMAZON" isAvailable="true" />
-        <service type="BLUETOOTH" isAvailable="false" reason="INVALID_SOURCE_TYPE" />
-        <service type="BMX" isAvailable="false" />
-        <service type="DEEZER" isAvailable="true" />
-        <service type="IHEART" isAvailable="true" />
-        <service type="LOCAL_INTERNET_RADIO" isAvailable="true" />
-        <service type="LOCAL_MUSIC" isAvailable="true" />
-        <service type="NOTIFICATION" isAvailable="false" />
-        <service type="PANDORA" isAvailable="true" />
-        <service type="QPLAY" isAvailable="false" />
-        <service type="RADIOPLAYER" isAvailable="true" />
-        <service type="SIRIUSXM_EVEREST" isAvailable="true" />
-        <service type="SPOTIFY" isAvailable="true" />
-        <service type="STORED_MUSIC_MEDIA_RENDERER" isAvailable="false" />
-        <service type="TUNEIN" isAvailable="true" />
-        <service type="UPNP" isAvailable="false" />
-    </services>
+  <services>
+    <service type="AIRPLAY" isAvailable="true" />
+    <service type="ALEXA" isAvailable="false" />
+    <service type="AMAZON" isAvailable="true" />
+    <service type="BLUETOOTH" isAvailable="false" reason="INVALID_SOURCE_TYPE" />
+    <service type="BMX" isAvailable="false" />
+    <service type="DEEZER" isAvailable="true" />
+    <service type="IHEART" isAvailable="true" />
+    <service type="LOCAL_INTERNET_RADIO" isAvailable="true" />
+    <service type="LOCAL_MUSIC" isAvailable="true" />
+    <service type="NOTIFICATION" isAvailable="false" />
+    <service type="PANDORA" isAvailable="true" />
+    <service type="QPLAY" isAvailable="false" />
+    <service type="RADIOPLAYER" isAvailable="true" />
+    <service type="SIRIUSXM_EVEREST" isAvailable="true" />
+    <service type="SPOTIFY" isAvailable="true" />
+    <service type="STORED_MUSIC_MEDIA_RENDERER" isAvailable="false" />
+    <service type="TUNEIN" isAvailable="true" />
+    <service type="UPNP" isAvailable="false" />
+  </services>
 </serviceAvailability>
 ```
 
@@ -524,21 +517,21 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <sources deviceID="9070658C9D4A">
-    <sourceItem source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="false">AirPlay2DefaultUserName</sourceItem>
-    <sourceItem source="ALEXA" status="READY" isLocal="false" multiroomallowed="true" />
-    <sourceItem source="AUX" sourceAccount="AUX" status="READY" isLocal="true" multiroomallowed="true">AUX IN</sourceItem>
-    <sourceItem source="BLUETOOTH" status="UNAVAILABLE" isLocal="true" multiroomallowed="true" />
-    <sourceItem source="LOCAL_INTERNET_RADIO" status="READY" isLocal="false" multiroomallowed="true" />
-    <sourceItem source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-123456789012" status="READY" isLocal="false" multiroomallowed="true">My Local Music</sourceItem>
-    <sourceItem source="NOTIFICATION" status="UNAVAILABLE" isLocal="false" multiroomallowed="true" />
-    <sourceItem source="QPLAY" sourceAccount="QPlay1UserName" status="UNAVAILABLE" isLocal="true" multiroomallowed="true">QPlay1UserName</sourceItem>
-    <sourceItem source="QPLAY" sourceAccount="QPlay2UserName" status="UNAVAILABLE" isLocal="true" multiroomallowed="true">QPlay2UserName</sourceItem>
-    <sourceItem source="SPOTIFY" sourceAccount="SpotifyAlexaUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">SpotifyAlexaUserName</sourceItem>
-    <sourceItem source="SPOTIFY" sourceAccount="SpotifyConnectUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">SpotifyConnectUserName</sourceItem>
-    <sourceItem source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" status="READY" isLocal="false" multiroomallowed="true">My Media Library</sourceItem>
-    <sourceItem source="STORED_MUSIC_MEDIA_RENDERER" sourceAccount="StoredMusicUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">StoredMusicUserName</sourceItem>
-    <sourceItem source="TUNEIN" status="READY" isLocal="false" multiroomallowed="true" />
-    <sourceItem source="UPNP" sourceAccount="UPnPUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">UPnPUserName</sourceItem>
+  <sourceItem source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="false">AirPlay2DefaultUserName</sourceItem>
+  <sourceItem source="ALEXA" status="READY" isLocal="false" multiroomallowed="true" />
+  <sourceItem source="AUX" sourceAccount="AUX" status="READY" isLocal="true" multiroomallowed="true">AUX IN</sourceItem>
+  <sourceItem source="BLUETOOTH" status="UNAVAILABLE" isLocal="true" multiroomallowed="true" />
+  <sourceItem source="LOCAL_INTERNET_RADIO" status="READY" isLocal="false" multiroomallowed="true" />
+  <sourceItem source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-123456789012" status="READY" isLocal="false" multiroomallowed="true">My Local Music</sourceItem>
+  <sourceItem source="NOTIFICATION" status="UNAVAILABLE" isLocal="false" multiroomallowed="true" />
+  <sourceItem source="QPLAY" sourceAccount="QPlay1UserName" status="UNAVAILABLE" isLocal="true" multiroomallowed="true">QPlay1UserName</sourceItem>
+  <sourceItem source="QPLAY" sourceAccount="QPlay2UserName" status="UNAVAILABLE" isLocal="true" multiroomallowed="true">QPlay2UserName</sourceItem>
+  <sourceItem source="SPOTIFY" sourceAccount="SpotifyAlexaUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">SpotifyAlexaUserName</sourceItem>
+  <sourceItem source="SPOTIFY" sourceAccount="SpotifyConnectUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">SpotifyConnectUserName</sourceItem>
+  <sourceItem source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" status="READY" isLocal="false" multiroomallowed="true">My Media Library</sourceItem>
+  <sourceItem source="STORED_MUSIC_MEDIA_RENDERER" sourceAccount="StoredMusicUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">StoredMusicUserName</sourceItem>
+  <sourceItem source="TUNEIN" status="READY" isLocal="false" multiroomallowed="true" />
+  <sourceItem source="UPNP" sourceAccount="UPnPUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">UPnPUserName</sourceItem>
 </sources>
 ```
 
@@ -561,11 +554,11 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 _Figure 1c - Service Websocket Update Event_
 ```
 <updates deviceID="9070658C9D4A">
-	<nowPlayingUpdated>
-		<nowPlaying deviceID="9070658C9D4A" source="STANDBY">
-			<ContentItem source="STANDBY" isPresetable="false" />
-		</nowPlaying>
-	</nowPlayingUpdated>
+  <nowPlayingUpdated>
+    <nowPlaying deviceID="9070658C9D4A" source="STANDBY">
+      <ContentItem source="STANDBY" isPresetable="false" />
+    </nowPlaying>
+  </nowPlayingUpdated>
 </updates>
 ```
 
@@ -595,71 +588,71 @@ _Figure 1a - Service Request, POST Body_
 ```
 _Figure 1b - Service Response, ST-10 Wireless Speaker_
 ```
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <presets>
-    <preset id="1">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" isPresetable="true">
-            <itemName>K-LOVE Radio</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="2">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" isPresetable="true">
-            <itemName>K-LOVE 2000s</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="3" createdOn="1701220500" updatedOn="1701220500">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" isPresetable="true">
-            <itemName>K-LOVE 90s</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="5">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" isPresetable="true">
-            <itemName>K-LOVE Christmas Radio</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
-        </ContentItem>
-    </preset>
-    <preset id="6">
-        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s320961" isPresetable="true">
-            <itemName>K-LOVE Birthday Blend</itemName>
-            <containerArt>http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000</containerArt>
-        </ContentItem>
-    </preset>
+  <preset id="1">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" isPresetable="true">
+      <itemName>K-LOVE Radio</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="2">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" isPresetable="true">
+      <itemName>K-LOVE 2000s</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="3" createdOn="1701220500" updatedOn="1701220500">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" isPresetable="true">
+      <itemName>K-LOVE 90s</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="5">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" isPresetable="true">
+      <itemName>K-LOVE Christmas Radio</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+    </ContentItem>
+  </preset>
+  <preset id="6">
+    <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s320961" isPresetable="true">
+      <itemName>K-LOVE Birthday Blend</itemName>
+      <containerArt>http://cdn-profiles.tunein.com/s320961/images/logog.png?t=637986892470000000</containerArt>
+    </ContentItem>
+  </preset>
 </presets>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
 <updates deviceID="E8EB11B9B723">
-	<presetsUpdated>
-		<presets>
-			<preset id="1" createdOn="1700536011" updatedOn="1700536011">
-				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
-					<itemName>K-LOVE Radio</itemName>
-					<containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
-				</ContentItem>
-			</preset>
-			<preset id="2" createdOn="1700536010" updatedOn="1700536010">
-				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
-					<itemName>K-LOVE 2000s</itemName>
-					<containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
-				</ContentItem>
-			</preset>
-			<preset id="3" createdOn="1701220837" updatedOn="1701220837">
-				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
-					<itemName>My Copy K-Love 90s</itemName>
-					<containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
-				</ContentItem>
-			</preset>
-			<preset id="5" createdOn="1700536011" updatedOn="1700536011">
-				<ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" sourceAccount="" isPresetable="true">
-					<itemName>K-LOVE Christmas Radio</itemName>
-					<containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
-				</ContentItem>
-			</preset>
-		</presets>
-	</presetsUpdated>
+  <presetsUpdated>
+    <presets>
+      <preset id="1" createdOn="1700536011" updatedOn="1700536011">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
+          <itemName>K-LOVE Radio</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
+        </ContentItem>
+      </preset>
+      <preset id="2" createdOn="1700536010" updatedOn="1700536010">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
+          <itemName>K-LOVE 2000s</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
+        </ContentItem>
+      </preset>
+      <preset id="3" createdOn="1701220837" updatedOn="1701220837">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309605" sourceAccount="" isPresetable="true">
+          <itemName>My Copy K-Love 90s</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000</containerArt>
+        </ContentItem>
+      </preset>
+      <preset id="5" createdOn="1700536011" updatedOn="1700536011">
+        <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s258421" sourceAccount="" isPresetable="true">
+          <itemName>K-LOVE Christmas Radio</itemName>
+          <containerArt>http://cdn-profiles.tunein.com/s258421/images/logog.png?t=637986893260000000</containerArt>
+        </ContentItem>
+      </preset>
+    </presets>
+  </presetsUpdated>
 </updates>
 ```
 
@@ -676,120 +669,120 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <supportedURLs deviceID="9070658C9D4A">
-	<URL location="/addGroup" />
-	<URL location="/addStation" />
-	<URL location="/addWirelessProfile" />
-	<URL location="/addZoneSlave" />
-	<URL location="/balance" />
-	<URL location="/bass" />
-	<URL location="/bassCapabilities" />
-	<URL location="/bluetoothInfo" />
-	<URL location="/bookmark" />
-	<URL location="/cancelPairLightswitch" />
-	<URL location="/capabilities" />
-	<URL location="/clearBluetoothPaired" />
-	<URL location="/clearPairedList" />
-	<URL location="/clockDisplay" />
-	<URL location="/clockTime" />
-	<URL location="/criticalError" />
-	<URL location="/DSPMonoStereo" />
-	<URL location="/enterBluetoothPairing" />
-	<URL location="/enterPairingMode" />
-	<URL location="/factoryDefault" />
-	<URL location="/genreStations" />
-	<URL location="/getActiveWirelessProfile" />
-	<URL location="/getBCOReset" />
-	<URL location="/getGroup" />
-	<URL location="/getZone" />
-	<URL location="/info" />
-	<URL location="/introspect" />
-	<URL location="/key" />
-	<URL location="/language" />
-	<URL location="/listMediaServers" />
-	<URL location="/lowPowerStandby" />
-	<URL location="/marge" />
-	<URL location="/marge" />
-	<URL location="/masterMsg" />
-	<URL location="/name" />
-	<URL location="/nameSource" />
-	<URL location="/navigate" />
-	<URL location="/netStats" />
-	<URL location="/networkInfo" />
-	<URL location="/notification" />
-	<URL location="/now_playing" />
-	<URL location="/nowPlaying" />
-	<URL location="/nowSelection" />
-	<URL location="/pairLightswitch" />
-	<URL location="/pdo" />
-	<URL location="/performWirelessSiteSurvey" />
-	<URL location="/playbackRequest" />
-	<URL location="/playNotification" />
-	<URL location="/powerManagement" />
-	<URL location="/powersaving" />
-	<URL location="/presets" />
-	<URL location="/pushCustomerSupportInfoToMarge" />
-	<URL location="/rebroadcastlatencymode" />
-	<URL location="/recents" />
-	<URL location="/removeGroup" />
-	<URL location="/removeMusicServiceAccount" />
-	<URL location="/removePreset" />
-	<URL location="/removeStation" />
-	<URL location="/removeZoneSlave" />
-	<URL location="/requestToken" />
-	<URL location="/search" />
-	<URL location="/searchStation" />
-	<URL location="/select" />
-	<URL location="/selectLastSoundTouchSource" />
-	<URL location="/selectLastSource" />
-	<URL location="/selectLastWiFiSource" />
-	<URL location="/selectLocalSource" />
-	<URL location="/selectPreset" />
-	<URL location="/serviceAvailability" />
-	<URL location="/setBCOReset" />
-	<URL location="/setComponentSoftwareVersion" />
-	<URL location="/setMargeAccount" />
-	<URL location="/setMusicServiceAccount" />
-	<URL location="/setMusicServiceOAuthAccount" />
-	<URL location="/setPairedStatus" />
-	<URL location="/setPairingStatus" />
-	<URL location="/setProductSerialNumber" />
-	<URL location="/setProductSoftwareVersion" />
-	<URL location="/setup" />
-	<URL location="/setWiFiRadio" />
-	<URL location="/setZone" />
-	<URL location="/slaveMsg" />
-	<URL location="/soundTouchConfigurationStatus" />
-	<URL location="/sourceDiscoveryStatus" />
-	<URL location="/sources" />
-	<URL location="/speaker" />
-	<URL location="/standby" />
-	<URL location="/stationInfo" />
-	<URL location="/storePreset" />
-	<URL location="/supportedURLs" />
-	<URL location="/swUpdateAbort" />
-	<URL location="/swUpdateCheck" />
-	<URL location="/swUpdateQuery" />
-	<URL location="/swUpdateStart" />
-	<URL location="/systemtimeout" />
-	<URL location="/test" />
-	<URL location="/trackInfo" />
-	<URL location="/updateGroup" />
-	<URL location="/userActivity" />
-	<URL location="/userPlayControl" />
-	<URL location="/userRating" />
-	<URL location="/userTrackControl" />
-	<URL location="/volume" />
+  <URL location="/addGroup" />
+  <URL location="/addStation" />
+  <URL location="/addWirelessProfile" />
+  <URL location="/addZoneSlave" />
+  <URL location="/balance" />
+  <URL location="/bass" />
+  <URL location="/bassCapabilities" />
+  <URL location="/bluetoothInfo" />
+  <URL location="/bookmark" />
+  <URL location="/cancelPairLightswitch" />
+  <URL location="/capabilities" />
+  <URL location="/clearBluetoothPaired" />
+  <URL location="/clearPairedList" />
+  <URL location="/clockDisplay" />
+  <URL location="/clockTime" />
+  <URL location="/criticalError" />
+  <URL location="/DSPMonoStereo" />
+  <URL location="/enterBluetoothPairing" />
+  <URL location="/enterPairingMode" />
+  <URL location="/factoryDefault" />
+  <URL location="/genreStations" />
+  <URL location="/getActiveWirelessProfile" />
+  <URL location="/getBCOReset" />
+  <URL location="/getGroup" />
+  <URL location="/getZone" />
+  <URL location="/info" />
+  <URL location="/introspect" />
+  <URL location="/key" />
+  <URL location="/language" />
+  <URL location="/listMediaServers" />
+  <URL location="/lowPowerStandby" />
+  <URL location="/marge" />
+  <URL location="/marge" />
+  <URL location="/masterMsg" />
+  <URL location="/name" />
+  <URL location="/nameSource" />
+  <URL location="/navigate" />
+  <URL location="/netStats" />
+  <URL location="/networkInfo" />
+  <URL location="/notification" />
+  <URL location="/now_playing" />
+  <URL location="/nowPlaying" />
+  <URL location="/nowSelection" />
+  <URL location="/pairLightswitch" />
+  <URL location="/pdo" />
+  <URL location="/performWirelessSiteSurvey" />
+  <URL location="/playbackRequest" />
+  <URL location="/playNotification" />
+  <URL location="/powerManagement" />
+  <URL location="/powersaving" />
+  <URL location="/presets" />
+  <URL location="/pushCustomerSupportInfoToMarge" />
+  <URL location="/rebroadcastlatencymode" />
+  <URL location="/recents" />
+  <URL location="/removeGroup" />
+  <URL location="/removeMusicServiceAccount" />
+  <URL location="/removePreset" />
+  <URL location="/removeStation" />
+  <URL location="/removeZoneSlave" />
+  <URL location="/requestToken" />
+  <URL location="/search" />
+  <URL location="/searchStation" />
+  <URL location="/select" />
+  <URL location="/selectLastSoundTouchSource" />
+  <URL location="/selectLastSource" />
+  <URL location="/selectLastWiFiSource" />
+  <URL location="/selectLocalSource" />
+  <URL location="/selectPreset" />
+  <URL location="/serviceAvailability" />
+  <URL location="/setBCOReset" />
+  <URL location="/setComponentSoftwareVersion" />
+  <URL location="/setMargeAccount" />
+  <URL location="/setMusicServiceAccount" />
+  <URL location="/setMusicServiceOAuthAccount" />
+  <URL location="/setPairedStatus" />
+  <URL location="/setPairingStatus" />
+  <URL location="/setProductSerialNumber" />
+  <URL location="/setProductSoftwareVersion" />
+  <URL location="/setup" />
+  <URL location="/setWiFiRadio" />
+  <URL location="/setZone" />
+  <URL location="/slaveMsg" />
+  <URL location="/soundTouchConfigurationStatus" />
+  <URL location="/sourceDiscoveryStatus" />
+  <URL location="/sources" />
+  <URL location="/speaker" />
+  <URL location="/standby" />
+  <URL location="/stationInfo" />
+  <URL location="/storePreset" />
+  <URL location="/supportedURLs" />
+  <URL location="/swUpdateAbort" />
+  <URL location="/swUpdateCheck" />
+  <URL location="/swUpdateQuery" />
+  <URL location="/swUpdateStart" />
+  <URL location="/systemtimeout" />
+  <URL location="/test" />
+  <URL location="/trackInfo" />
+  <URL location="/updateGroup" />
+  <URL location="/userActivity" />
+  <URL location="/userPlayControl" />
+  <URL location="/userRating" />
+  <URL location="/userTrackControl" />
+  <URL location="/volume" />
 </supportedURLs>
 ```
 _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 ... same list as Figure 1a above, but with the following additions:
-    <URL location="/audiodspcontrols" />
-    <URL location="/audioproductlevelcontrols" />
-    <URL location="/audioproducttonecontrols" />
-    <URL location="/audiospeakerattributeandsetting" />
-    <URL location="/productcechdmicontrol" />
-    <URL location="/producthdmiassignmentcontrols" />
+  <URL location="/audiodspcontrols" />
+  <URL location="/audioproductlevelcontrols" />
+  <URL location="/audioproducttonecontrols" />
+  <URL location="/audiospeakerattributeandsetting" />
+  <URL location="/productcechdmicontrol" />
+  <URL location="/producthdmiassignmentcontrols" />
 ```
 
 
@@ -811,20 +804,20 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <volume deviceID="9070658C9D4A">
-    <targetvolume>15</targetvolume>
-    <actualvolume>15</actualvolume>
-    <muteenabled>false</muteenabled>
+  <targetvolume>15</targetvolume>
+  <actualvolume>15</actualvolume>
+  <muteenabled>false</muteenabled>
 </volume>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
 <updates deviceID="9070658C9D4A">
-	<volumeUpdated>
-		<volume>
-			<targetvolume>15</targetvolume>
-			<actualvolume>15</actualvolume>
-			<muteenabled>false</muteenabled>
-		</volume>
-	</volumeUpdated>
+  <volumeUpdated>
+    <volume>
+      <targetvolume>15</targetvolume>
+      <actualvolume>15</actualvolume>
+      <muteenabled>false</muteenabled>
+    </volume>
+  </volumeUpdated>
 </updates>
 ```
