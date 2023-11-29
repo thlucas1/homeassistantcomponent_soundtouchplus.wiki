@@ -471,7 +471,7 @@ _Figure 1c - Service Websocket Update Event_
 
 # Service Availability
 
-The `/serviceAvailability` service returns information about what [`source`](#source) services the device supports.
+The `/serviceAvailability` service returns information about what [source](#sources) services the device supports.
 
 _Figure 1 - Service Request_
 ```
