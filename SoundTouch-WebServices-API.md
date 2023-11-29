@@ -205,7 +205,7 @@ The `/listMediaServers` service returns information about what UPnP (DLNA) media
 
 _Figure 1 - Service Request_
 ```
-http://192.168.1.131:8090/sources
+http://192.168.1.131:8090/listMediaServers
 ```
 _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
@@ -339,6 +339,53 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
         </ContentItem>
     </preset>
 </presets>
+```
+
+
+# Recents
+
+The `/recents` service returns information about media content that has been played on the device recently.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/recents
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<recents>
+    <recent deviceID="9070658C9D4A" utcTime="1701202831">
+        <contentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+            <itemName>MercyMe, It&apos;s Christmas!</itemName>
+        </contentItem>
+    </recent>
+    <recent deviceID="9070658C9D4A" utcTime="1700232917" id="2487503626">
+        <contentItem source="LOCAL_MUSIC" type="track" location="track:2590" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
+            <itemName>Baby It&apos;s Cold Outside - ANNE MURRAY</itemName>
+        </contentItem>
+    </recent>
+    <recent deviceID="9070658C9D4A" utcTime="1700232868" id="2487503618">
+        <contentItem source="LOCAL_MUSIC" type="track" location="track:2281" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" isPresetable="true">
+            <itemName>You&apos;re Worthy of My Praise (feat. Barlowgirl)</itemName>
+        </contentItem>
+    </recent>
+    <recent deviceID="9070658C9D4A" utcTime="1699027517" id="2485930515">
+        <contentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoidGVzdCBzdGF0aW9uIiwiaW1hZ2VVcmwiOiIiLCJzdHJlYW1VcmwiOiJodHRwczovL2ZyZWV0ZXN0ZGF0YS5jb20vd3AtY29udGVudC91cGxvYWRzLzIwMjEvMDkvRnJlZV9UZXN0X0RhdGFfMU1CX01QMy5tcDMifQ%3D%3D" sourceAccount="" isPresetable="true">
+            <itemName>test station</itemName>
+        </contentItem>
+    </recent>
+    <recent deviceID="9070658C9D4A" utcTime="1697087351" id="2482861958">
+        <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33255" sourceAccount="" isPresetable="true">
+            <itemName>89.7 | The River (College Radio)</itemName>
+        </contentItem>
+    </recent>
+    <recent deviceID="9070658C9D4A" utcTime="1697084775" id="2482052465">
+        <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s297990" sourceAccount="" isPresetable="true">
+            <itemName>MSNBC</itemName>
+        </contentItem>
+    </recent>
+    </recent>
+</recents>
 ```
 
 
