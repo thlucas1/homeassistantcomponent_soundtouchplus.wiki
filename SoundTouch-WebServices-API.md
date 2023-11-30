@@ -772,6 +772,53 @@ _Figure 1c - Service Websocket Update Event_
 ```
 
 
+# Select (PANDORA)
+
+The `/select` service selects new media content to play on the device.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/select
+```
+_Figure 1a - Service Request, POST Body_
+```
+<ContentItem source="PANDORA" location="78324812463748619" sourceAccount="MyPandora@yahoo.com" isPresetable="true">
+  <itemName>MercyMe Radio</itemName>
+  <containerArt>https://content-images.p-cdn.com/images/51/8c/74/06/8e734549b77c82dc86a76863/_500W_500H.jpg</containerArt>
+</ContentItem>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="9070658C9D4A">
+  <nowPlayingUpdated>
+    <nowPlaying deviceID="9070658C9D4A" source="PANDORA" sourceAccount="MyPandora@yahoo.com">
+      <ContentItem source="PANDORA" location="78324812463748619" sourceAccount="MyPandora@yahoo.com" isPresetable="true">
+        <itemName>MercyMe Radio</itemName>
+        <containerArt>https://content-images.p-cdn.com/images/51/8c/74/06/8e734549b77c82dc86a76863/_500W_500H.jpg</containerArt>
+      </ContentItem>
+      <track>Who Am I</track>
+      <artist>Casting Crowns</artist>
+      <album>Casting Crowns</album>
+      <stationName>MercyMe Radio</stationName>
+      <art artImageStatus="IMAGE_PRESENT">http://mediaserver-cont-dc6-2-v4v6.pandora.com/images/61/d4/1b/f7/b3a64c1d9fcc5040ca2812a4/1080W_1080H.jpg</art>
+      <time total="336">300</time>
+      <rating>NONE</rating>
+      <skipEnabled />
+      <rateEnabled />
+      <playStatus>PLAY_STATE</playStatus>
+    </nowPlaying>
+  </nowPlayingUpdated>
+</updates>
+```
+
+
 # Select (STORED_MUSIC)
 
 The `/select` service selects new media content to play on the device.
