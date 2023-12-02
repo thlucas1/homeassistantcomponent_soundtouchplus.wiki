@@ -217,6 +217,72 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 
 
+# Music Service - Get My Stations
+
+The `/navigate` service returns a list of your stored stations from the specified music service (e.g. PANDORA, etc).
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/navigate
+```
+_Figure 1a - Service Request, POST Body_
+Note that the `startItem` and `numItems` parameters do not seem to control what the names indicate!  This returns the entire list of the preferred stations from the music service.
+```
+<navigate source="PANDORA" sourceAccount="yourUserId" menu="radioStations">
+  <startItem>1</startItem>
+  <numItems>100</numItems>
+</navigate>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<navigateResponse source="PANDORA" sourceAccount="yourUserId">
+  <totalItems>4</totalItems>
+  <items>
+    <item>
+      <name>Shuffle</name>
+      <type>station</type>
+      <logo>https://www.pandora.com/img/shuffle_art_500W_500H.png</logo>
+      <token>78324812463748620</token>
+      <ContentItem source="PANDORA" location="78324812463748620" sourceAccount="yourUserId" isPresetable="true">
+        <itemName>Shuffle</itemName>
+        <containerArt>https://www.pandora.com/img/shuffle_art_500W_500H.png</containerArt>
+      </ContentItem>
+    </item>
+    <item>
+      <name>Zach Williams Radio</name>
+      <type>station</type>
+      <logo>https://content-images.p-cdn.com/images/8b/a1/c6/4f/b1984bf7881e1e207790968b/_500W_500H.jpg</logo>
+      <token>126740707481236361</token>
+      <ContentItem source="PANDORA" location="126740707481236361" sourceAccount="yourUserId" isPresetable="true">
+        <itemName>Zach Williams Radio</itemName>
+        <containerArt>https://content-images.p-cdn.com/images/8b/a1/c6/4f/b1984bf7881e1e207790968b/_500W_500H.jpg</containerArt>
+      </ContentItem>
+    </item>
+    <item>
+      <name>for KING &amp; COUNTRY Radio</name>
+      <type>station</type>
+      <logo>https://content-images.p-cdn.com/images/01/fd/34/03/019c4872ae1867eb51aae24c/_500W_500H.jpg</logo>
+      <token>141754538758515924</token>
+      <ContentItem source="PANDORA" location="141754538758515924" sourceAccount="yourUserId" isPresetable="true">
+        <itemName>for KING &amp; COUNTRY Radio</itemName>
+        <containerArt>https://content-images.p-cdn.com/images/01/fd/34/03/019c4872ae1867eb51aae24c/_500W_500H.jpg</containerArt>
+      </ContentItem>
+    </item>
+    <item>
+      <name>Crowder Radio</name>
+      <type>station</type>
+      <logo>https://content-images.p-cdn.com/images/5c/86/92/a7/b7df44ca88c0d4b616ae0c33/_500W_500H.jpg</logo>
+      <token>112331607599231187</token>
+      <ContentItem source="PANDORA" location="112331607599231187" sourceAccount="yourUserId" isPresetable="true">
+        <itemName>Crowder Radio</itemName>
+        <containerArt>https://content-images.p-cdn.com/images/5c/86/92/a7/b7df44ca88c0d4b616ae0c33/_500W_500H.jpg</containerArt>
+      </ContentItem>
+    </item>
+  </items>
+</navigateResponse>
+```
+
+
 # Music Service - Remove Station
 
 The `/removeStation` service removes a station from a music service (e.g. PANDORA, etc) collection of previously 
