@@ -225,7 +225,7 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/navigate
 ```
-_Figure 1a - Service Request, POST Body_
+_Figure 1a - Service Request, POST Body_  
 Note that the `startItem` and `numItems` parameters do not seem to control what the names indicate!  This returns the entire list of the preferred stations from the music service.
 ```
 <navigate source="PANDORA" sourceAccount="yourUserId" menu="radioStations">
