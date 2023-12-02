@@ -217,6 +217,28 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 
 
+# Music Service - Remove Station
+
+The `/removeStation` service removes a station from a music service (e.g. PANDORA, etc) collection of previously 
+stored stations.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/removeStation
+```
+_Figure 1a - Service Request, POST Body_
+```
+<ContentItem source="PANDORA" location="126740707481236361" sourceAccount="yourUserId" isPresetable="true">
+  <itemName>Zach Williams Radio</itemName>
+</ContentItem>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/removeStation</status>
+```
+
+
 # Now Playing Status
 
 The `/nowPlaying` service returns information about the currently playing media.  This includes the source (e.g. "TUNEIN", "LOCAL_MEDIA", etc), location of the content, a descriptive name, covert art url, artist, album, track, if the item is a favorite or not, repeat settings, shuffle settings, and more.
