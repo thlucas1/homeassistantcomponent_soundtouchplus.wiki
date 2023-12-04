@@ -115,7 +115,7 @@ For example:
   ```
 
 
-## `soundtouchplus_x`
+## State Custom Variables
 
 The following custom state variables have been added (see [_Figure 1_](#state-enhancement-screenshot) below):
 
