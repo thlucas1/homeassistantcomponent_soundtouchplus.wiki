@@ -226,7 +226,7 @@ The added station will be immediately selected for playing.
 
 _Figure 1 - Service Request_
 ```
-http://192.168.1.131:8090/removeStation
+http://192.168.1.131:8090/addStation
 ```
 _Figure 1a - Service Request, POST Body_
 ```
