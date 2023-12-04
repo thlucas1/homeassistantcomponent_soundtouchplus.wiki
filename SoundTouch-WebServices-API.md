@@ -316,8 +316,7 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 
 NOTE - This has only been tested with Pandora at this point, so not sure if it will work for Spotify, Amazon Music, etc.  Use at your own risk!
 
-The `/removeStation` service removes a station from a music service (e.g. PANDORA, etc) collection of previously 
-stored stations.  
+The `/removeStation` service removes a station from a music service (e.g. PANDORA, etc) collection of previously stored stations.  
 
 Playing will be stopped and the NowPlaying status will be updated with source="INVALID_SOURCE"
 if the station being removed is currently playing; otherwise, currently playing content
@@ -348,7 +347,7 @@ NOTE - This has only been tested with Pandora at this point, so not sure if it w
 
 The `/searchStation` service searches a music service (e.g. PANDORA, etc) for stations that can be added to a users collection of stations.  
 
-A `SearchResult` result item attributes can be used to add a found artist or song to your music service collection of favorite artists / songs.  See the [Music Service - Add Station](#music-service---add-stations) topic for more information.
+Attributes from a `SearchResult` item can be used to add a found artist or song to your music service collection of favorite artists / songs.  See the [Music Service - Add Station](#music-service---add-station) topic for more information.
 
 _Figure 1 - Service Request_
 ```
