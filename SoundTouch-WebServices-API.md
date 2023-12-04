@@ -221,12 +221,11 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 
 NOTE - This has only been tested with Pandora at this point, so not sure if it will work for Spotify, Amazon Music, etc.  Use at your own risk!
 
-The `/addStation` service adds a station to a music service (e.g. PANDORA, etc) collection of previously 
-stored stations.
+The `/addStation` service adds a station to a music service (e.g. PANDORA, etc) collection of previously stored stations.
 
 The added station will be immediately selected for playing.
 
-A `<searchResult>` item from the `/searchStation` service can be used to find the `token=` value for an artist or song to add.
+A `<searchResult>` item from the `/searchStation` service can be used to find the `token=` value for an artist or song to add.  See the [Music Service - Search Stations](#music-service---search-stations) topic for more information.
 
 _Figure 1 - Service Request_
 ```
@@ -318,11 +317,13 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 NOTE - This has only been tested with Pandora at this point, so not sure if it will work for Spotify, Amazon Music, etc.  Use at your own risk!
 
 The `/removeStation` service removes a station from a music service (e.g. PANDORA, etc) collection of previously 
-stored stations.
+stored stations.  
 
 Playing will be stopped and the NowPlaying status will be updated with source="INVALID_SOURCE"
 if the station being removed is currently playing; otherwise, currently playing content
 is not changed.
+
+A `navigateResponse` item can be used to obtain the `ContentItem` used for this request.  See the [Music Service - Get My Stations](#music-service---get-my-stations) topic for more information.
 
 _Figure 1 - Service Request_
 ```
@@ -345,7 +346,9 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 
 NOTE - This has only been tested with Pandora at this point, so not sure if it will work for Spotify, Amazon Music, etc.  Use at your own risk!
 
-The `/searchStation` service searches a music service (e.g. PANDORA, etc) for stations that can be added to a users collection of stations.
+The `/searchStation` service searches a music service (e.g. PANDORA, etc) for stations that can be added to a users collection of stations.  
+
+A `SearchResult` result item attributes can be used to add a found artist or song to your music service collection of favorite artists / songs.  See the [Music Service - Add Station](#music-service---add-stations) topic for more information.
 
 _Figure 1 - Service Request_
 ```
