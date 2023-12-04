@@ -83,7 +83,7 @@ For example:
 
 ## State Enhancement - `sound_mode_list`
 
-The `sound_mode_list` state value will display the sound modes that are available for the device (see Figure 1 below).  The integration will issue a call to the `/audiodspcontrols` service via the SoundTouch webservices api (`supportedaudiomodes` attribute) to retrieve the list of supported sound modes.  
+The `sound_mode_list` state value will display the sound modes that are available for the device (see _Figure 1_ below).  The integration will issue a call to the `/audiodspcontrols` service via the SoundTouch webservices api (`supportedaudiomodes` attribute) to retrieve the list of supported sound modes.  
 
 Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, the `sound_mode_list` will display a `not capable` status.
 
@@ -105,6 +105,8 @@ soundtouchplus_tone_bass_level_range: Min=-100, Max=100
 soundtouchplus_tone_treble_level: 25
 soundtouchplus_tone_treble_level_range: Min=-100, Max=100
 
+
+## State Enhancement Screenshot
 
 _Figure 1 - Developer Tools, State Display, ST-300_
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1ea57453-2f3d-4430-82ee-4b7fd53cef4d)
