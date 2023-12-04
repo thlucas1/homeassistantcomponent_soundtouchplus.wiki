@@ -219,12 +219,14 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 
 # Music Service - Add Station
 
+NOTE - This has only been tested with Pandora at this point, so not sure if it will work for Spotify, Amazon Music, etc.  Use at your own risk!
+
 The `/addStation` service adds a station to a music service (e.g. PANDORA, etc) collection of previously 
 stored stations.
 
 The added station will be immediately selected for playing.
 
-The `<searchResult>` item from the `/searchStation` service can be used to find the `token=` value for a station or song to add.
+A `<searchResult>` item from the `/searchStation` service can be used to find the `token=` value for a station or song to add.
 
 _Figure 1 - Service Request_
 ```
@@ -244,6 +246,8 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 
 
 # Music Service - Get My Stations
+
+NOTE - This has only been tested with Pandora at this point, so not sure if it will work for Spotify, Amazon Music, etc.  Use at your own risk!
 
 The `/navigate` service returns a list of your stored stations from the specified music service (e.g. PANDORA, etc).
 
@@ -310,6 +314,8 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 
 
 # Music Service - Remove Station
+
+NOTE - This has only been tested with Pandora at this point, so not sure if it will work for Spotify, Amazon Music, etc.  Use at your own risk!
 
 The `/removeStation` service removes a station from a music service (e.g. PANDORA, etc) collection of previously 
 stored stations.
