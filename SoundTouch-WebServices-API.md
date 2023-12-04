@@ -226,7 +226,7 @@ stored stations.
 
 The added station will be immediately selected for playing.
 
-A `<searchResult>` item from the `/searchStation` service can be used to find the `token=` value for a station or song to add.
+A `<searchResult>` item from the `/searchStation` service can be used to find the `token=` value for an artist or song to add.
 
 _Figure 1 - Service Request_
 ```
@@ -338,6 +338,72 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/removeStation</status>
+```
+
+
+# Music Service - Search Stations
+
+NOTE - This has only been tested with Pandora at this point, so not sure if it will work for Spotify, Amazon Music, etc.  Use at your own risk!
+
+The `/searchStation` service searches a music service (e.g. PANDORA, etc) for stations that can be added to a users collection of stations.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/searchStation
+```
+_Figure 1a - Service Request, POST Body_  
+NOTE - I have not been able to figure out how to specify other criteria with the request (e.g. sortOrder, max number of items to return, etc).
+```
+<search source="PANDORA" sourceAccount="yourUserId">
+  Zach Williams
+</search>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<results deviceID="9070658C9D4A" source="PANDORA" sourceAccount="yourUserId">
+  <songs>
+    <searchResult source="PANDORA" sourceAccount="yourUserId" token="S88589974">
+      <name>Cornerstone (Radio Edit) (feat. Zach Williams)</name>
+      <artist>TobyMac</artist>
+      <logo>http://mediaserver-cont-usc-mp1-1-v4v6.pandora.com/images/28/d3/25/ac/9cab4ea69ebf032dcd8d7305/1080W_1080H.jpg</logo>
+    </searchResult>
+    <searchResult source="PANDORA" sourceAccount="yourUserId" token="S10657777">
+      <name>Old Church Choir</name>
+      <artist>Zach Williams</artist>
+      <logo>http://mediaserver-cont-usc-mp1-1-v4v6.pandora.com/images/bb/11/43/e8/0dac47d1af3d9c13383b0589/1080W_1080H.jpg</logo>
+    </searchResult>
+    <searchResult source="PANDORA" sourceAccount="yourUserId" token="S10657771">
+      <name>Chain Breaker</name>
+      <artist>Zach Williams</artist>
+      <logo>http://mediaserver-cont-dc6-1-v4v6.pandora.com/images/bb/11/43/e8/0dac47d1af3d9c13383b0589/1080W_1080H.jpg</logo>
+    </searchResult>
+    ... results truncated
+    <searchResult source="PANDORA" sourceAccount="yourUserId" token="S45321233">
+      <name>Rescue Story</name>
+      <artist>Zach Williams</artist>
+      <logo>http://mediaserver-cont-usc-mp1-1-v4v6.pandora.com/images/9c/1b/9e/9b/4910489d9a8172e14a14045f/1080W_1080H.jpg</logo>
+    </searchResult>
+  </songs>
+  <artists>
+    <searchResult source="PANDORA" sourceAccount="yourUserId" token="R324771">
+      <name>Zach Williams</name>
+      <logo>http://mediaserver-cont-dc6-2-v4v6.pandora.com/images/b2/15/fe/06/ac3a423599f080aa51b859fd/1080W_1080H.jpg</logo>
+    </searchResult>
+    <searchResult source="PANDORA" sourceAccount="yourUserId" token="R2218555">
+      <name>Zach Williams &amp; Dolly Parton</name>
+      <logo>http://mediaserver-cont-usc-mp1-1-v4v6.pandora.com/images/0a/e6/4b/b3/ace347af9a812c4d11bacf8e/1080W_1080H.jpg</logo>
+    </searchResult>
+    <searchResult source="PANDORA" sourceAccount="yourUserId" token="R4328162">
+      <name>Zach Williams &amp; Essential Worship</name>
+      <logo>http://mediaserver-cont-usc-mp1-1-v4v6.pandora.com/images/de/b4/1c/81/046549efb363060132485fed/1080W_1080H.jpg</logo>
+    </searchResult>
+    ... results truncated
+    <searchResult source="PANDORA" sourceAccount="yourUserId" token="R1097012">
+      <name>Zach Williams (Holiday)</name>
+      <logo>http://mediaserver-cont-usc-mp1-1-v4v6.pandora.com/images/4e/9a/1c/56/7e7d439a9fbb8998eb15cbd0/1080W_1080H.jpg</logo>
+    </searchResult>
+  </artists>
+</results>    
 ```
 
 
