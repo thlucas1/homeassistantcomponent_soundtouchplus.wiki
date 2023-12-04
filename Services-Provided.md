@@ -1,4 +1,4 @@
-The following services are provided by this integration:
+The following custom services are provided by this integration:
 
 # Adjust Audio Tone Levels
 Adjusts the Bass and Treble values for SoundTouch devices that support the `/audioproducttonecontrols` feature.  This allows both the bass and treble values to be adjusted.
