@@ -68,3 +68,5 @@ Your service call would look like this:
 
 ## `select_source` Enhancements
 
+
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1ea57453-2f3d-4430-82ee-4b7fd53cef4d)
