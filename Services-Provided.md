@@ -119,7 +119,7 @@ All parameters are required unless otherwise noted.
 - source - Source to select to play the content; the value is case-sensitive, and should normally be UPPER case.
 - source_account - (optional )Source account this content item is played with.  Default is none.
 - item_type - Type of content item to play; the value is case-sensitive, and should normally be lower case.
-- location - A direct link to the media content that will be played.
+- location - A direct link to the media content that will be played.  This value should be enclosed in single quotes, as Home Assistant sometimes will try to interpret it as an integer if it's all numeric.
 - container_art - A direct link to the container art (if present).
 - is_presetable - true if this item can be saved as a Preset; otherwise, false.
 
@@ -132,7 +132,7 @@ data:
   name: K-LOVE Radio
   source: TUNEIN
   item_type: stationurl
-  location: /v1/playback/station/s33828
+  location: '/v1/playback/station/s33828'
   container_art: http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
   is_presetable: false
 ```
@@ -145,7 +145,7 @@ data:
   source: LOCAL_MUSIC
   source_account: 3f205110-4a57-4e91-810a-ad949d25abb2
   item_type: album
-  location: album:983
+  location: 'album:983'
   container_art: http://192.168.1.1:8085/v1/albums/983/image?_=1&amp;w=62
   is_presetable: true
 ```
