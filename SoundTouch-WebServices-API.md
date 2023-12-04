@@ -217,6 +217,30 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 
 
+# Music Service - Add Station
+
+The `/addStation` service adds a station to a music service (e.g. PANDORA, etc) collection of previously 
+stored stations.
+
+The added station will be immediately selected for playing.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/removeStation
+```
+_Figure 1a - Service Request, POST Body_
+```
+<addStation source="PANDORA" sourceAccount="yourUserId" token="R4328162">
+  <name>Zach Williams &amp; Essential Worship</name>
+</addStation>
+```
+_Figure 1b - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/addStation</status>
+```
+
+
 # Music Service - Get My Stations
 
 The `/navigate` service returns a list of your stored stations from the specified music service (e.g. PANDORA, etc).
@@ -287,6 +311,10 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 
 The `/removeStation` service removes a station from a music service (e.g. PANDORA, etc) collection of previously 
 stored stations.
+
+Playing will be stopped and the NowPlaying status will be updated with source="INVALID_SOURCE"
+if the station being removed is currently playing; otherwise, currently playing content
+is not changed.
 
 _Figure 1 - Service Request_
 ```
