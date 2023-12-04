@@ -224,6 +224,8 @@ stored stations.
 
 The added station will be immediately selected for playing.
 
+The `<searchResult>` item from the `/searchStation` service can be used to find the `token=` value for a station or song to add.
+
 _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/addStation
