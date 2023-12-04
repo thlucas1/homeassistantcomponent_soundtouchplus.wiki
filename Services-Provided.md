@@ -149,6 +149,18 @@ data:
   container_art: http://192.168.1.1:8085/v1/albums/983/image?_=1&amp;w=62
   is_presetable: true
 ```
+```
+# play Pandora music service content.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.soundtouch_10
+  name: Zach Williams
+  source: PANDORA
+  source_account: yourPandoraUserId
+  location: '126740707481236361'
+  container_art: https://content-images.p-cdn.com/images/8b/a1/c6/4f/b1984bf7881e1e207790968b/_500W_500H.jpg
+  is_presetable: true
+```
 
 
 # Play Handoff
