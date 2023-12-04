@@ -1,5 +1,22 @@
 The following enhancements were made to built-in services that are supported by the HA Media Player platform.
 
+## `select_sound_mode` Enhancements
+
+The `select_sound_mode` service call was extended to support SoundTouch-specific sound modes.  The following sound modes are available, depending upon the device:  
+- `AUDIO_MODE_DIALOG`  
+  Dialogue mode improves the clarity of dialogue and vocals in movies, TV programs and podcasts by adjusting the tonal balance of the system.
+- `AUDIO_MODE_DIRECT`  
+  No optimizations made; the audio is directly from the source.
+- `AUDIO_MODE_NIGHT`  
+  Audio Mode for a nighttime environment.
+- `AUDIO_MODE_NORMAL`  
+  Audio Mode for a normal environment.
+- `AUDIO_MODE_UNSPECIFIED`  
+  Audio Mode is not specified.
+
+Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, then sound mode enhancements are not supported, and the `sound_mode_list` state will display a "not capable" status.
+
+
 ## `select_source` Enhancements
 
 The `select_source` service call was extended to support the following source selection types:
@@ -66,44 +83,54 @@ Your service call would look like this:
     ```
 
 
-## State Enhancement - `source_list`
-
-The `source_list` state value will now display both the `source` and `sourceAccount` values in the list, delimited by a semi-colon.  The list is also sorted alphabetically, to make it easier to find a source in the list.  The list is also updated (if websocket support is enabled) as sources are added and removed.
-
-The source in the list can be specified as-is on a call to the `media_player.select_source` service.  
-For example:
-    ```
-    service: media_player.select_source
-    data:
-      source: PRODUCT:TV
-    target:
-      entity_id: media_player.soundtouch_300
-    ```
-
-
 ## State Enhancement - `sound_mode_list`
 
 The `sound_mode_list` state value will display the sound modes that are available for the device (see [_Figure 1_](#state-enhancement-screenshot) below).  The integration will issue a call to the `/audiodspcontrols` service via the SoundTouch webservices api (`supportedaudiomodes` attribute) to retrieve the list of supported sound modes.  
 
-Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, the `sound_mode_list` will display a `not capable` status.
+Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, the `sound_mode_list` will display a "not capable" status.
 
 The sound_mode in the list can be specified as-is on a call to the `media_player.select_sound_mode` service.  
+For example:  
+  ```
+  service: media_player.select_sound_mode
+  data:
+    sound_mode: AUDIO_MODE_DIALOG
+  target:
+    entity_id: media_player.bose_soundtouch_300
+  ```
+
+
+## State Enhancement - `source_list`
+
+The `source_list` state value will now display both the `source` and `sourceAccount` values in the list, delimited by a semi-colon  (see [_Figure 1_](#state-enhancement-screenshot) below).  The list is also sorted alphabetically, to make it easier to find a source in the list.  The list is updated in real-time (if websocket support is enabled) as sources are added and removed.
+
+The source in the list can be specified as-is on a call to the `media_player.select_source` service.  
 For example:
-    ```
-    service: media_player.select_sound_mode
-    data:
-      sound_mode: AUDIO_MODE_DIALOG
-    target:
-      entity_id: media_player.bose_soundtouch_300
-    ```
+  ```
+  service: media_player.select_source
+  data:
+    source: PRODUCT:TV
+  target:
+    entity_id: media_player.soundtouch_300
+  ```
 
 
-soundtouchplus_source: STANDBY
-soundtouchplus_sound_mode: AUDIO_MODE_NORMAL
-soundtouchplus_tone_bass_level: 25
-soundtouchplus_tone_bass_level_range: Min=-100, Max=100
-soundtouchplus_tone_treble_level: 25
-soundtouchplus_tone_treble_level_range: Min=-100, Max=100
+## State Enhancement - `soundtouchplus_x`
+
+The following custom state variables have been added (see [_Figure 1_](#state-enhancement-screenshot) below):
+
+- `soundtouchplus_source`: PRODUCT:TV  
+  current source and sourceAccount selection.
+- `soundtouchplus_sound_mode`: AUDIO_MODE_DIALOG  
+  current selected sound_mode value, or "not capable" if `/audiodspcontrols` service not supported.
+- `soundtouchplus_tone_bass_level`: 25  
+  current bass level (within bass_level_range), or "not capable" if device does not support `/audioproducttonecontrols` service.
+- `soundtouchplus_tone_bass_level_range`: Min=-100, Max=100  
+  current bass level range supported, or "not capable" if device does not support `/audioproducttonecontrols` service.
+- `soundtouchplus_tone_treble_level`: 25  
+  current treble level (within treble_level_range), or "not capable" if device does not support `/audioproducttonecontrols` service.
+- `soundtouchplus_tone_treble_level_range`: Min=-100, Max=100  
+  current treble level range supported, or "not capable" if device does not support `/audioproducttonecontrols` service.
 
 
 ## State Enhancement Screenshot
