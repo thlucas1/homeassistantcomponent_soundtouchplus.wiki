@@ -41,8 +41,7 @@ Your service call would look like this:
     ```
 
 2) select a named source with a sourceAccount value.  
-This is required functionality for specific Bose SoundTouch devices (e.g. ST-300) that require you to supply a `sourceAcccount` value when switching the source.  For example, for selecting a `PRODUCT:TV` source, or selecting a PANDORA source with a user-id sourceAccount value.  
-Your service call would look like this:  
+This is required functionality for specific Bose SoundTouch devices (e.g. ST-300) that require you to supply a `sourceAcccount` value when switching the source.  For example, for selecting a `PRODUCT:TV` source:  
     ```
     service: media_player.select_source
     data:
@@ -50,7 +49,7 @@ Your service call would look like this:
     target:
       entity_id: media_player.soundtouch_300
     ```
-    or for PANDORA:
+    or selecting a `PANDORA:YourPandoraUserId` source with a user-id sourceAccount value:  
     ```
     service: media_player.select_source
     data:
@@ -146,5 +145,6 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
 ## State Enhancement Screenshot
 
 _Figure 1 - Developer Tools, State Display, ST-300_  
+Unique values are hi-lited out for privacy.
 
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1ea57453-2f3d-4430-82ee-4b7fd53cef4d)
