@@ -16,6 +16,16 @@ The `select_sound_mode` service call was extended to support SoundTouch-specific
 
 Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, then sound mode enhancements are not supported, and the `sound_mode_list` state will display a "not capable" status.
 
+The sound_mode can be changed via the `media_player.select_sound_mode` service.  
+For example:  
+  ```
+  service: media_player.select_sound_mode
+  data:
+    sound_mode: AUDIO_MODE_DIALOG
+  target:
+    entity_id: media_player.bose_soundtouch_300
+  ```
+
 
 ## `select_source`
 
