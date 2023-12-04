@@ -1,6 +1,6 @@
 The following enhancements were made to built-in services that are supported by the HA Media Player platform.
 
-## `select_sound_mode` Enhancements
+## `select_sound_mode`
 
 The `select_sound_mode` service call was extended to support SoundTouch-specific sound modes.  The following sound modes are available, depending upon the device:  
 - `AUDIO_MODE_DIALOG`  
@@ -17,7 +17,7 @@ The `select_sound_mode` service call was extended to support SoundTouch-specific
 Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, then sound mode enhancements are not supported, and the `sound_mode_list` state will display a "not capable" status.
 
 
-## `select_source` Enhancements
+## `select_source`
 
 The `select_source` service call was extended to support the following source selection types:
 1) select only a named source (e.g. standard behavior for backward compatibility).  
@@ -83,7 +83,7 @@ Your service call would look like this:
     ```
 
 
-## State Enhancement - `sound_mode_list`
+## `sound_mode_list`
 
 The `sound_mode_list` state value will display the sound modes that are available for the device (see [_Figure 1_](#state-enhancement-screenshot) below).  The integration will issue a call to the `/audiodspcontrols` service via the SoundTouch webservices api (`supportedaudiomodes` attribute) to retrieve the list of supported sound modes.  
 
@@ -100,7 +100,7 @@ For example:
   ```
 
 
-## State Enhancement - `source_list`
+## `source_list`
 
 The `source_list` state value will now display both the `source` and `sourceAccount` values in the list, delimited by a semi-colon  (see [_Figure 1_](#state-enhancement-screenshot) below).  The list is also sorted alphabetically, to make it easier to find a source in the list.  The list is updated in real-time (if websocket support is enabled) as sources are added and removed.
 
@@ -115,7 +115,7 @@ For example:
   ```
 
 
-## State Enhancement - `soundtouchplus_x`
+## `soundtouchplus_x`
 
 The following custom state variables have been added (see [_Figure 1_](#state-enhancement-screenshot) below):
 
