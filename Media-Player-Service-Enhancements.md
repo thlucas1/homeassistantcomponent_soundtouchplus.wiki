@@ -66,7 +66,45 @@ Your service call would look like this:
     ```
 
 
-## `select_source` Enhancements
+## State Enhancement - `source_list`
+
+The `source_list` state value will now display both the `source` and `sourceAccount` values in the list, delimited by a semi-colon.  The list is also sorted alphabetically, to make it easier to find a source in the list.  The list is also updated (if websocket support is enabled) as sources are added and removed.
+
+The source in the list can be specified as-is on a call to the `media_player.select_source` service.  
+For example:
+    ```
+    service: media_player.select_source
+    data:
+      source: PRODUCT:TV
+    target:
+      entity_id: media_player.soundtouch_300
+    ```
 
 
+## State Enhancement - `sound_mode_list`
+
+The `sound_mode_list` state value will display the sound modes that are available for the device (see Figure 1 below).  The integration will issue a call to the `/audiodspcontrols` service via the SoundTouch webservices api (`supportedaudiomodes` attribute) to retrieve the list of supported sound modes.  
+
+Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, the `sound_mode_list` will display a `not capable` status.
+
+The sound_mode in the list can be specified as-is on a call to the `media_player.select_sound_mode` service.  
+For example:
+    ```
+    service: media_player.select_sound_mode
+    data:
+      sound_mode: AUDIO_MODE_DIALOG
+    target:
+      entity_id: media_player.bose_soundtouch_300
+    ```
+
+
+soundtouchplus_source: STANDBY
+soundtouchplus_sound_mode: AUDIO_MODE_NORMAL
+soundtouchplus_tone_bass_level: 25
+soundtouchplus_tone_bass_level_range: Min=-100, Max=100
+soundtouchplus_tone_treble_level: 25
+soundtouchplus_tone_treble_level_range: Min=-100, Max=100
+
+
+_Figure 1 - Developer Tools, State Display, ST-300_
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1ea57453-2f3d-4430-82ee-4b7fd53cef4d)
