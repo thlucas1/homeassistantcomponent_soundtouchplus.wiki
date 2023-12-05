@@ -29,7 +29,7 @@ The `/audiodspcontrols` service returns (GET method) or updates (POST method) th
 
 If updating the configuration, the `audiomode` attribute value must be one of the values listed in the `supportedaudiomodes` attribute from a GET request.
 
-Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
 The POST method of this service request will generate a `audiodspcontrols` websocket event, which contains the updated configuration values.
 
@@ -68,7 +68,7 @@ The `/audioproductlevelcontrols` service returns (GET method) or updates (POST m
 
 If updating the configuration, the `value` attribute values for both bass and treble must be in the respective range of values listed in the `minValue` and `maxValue` attributes from a GET request.
 
-Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
 The POST method of this service request will generate a `audioproductlevelcontrols` websocket event, which contains the updated configuration values.
 
@@ -118,7 +118,7 @@ The `/audioproducttonecontrols` service returns (GET method) or updates (POST me
 
 If updating the configuration, the `value` attribute values for both bass and treble must be in the respective range of values listed in the `minValue` and `maxValue` attributes from a GET request.
 
-Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
 The POST method of this service request will generate a `audioproducttonecontrols` websocket event, which contains the updated configuration values.
 
@@ -166,7 +166,7 @@ _Figure 2c - Service Websocket Update Event_
 
 The `/audiospeakerattributeandsetting` service returns the current audio speaker attribute and setting controls configuration of the device.
 
-Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
 _Figure 1 - Service Request_  
 ```
@@ -188,7 +188,7 @@ The `/balance` service returns (GET method) or updates (POST method) the balance
 
 If updating the configuration, the value must be in the respective range of values listed in the `balanceMinValue` and `balanceMaxValue` attributes from a GET request.
 
-Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
 _Figure 1 - Service Request_  
 ```
@@ -219,7 +219,7 @@ The `/bass` service returns (GET method) or updates (POST method) the bass level
 
 If updating the configuration, the value must be in the respective range of values listed in the `bassMin` and `bassMax` attributes from a [/bassCapabilities](#bass-capabilities) service GET request.
 
-Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.  You should then query the [/bassCapabilities](#bass-capabilities) service `bassAvailable` attribute to determine if the device supports changing the bass level.
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.  You should then query the [/bassCapabilities](#bass-capabilities) service `bassAvailable` attribute to determine if the device supports changing the bass level.
 
 _Figure 1 - Service Request_  
 ```
@@ -248,7 +248,7 @@ This will change the bass level to 9 (high bass).
 
 The `/bassCapabilities` service returns the current bass capability configuration of the device.
 
-Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
 _Figure 1 - Service Request_  
 ```
