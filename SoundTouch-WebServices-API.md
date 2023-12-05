@@ -25,11 +25,13 @@ The rest of this document describes the various services provided by the SoundTo
 
 # Audio DSP Controls
 
-The `/audiodspcontrols` service returns the current audio DSP controls configuration of the device when a GET method.  It can also be used to update the audio DSP controls configuration of the device using a POST method.
+The `/audiodspcontrols` service returns (GET method) or updates (POST method) the current audio DSP controls configuration of the device.
 
-Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUris](#supportedurls) service to determine if the device supports the function.
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
 
-_Figure 1 - Service Request, GET method_
+The POST method of this service request will generate a `audiodspcontrols` websocket event, which contains the updated configuration values.
+
+_Figure 1 - Service Request_  
 ```
 http://192.168.1.131:8090/audiodspcontrols
 ```
@@ -48,6 +50,65 @@ _Figure 2b - Service Response, ST-300 SoundBar_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <audiodspcontrols audiomode="AUDIO_MODE_NORMAL" videosyncaudiodelay="0" supportedaudiomodes="AUDIO_MODE_NORMAL|AUDIO_MODE_DIALOG" />
+```
+
+_Figure 2c - Service Websocket Update Event_
+```
+<updates deviceID="E8EB11B9B723">
+  <audiodspcontrols>
+    <audiodspcontrols audiomode="AUDIO_MODE_NORMAL" videosyncaudiodelay="0" supportedaudiomodes="AUDIO_MODE_NORMAL|AUDIO_MODE_DIALOG" />
+  </audiodspcontrols>
+</updates>
+```
+
+
+# Audio Product Level Controls
+
+The `/audioproductlevelcontrols` service returns (GET method) or updates (POST method) the current audio product level controls configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+
+The POST method of this service request will generate a `audioproductlevelcontrols` websocket event, which contains the updated configuration values.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/audioproductlevelcontrols
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<audioproductlevelcontrols>
+  <frontCenterSpeakerLevel value="0" minValue="-100" maxValue="100" step="10" />
+  <rearSurroundSpeakersLevel value="0" minValue="-100" maxValue="100" step="10" />
+</audioproductlevelcontrols>
+```
+
+_Figure 2a - Service Request, POST Body_  
+This will change the front center speaker level to zero, and the rear surround speaker level to zero.  The `value` attribute value must be in the range of values listed in the `minValue` and `maxValue` attributes from a GET request.
+```
+<audioproductlevelcontrols>
+    <frontCenterSpeakerLevel value="0" />
+    <rearSurroundSpeakersLevel value="0" />
+</audioproductlevelcontrols>
+```
+_Figure 2b - Service Response, ST-300 SoundBar_
+```
+<audioproductlevelcontrols>
+  <frontCenterSpeakerLevel value="0" minValue="-100" maxValue="100" step="10" />
+  <rearSurroundSpeakersLevel value="0" minValue="-100" maxValue="100" step="10" />
+</audioproductlevelcontrols>
+```
+
+_Figure 2c - Service Websocket Update Event_
+```
+<updates deviceID="E8EB11B9B723">
+  <audioproductlevelcontrols>
+    <audioproductlevelcontrols>
+      <frontCenterSpeakerLevel value="0" minValue="-100" maxValue="100" step="10" />
+      <rearSurroundSpeakersLevel value="0" minValue="-100" maxValue="100" step="10" />
+    </audioproductlevelcontrols>
+  </audioproductlevelcontrols>
+</updates>
 ```
 
 
