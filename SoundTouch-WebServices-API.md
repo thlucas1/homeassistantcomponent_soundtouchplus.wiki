@@ -162,7 +162,7 @@ _Figure 2c - Service Websocket Update Event_
 ```
 
 
-# Audio Speaker Attributes and Settings
+# Audio Speaker Attributes
 
 The `/audiospeakerattributeandsetting` service returns the current audio speaker attribute and setting controls configuration of the device.
 
