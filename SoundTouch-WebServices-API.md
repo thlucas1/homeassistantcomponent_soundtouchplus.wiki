@@ -500,6 +500,65 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 
 
+# Key Press
+
+The `/key` service sends (POST method) a specified key press and release sequence to the device.
+
+The value must be one of the following supported keys:
+- `ADD_FAVORITE` - Adds the currently playing media to the device favorites.  
+  Note that this key is reserved for source music services that support favorites (e.g. PANDORA, SPOTIFY, etc).  
+- `AUX_INPUT` - Switches the device source to AUX input.  
+- `BOOKMARK` - Mutes the volume of the device.  
+- `MUTE` - Mutes the volume on the device.  
+- `NEXT_TRACK` - Move to the next track in the current media playlist.  
+- `PAUSE` - Pause the current media playing.  
+- `PLAY` - Play currently selected media.  
+- `PLAY_PAUSE` - Toggles between play and pause for the currently playing media.  
+- `POWER` - Toggle the power on or off on the device.  
+- `PRESET_1` - Selects pre-defined preset number 1 on the device.  
+- `PRESET_2` - Selects pre-defined preset number 2 on the device.  
+- `PRESET_3` - Selects pre-defined preset number 3 on the device.  
+- `PRESET_4` - Selects pre-defined preset number 4 on the device.  
+- `PRESET_5` - Selects pre-defined preset number 5 on the device.  
+- `PRESET_6` - Selects pre-defined preset number 6 on the device.  
+- `PREV_TRACK` - Move to the previous track in the current media playlist. 
+- `REMOVE_FAVORITE` - Removes the currently playing media from the device favorites.   
+  Note that this key is reserved for source music services that support favorites (e.g. PANDORA, SPOTIFY, etc).
+- `REPEAT_ALL` - Enables the repeat all setting for a playlist.  
+- `REPEAT_OFF` - Disables the repeat setting for a playlist.  
+- `REPEAT_ONE` - Enables the repeat one setting for a playlist.  
+- `SHUFFLE_OFF` - Disables shuffle mode for a playlist.  
+- `SHUFFLE_ON` - Enables shuffle mode for a playlist.  
+- `STOP` - Stop the current media playing. 
+- `THUMBS_DOWN` - Sets a thumbs down rating for the currently playing media.  
+  Note that this key is reserved for source music services that support ratings (e.g. PANDORA, SPOTIFY, etc).  
+- `THUMBS_UP` - Sets a thumbs up rating for the currently playing media.  
+  Note that this key is reserved for source music services that support ratings (e.g. PANDORA, SPOTIFY, etc).  
+- `VOLUME_DOWN` - Decrease the volume of the device by one.  
+- `VOLUME_UP` - Increase the volume of the device by one.  
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/key
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/key</status>
+```
+_Figure 2a - Service Request, POST Body_  
+This will send the POWER key press value.  
+```
+<key state="press" sender="Gabbo">POWER</key>
+```
+This will send the POWER key release value.  
+```
+<key state="press" sender="Gabbo">POWER</key>
+```
+
+
 # Media Servers List
 
 The `/listMediaServers` service returns information about what UPnP (DLNA) media servers are detected by the device.  The devices returned should also have corresponding sourceAccount values in the [sources](#sources-list) list.
