@@ -40,7 +40,6 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 <?xml version="1.0" encoding="UTF-8" ?>
 <audiodspcontrols audiomode="AUDIO_MODE_NORMAL" videosyncaudiodelay="0" supportedaudiomodes="AUDIO_MODE_NORMAL|AUDIO_MODE_DIALOG" />
 ```
-
 _Figure 2a - Service Request, POST Body_  
 This will change the audio mode to `AUDIO_MODE_DIALOG`.  The `audiomode` attribute value must be one of the values listed in the `supportedaudiomodes` attribute from a GET request.
 ```
@@ -51,7 +50,6 @@ _Figure 2b - Service Response, ST-300 SoundBar_
 <?xml version="1.0" encoding="UTF-8" ?>
 <audiodspcontrols audiomode="AUDIO_MODE_NORMAL" videosyncaudiodelay="0" supportedaudiomodes="AUDIO_MODE_NORMAL|AUDIO_MODE_DIALOG" />
 ```
-
 _Figure 2c - Service Websocket Update Event_
 ```
 <updates deviceID="E8EB11B9B723">
@@ -82,7 +80,6 @@ _Figure 1a - Service Response, ST-300 SoundBar_
   <rearSurroundSpeakersLevel value="0" minValue="-100" maxValue="100" step="10" />
 </audioproductlevelcontrols>
 ```
-
 _Figure 2a - Service Request, POST Body_  
 This will change the front center speaker level to zero, and the rear surround speaker level to zero.  The `value` attribute value must be in the range of values listed in the `minValue` and `maxValue` attributes from a GET request.
 ```
@@ -98,7 +95,6 @@ _Figure 2b - Service Response, ST-300 SoundBar_
   <rearSurroundSpeakersLevel value="0" minValue="-100" maxValue="100" step="10" />
 </audioproductlevelcontrols>
 ```
-
 _Figure 2c - Service Websocket Update Event_
 ```
 <updates deviceID="E8EB11B9B723">
@@ -108,6 +104,54 @@ _Figure 2c - Service Websocket Update Event_
       <rearSurroundSpeakersLevel value="0" minValue="-100" maxValue="100" step="10" />
     </audioproductlevelcontrols>
   </audioproductlevelcontrols>
+</updates>
+```
+
+
+# Audio Product Tone Controls
+
+The `/audioproducttonecontrols` service returns (GET method) or updates (POST method) the current audio product tone controls (e.g. bass and treble) configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+
+The POST method of this service request will generate a `audioproducttonecontrols` websocket event, which contains the updated configuration values.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/audioproducttonecontrols
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<audioproducttonecontrols>
+  <bass value="25" minValue="-100" maxValue="100" step="25" />
+  <treble value="25" minValue="-100" maxValue="100" step="25" />
+</audioproducttonecontrols>
+```
+_Figure 2a - Service Request, POST Body_  
+This will change the bass level to 25, and the treble level to 25.  The `value` attribute values for both bass and treble must be in the respective range of values listed in the `minValue` and `maxValue` attributes from a GET request.
+```
+<audioproducttonecontrols>
+    <bass value="25" />
+    <treble value="25" />
+</audioproducttonecontrols>
+```
+_Figure 2b - Service Response, ST-300 SoundBar_
+```
+<audioproducttonecontrols>
+  <bass value="25" minValue="-100" maxValue="100" step="25" />
+  <treble value="25" minValue="-100" maxValue="100" step="25" />
+</audioproducttonecontrols>
+```
+_Figure 2c - Service Websocket Update Event_
+```
+<updates deviceID="E8EB11B9B723">
+  <audioproducttonecontrols>
+    <audioproducttonecontrols>
+      <bass value="25" minValue="-100" maxValue="100" step="25" />
+      <treble value="25" minValue="-100" maxValue="100" step="25" />
+    </audioproducttonecontrols>
+  </audioproducttonecontrols>
 </updates>
 ```
 
