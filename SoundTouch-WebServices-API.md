@@ -270,8 +270,6 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 
 The `/bluetoothInfo` service returns the current bluetooth configuration of the device.
 
-Some SoundTouch devices will emit a descending tone when the pairing list is cleared.
-
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
 _Figure 1 - Service Request_  
@@ -285,9 +283,11 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 
 
-# Bluetooth - Clear Paired Device List
+# Bluetooth - Clear Pairing List
 
-The `/clearBluetoothPaired` service clears all existing bluetooth pairings from the device.
+The `/clearBluetoothPaired` service clears all existing bluetooth pairings from the device.  After the request completes, any existing bluetooth pairings from other devices will no longer be able to connect; you will need to re-pair each device.
+
+Some SoundTouch devices will emit a descending tone when the pairing list is cleared.
 
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
@@ -1664,6 +1664,59 @@ _Figure 1c - Service Websocket Update Event_
     </volume>
   </volumeUpdated>
 </updates>
+```
+
+
+# Wireless - Get Active Profile
+
+The `/getActiveWirelessProfile` service gets the current wireless profile configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/getActiveWirelessProfile
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<GetActiveWirelessProfileResponse>
+  <ssid>my_wireless_ssid</ssid>
+</GetActiveWirelessProfileResponse>
+```
+
+
+# Wireless - Site Survey
+
+The `/performWirelessSiteSurvey` service gets a list of wireless networks that can be detected by the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/performWirelessSiteSurvey
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<PerformWirelessSiteSurveyResponse error="none">
+  <items>
+    <item ssid="my_wireless_ssid" signalStrength="-58" secure="true">
+      <securityTypes>
+        <type>wpa_or_wpa2</type>
+      </securityTypes>
+    </item>
+    <item ssid="Imagine" signalStrength="-65" secure="true">
+      <securityTypes>
+        <type>wpa_or_wpa2</type>
+      </securityTypes>
+    </item>
+    <item ssid="NETGEAR07" signalStrength="-83" secure="true">
+      <securityTypes>
+        <type>wpa_or_wpa2</type>
+      </securityTypes>
+    </item>
+</PerformWirelessSiteSurveyResponse>
 ```
 
 
