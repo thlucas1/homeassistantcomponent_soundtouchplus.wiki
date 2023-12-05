@@ -27,6 +27,8 @@ The rest of this document describes the various services provided by the SoundTo
 
 The `/audiodspcontrols` service returns (GET method) or updates (POST method) the current audio DSP controls configuration of the device.
 
+If updating the configuration, the `audiomode` attribute value must be one of the values listed in the `supportedaudiomodes` attribute from a GET request.
+
 Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
 
 The POST method of this service request will generate a `audiodspcontrols` websocket event, which contains the updated configuration values.
@@ -41,7 +43,7 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 <audiodspcontrols audiomode="AUDIO_MODE_NORMAL" videosyncaudiodelay="0" supportedaudiomodes="AUDIO_MODE_NORMAL|AUDIO_MODE_DIALOG" />
 ```
 _Figure 2a - Service Request, POST Body_  
-This will change the audio mode to `AUDIO_MODE_DIALOG`.  The `audiomode` attribute value must be one of the values listed in the `supportedaudiomodes` attribute from a GET request.
+This will change the audio mode to `AUDIO_MODE_DIALOG`.
 ```
 <audiodspcontrols audiomode="AUDIO_MODE_DIALOG" />
 ```
@@ -64,6 +66,8 @@ _Figure 2c - Service Websocket Update Event_
 
 The `/audioproductlevelcontrols` service returns (GET method) or updates (POST method) the current audio product level controls configuration of the device.
 
+If updating the configuration, the `value` attribute values for both bass and treble must be in the respective range of values listed in the `minValue` and `maxValue` attributes from a GET request.
+
 Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
 
 The POST method of this service request will generate a `audioproductlevelcontrols` websocket event, which contains the updated configuration values.
@@ -81,7 +85,7 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 </audioproductlevelcontrols>
 ```
 _Figure 2a - Service Request, POST Body_  
-This will change the front center speaker level to zero, and the rear surround speaker level to zero.  The `value` attribute value must be in the range of values listed in the `minValue` and `maxValue` attributes from a GET request.
+This will change the front center speaker level to 0, and the rear surround speaker level to 0.
 ```
 <audioproductlevelcontrols>
     <frontCenterSpeakerLevel value="0" />
@@ -112,6 +116,8 @@ _Figure 2c - Service Websocket Update Event_
 
 The `/audioproducttonecontrols` service returns (GET method) or updates (POST method) the current audio product tone controls (e.g. bass and treble) configuration of the device.
 
+If updating the configuration, the `value` attribute values for both bass and treble must be in the respective range of values listed in the `minValue` and `maxValue` attributes from a GET request.
+
 Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
 
 The POST method of this service request will generate a `audioproducttonecontrols` websocket event, which contains the updated configuration values.
@@ -129,7 +135,7 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 </audioproducttonecontrols>
 ```
 _Figure 2a - Service Request, POST Body_  
-This will change the bass level to 25, and the treble level to 25.  The `value` attribute values for both bass and treble must be in the respective range of values listed in the `minValue` and `maxValue` attributes from a GET request.
+This will change the bass level to 25, and the treble level to 25. 
 ```
 <audioproducttonecontrols>
     <bass value="25" />
@@ -180,6 +186,8 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 
 The `/balance` service returns (GET method) or updates (POST method) the balance level configuration of the device.
 
+If updating the configuration, the value must be in the respective range of values listed in the `balanceMinValue` and `balanceMaxValue` attributes from a GET request.
+
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
 
 _Figure 1 - Service Request_  
@@ -199,7 +207,7 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 </balance>
 ```
 _Figure 2a - Service Request, POST Body_  
-This will change the bass level to 0 (centered).  The value must be in the respective range of values listed in the `balanceMinValue` and `balanceMaxValue` attributes from a GET request.
+This will change the bass level to 0 (centered).  
 ```
 <balance>0</balance>
 ```
@@ -207,7 +215,9 @@ This will change the bass level to 0 (centered).  The value must be in the respe
 
 # Bass
 
-The `/bass` service returns (GET method) or updates (POST method) the bass level configuration of the device.  The level range is between -9 and +9 on most devices (as far as I know).
+The `/bass` service returns (GET method) or updates (POST method) the bass level configuration of the device.
+
+If updating the configuration, the value must be in the range of -9 to +9 (as far as I know).
 
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
 
@@ -224,11 +234,11 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 </bass>
 ```
 _Figure 2a - Service Request, POST Body_  
-This will change the bass level to -9 (low bass).  The value must be in the range of -9 to +9 (AFAIK).
+This will change the bass level to -9 (low bass).
 ```
 <bass>-9</bass>
 ```
-This will change the bass level to 9 (high bass).  The value must be in the range of -9 to +9 (AFAIK).
+This will change the bass level to 9 (high bass).
 ```
 <bass>9</bass>
 ```
