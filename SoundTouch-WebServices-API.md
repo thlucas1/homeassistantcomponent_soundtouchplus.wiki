@@ -156,6 +156,26 @@ _Figure 2c - Service Websocket Update Event_
 ```
 
 
+# Audio Speaker Attributes and Settings
+
+The `/audiospeakerattributeandsetting` service returns the current audio speaker attribute and setting controls configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/audiospeakerattributeandsetting
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<audiospeakerattributeandsetting>
+  <rear available="false" active="false" wireless="false" controllable="true" />
+  <subwoofer01 available="true" active="true" wireless="true" controllable="true" />
+</audiospeakerattributeandsetting>
+```
+
+
 # Capabilities
 
 The `/capabilities` service returns information about what capabilities (or features) the device supports.  The response to this request will determine if the device is capable of supporting a given feature or not.
