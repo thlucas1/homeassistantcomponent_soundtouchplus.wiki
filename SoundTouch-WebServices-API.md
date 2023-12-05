@@ -23,6 +23,34 @@ http://192.168.1.131:8090/info
 The rest of this document describes the various services provided by the SoundTouch device WebServices API.
 
 
+# Audio DSP Controls
+
+The `/audiodspcontrols` service returns the current audio DSP controls configuration of the device when a GET method.  It can also be used to update the audio DSP controls configuration of the device using a POST method.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.  You should first query the [/supportedUris](#supportedurls) service to determine if the device supports the function.
+
+_Figure 1 - Service Request, GET method_
+```
+http://192.168.1.131:8090/audiodspcontrols
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<audiodspcontrols audiomode="AUDIO_MODE_NORMAL" videosyncaudiodelay="0" supportedaudiomodes="AUDIO_MODE_NORMAL|AUDIO_MODE_DIALOG" />
+```
+
+_Figure 2a - Service Request, POST Body_  
+This will change the audio mode to `AUDIO_MODE_DIALOG`.  The `audiomode` attribute value must be one of the values listed in the `supportedaudiomodes` attribute from a GET request.
+```
+<audiodspcontrols audiomode="AUDIO_MODE_DIALOG" />
+```
+_Figure 2b - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<audiodspcontrols audiomode="AUDIO_MODE_NORMAL" videosyncaudiodelay="0" supportedaudiomodes="AUDIO_MODE_NORMAL|AUDIO_MODE_DIALOG" />
+```
+
+
 # Capabilities
 
 The `/capabilities` service returns information about what capabilities (or features) the device supports.  The response to this request will determine if the device is capable of supporting a given feature or not.
