@@ -176,6 +176,64 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 
 
+# Balance
+
+The `/balance` service returns (GET method) or updates (POST method) the balance level configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/balance
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<balance deviceID="9070658C9D4A">
+  <balanceAvailable>false</balanceAvailable>
+  <balanceMin>-7</balanceMin>
+  <balanceMax>7</balanceMax>
+  <balanceDefault>0</balanceDefault>
+  <targetBalance>0</targetBalance>
+  <actualBalance>0</actualBalance>
+</balance>
+```
+_Figure 2a - Service Request, POST Body_  
+This will change the bass level to 0 (centered).  The value must be in the respective range of values listed in the `balanceMinValue` and `balanceMaxValue` attributes from a GET request.
+```
+<balance>0</balance>
+```
+
+
+# Bass
+
+The `/bass` service returns (GET method) or updates (POST method) the bass level configuration of the device.  The level range is between -9 and +9 on most devices (as far as I know).
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/bass
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<bass deviceID="9070658C9D4A">
+  <targetbass>0</targetbass>
+  <actualbass>0</actualbass>
+</bass>
+```
+_Figure 2a - Service Request, POST Body_  
+This will change the bass level to -9 (low bass).  The value must be in the range of -9 to +9 (AFAIK).
+```
+<bass>-9</bass>
+```
+This will change the bass level to 9 (high bass).  The value must be in the range of -9 to +9 (AFAIK).
+```
+<bass>9</bass>
+```
+
+
 # Capabilities
 
 The `/capabilities` service returns information about what capabilities (or features) the device supports.  The response to this request will determine if the device is capable of supporting a given feature or not.
