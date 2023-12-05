@@ -238,9 +238,9 @@ This will change the bass level to -9 (low bass).
 ```
 <bass>-9</bass>
 ```
-This will change the bass level to 9 (high bass).
+This will change the bass level to 0 (high bass).
 ```
-<bass>9</bass>
+<bass>0</bass>
 ```
 
 
@@ -263,6 +263,64 @@ _Figure 1a - Service Response, ST-300 SoundBar_
   <bassMax>0</bassMax>
   <bassDefault>0</bassDefault>
 </bassCapabilities>
+```
+
+
+# Bluetooth - Info
+
+The `/bluetoothInfo` service returns the current bluetooth configuration of the device.
+
+Some SoundTouch devices will emit a descending tone when the pairing list is cleared.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/bluetoothInfo
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/clearBluetoothPaired</status>
+```
+
+
+# Bluetooth - Clear Paired Device List
+
+The `/clearBluetoothPaired` service clears all existing bluetooth pairings from the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/clearBluetoothPaired
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<BluetoothInfo BluetoothMACAddress="34:15:13:45:2f:93" />
+```
+
+
+# Bluetooth - Enter Pairing Mode
+
+The `/enterBluetoothPairing` service instructs the device to enter bluetooth pairing mode, and waits for a compatible device to pair with.
+
+On the device you want to connect (e.g. phone, tablet, etc), turn on Bluetooth.  In the Bluetooth settings menu 
+of the device, the SoundTouch device name should appear within a few seconds and allow your device to pair with it.  Some SoundTouch devices will have a bluetooth indicator that turns blue when pairing mode is entered, as well as emit an asccending tone when the pairing is complete.
+
+Once pairing is complete, the source is immediately switched to BLUETOOTH.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/enterBluetoothPairing
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/enterBluetoothPairing</status>
 ```
 
 
