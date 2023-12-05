@@ -217,9 +217,9 @@ This will change the bass level to 0 (centered).
 
 The `/bass` service returns (GET method) or updates (POST method) the bass level configuration of the device.
 
-If updating the configuration, the value must be in the range of -9 to +9 (as far as I know).
+If updating the configuration, the value must be in the respective range of values listed in the `bassMin` and `bassMax` attributes from a [/bassCapabilities](#bass-capabilities) service GET request.
 
-Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.  You should then query the [/bassCapabilities](#bass-capabilities) service `bassAvailable` attribute to determine if the device supports changing the bass level.
 
 _Figure 1 - Service Request_  
 ```
@@ -241,6 +241,28 @@ This will change the bass level to -9 (low bass).
 This will change the bass level to 9 (high bass).
 ```
 <bass>9</bass>
+```
+
+
+# Bass Capabilities
+
+The `/bassCapabilities` service returns the current bass capability configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the function.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/bassCapabilities
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<bassCapabilities deviceID="9070658C9D4A">
+  <bassAvailable>true</bassAvailable>
+  <bassMin>-9</bassMin>
+  <bassMax>0</bassMax>
+  <bassDefault>0</bassDefault>
+</bassCapabilities>
 ```
 
 
