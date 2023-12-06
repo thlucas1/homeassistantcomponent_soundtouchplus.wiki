@@ -1303,10 +1303,6 @@ Play a message via Google TTS (in English), using a volume level of 70 (loud).
   <volume>70</volume>
 </play_info>
 ```
-_Figure 2b - Service Response, ST-10 Speaker_
-Response is the same as an [/info](#information) response.
-```
-```
 
 
 # Power Management
