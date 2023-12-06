@@ -388,6 +388,63 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 
 
+# Clock Display
+
+The `/clockDisplay` service returns the current clock configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/clockDisplay
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<clockDisplay>
+  <clockConfig timezoneInfo="America/Chicago" userEnable="false" timeFormat="TIME_FORMAT_12HOUR_ID" userOffsetMinute="0" brightnessLevel="70" userUtcTime="0" />
+</clockDisplay>
+```
+
+
+# Clock Time
+
+The `/clockTime` service returns the current clock time configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/clockTime
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<clockTime utcTime="1701824606" cueMusic="0" timeFormat="TIME_FORMAT_12HOUR_ID" brightness="70" clockError="0" utcSyncTime="1701820350">
+  <localTime year="2023" month="11" dayOfMonth="5" dayOfWeek="2" hour="19" minute="3" second="26" />
+</clockTime>
+```
+
+
+# DSP Mono Stereo
+
+The `/DSPMonoStereo` service returns the current digital signal processor configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/DSPMonoStereo
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<DSPMonoStereo deviceID="9070658C9D4A">
+  <mono enable="false" />
+</DSPMonoStereo>
+```
+
+
 # Information
 
 The `/info` service returns basic information that is common to all SoundTouch devices.The response contains such details as device name, device type, what software components are installed and their versions, region codes, and other valuable information.
@@ -404,17 +461,17 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 <info deviceID="9070658C9D4A">
   <name>SoundTouch 10</name>
   <type>SoundTouch 10</type>
-  <margeAccountUUID>6146078</margeAccountUUID>
+  <margeAccountUUID>1234567</margeAccountUUID>
   <components>
     <component>
       <componentCategory>SCM</componentCategory>
       <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
-      <serialNumber>P7277179802739342030120</serialNumber>
+      <serialNumber>P7277179802731234567890</serialNumber>
     </component>
     <component>
       <componentCategory>PackagedProduct</componentCategory>
       <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
-      <serialNumber>069234P72787710AE</serialNumber>
+      <serialNumber>069234P71234567AE</serialNumber>
     </component>
   </components>
   <margeURL>https://streaming.bose.com</margeURL>
@@ -423,7 +480,7 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
     <ipAddress>192.168.1.131</ipAddress>
   </networkInfo>
   <networkInfo type="SMSC">
-    <macAddress>341513FBEEAE</macAddress>
+    <macAddress>3415131234CA</macAddress>
     <ipAddress>192.168.1.131</ipAddress>
   </networkInfo>
   <moduleType>sm2</moduleType>
@@ -439,7 +496,7 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 <info deviceID="E8EB11B9B723">
   <name>Bose SoundTouch 300</name>
   <type>SoundTouch 300</type>
-  <margeAccountUUID>6146078</margeAccountUUID>
+  <margeAccountUUID>1234567</margeAccountUUID>
   <components>
     <component>
       <componentCategory>SCM</componentCategory>
@@ -500,7 +557,7 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 
 
-# Key Press
+# Key Press, Release
 
 The `/key` service sends (POST method) a specified key press or release to the device.  Note that you have to send the press request separately from the release request.  There is also a `repeat` state that can be sent, but not sure what it does.
 
@@ -571,6 +628,23 @@ This will send the POWER key press value.
 This will send the POWER key release value.  
 ```
 <key state="press" sender="Gabbo">POWER</key>
+```
+
+
+# Language
+
+The `/language` service returns the current language configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/language
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<sysLanguage>3</sysLanguage>
 ```
 
 
@@ -784,6 +858,218 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 ```
 
 
+# Music Service - Track Info
+
+The `/trackInfo` service extended track information for the current playing music service media.
+
+This method only returns information if the currently playing content is from a music service source (e.g. PANDORA, SPOTIFY, etc).  If currently playing media is NOT from a music service source (e.g. AIRPLAY, STORED_MUSIC, etc) then the SoundTouch webservice will become unresponsive (e.g. hangs) for about 30 seconds until it times out with an error status.
+
+This information can differ slightly from the NowPlaying "Track" information, as it contains the track name plus extended details about the track.  The extended details are delimited by a semi-colon; a semi-colon is still present after the track name if there is no extended data present.  For example:
+```
+Who You Are To Me (feat. Lady A);vocal duets;upbeat lyrics;paired vocal harmony;  
+A Marshmallow World;  <- no extended track info
+```
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/trackInfo
+```
+_Figure 1a - Service Response, ST-10 Speaker_  
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<trackInfo deviceID="9070658C9D4A">King Of Kings;upbeat lyrics;mixed acoustic and electric instrumentation;major key tonality;extensive vamping;basic rock song structures;</trackInfo>
+```
+
+
+# Music Service - Remove Account
+
+The `/removeMusicServiceAccount` service removes an existing music service account from the sources list.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/removeMusicServiceAccount
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/removeMusicServiceAccount</status>
+```
+_Figure 2a - Service Request, POST Body_  
+This will remove a Pandora Music Service account.  
+```
+<credentials source="PANDORA" displayName="Pandora Music Service">
+  <user>YourPandoraUserId</user>
+  <pass />
+</credentials>
+```
+_Figure 2b - Service Request, POST Body_  
+This will remove a Music Library on NAS (STORED_MUSIC) Music Service account.  Note the `/0` on the end of the user name.
+```
+<credentials source="STORED_MUSIC" displayName="My NAS Media Library:">
+  <user>d09708a1-5953-44bc-a413-7d1234567890/0</user>
+  <pass />
+</credentials>
+```
+
+
+# Music Service - Set Account
+
+The `/setMusicServiceAccount` service adds a music service account to the sources list.
+
+UPnP media server music service (e.g. "STORED_MUSIC") sources can only be set if the device has detected the UPnP media server.  The detected UPnP media servers will appear in the [/listMediaServers](#media-servers-list) service response.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/setMusicServiceAccount
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/setMusicServiceAccount</status>
+```
+_Figure 2a - Service Request, POST Body_  
+This will add a Pandora Music Service account.  
+```
+<credentials source="PANDORA" displayName="Pandora Music Service">
+  <user>YourPandoraUserId</user>
+  <pass>YourPandoraPassword$1pd</pass>
+</credentials>
+```
+_Figure 2b - Service Request, POST Body_  
+This will add a Music Library on NAS (STORED_MUSIC) Music Service account.  Note the `/0` on the end of the user name.
+```
+<credentials source="STORED_MUSIC" displayName="My NAS Media Library:">
+  <user>d09708a1-5953-44bc-a413-7d1234567890/0</user>
+  <pass />
+</credentials>
+```
+
+
+# Name
+
+The `/name` service returns (GET method) or updates (POST method) the name configuration of the device.
+
+If the name is changed, the change will be detected immediately via ZeroConf services.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/name
+```
+_Figure 1a - Service Response, ST-10 Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<name>SoundTouch 10</name>
+```
+_Figure 2a - Service Request, POST Body_  
+This will change the name to "SoundTouch LivingRoom".
+```
+<name>SoundTouch Living Room</name>
+```
+_Figure 2b - Service Response, ST-10 Speaker_
+Response is the same as an [/info](#information) response.
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<info deviceID="9070658C9D4A">
+  <name>SoundTouch LivingRoom</name>
+  <type>SoundTouch 10</type>
+  <margeAccountUUID>1234567</margeAccountUUID>
+  <components>
+    <component>
+      <componentCategory>SCM</componentCategory>
+      <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
+      <serialNumber>P7277179802731234567890</serialNumber>
+    </component>
+    <component>
+      <componentCategory>PackagedProduct</componentCategory>
+      <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
+      <serialNumber>069234P71234567AE</serialNumber>
+    </component>
+  </components>
+  <margeURL>https://worldwide.bose.com/updates/soundtouch</margeURL>
+  <networkInfo type="SCM">
+    <macAddress>9070658C9D4A</macAddress>
+    <ipAddress>192.168.1.131</ipAddress>
+  </networkInfo>
+  <networkInfo type="SMSC">
+    <macAddress>3415131234CA</macAddress>
+    <ipAddress>192.168.1.131</ipAddress>
+  </networkInfo>
+  <moduleType>sm2</moduleType>
+  <variant>rhino</variant>
+  <variantMode>normal</variantMode>
+  <countryCode>US</countryCode>
+  <regionCode>US</regionCode>
+</info>
+```
+
+
+# Network Info
+
+The `/networkInfo` service returns the current network information configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/networkInfo
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<networkInfo wifiProfileCount="1">
+  <interfaces>
+    <interface type="WIFI_INTERFACE" name="wlan0" macAddress="3415131234CA" ipAddress="192.168.1.131" ssid="my_network_ssid" frequencyKHz="2452000" state="NETWORK_WIFI_CONNECTED" signal="MARGINAL_SIGNAL" mode="STATION" />
+    <interface type="WIFI_INTERFACE" name="wlan1" macAddress="3415131234CB" state="NETWORK_WIFI_DISCONNECTED" />
+  </interfaces>
+</networkInfo>
+```
+
+
+# Network Status
+
+The `/netStats` service returns the current network status configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/netStats
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<network-data>
+  <devices>
+    <device deviceID="9070658C9D4A">
+      <deviceSerialNumber>P7277179802731234567890</deviceSerialNumber>
+      <interfaces>
+        <interface>
+          <name>eth0</name>
+          <mac-addr>9070658C9D4A</mac-addr>
+          <bindings>
+            <ipv4address>192.168.1.131</ipv4address>
+          </bindings>
+          <running>true</running>
+          <kind>Wireless</kind>
+          <ssid>netlucas_ssid</ssid>
+          <rssi>Good</rssi>
+          <frequencyKHz>2452000</frequencyKHz>
+        </interface>
+      </interfaces>
+    </device>
+  </devices>
+</network-data>
+```
+
+
 # Now Playing Status
 
 The `/nowPlaying` service returns information about the currently playing media.  This includes the source (e.g. "TUNEIN", "LOCAL_MEDIA", etc), location of the content, a descriptive name, covert art url, artist, album, track, if the item is a favorite or not, repeat settings, shuffle settings, and more.
@@ -791,6 +1077,15 @@ The `/nowPlaying` service returns information about the currently playing media.
 The information returned is identical regardless of the device, as it is a feature that is supported by all SoundTouch devices.
 
 The information returned can vary slightly based upon the source of the media.  For example, the `sourceAccount` value is not required for "TUNEIN" content, but is required for "SPOTIFY" content.
+
+Some special nodes of interest:
+- `<isAdvertisement />` node will be present if the currently playing media content is an advertidement.  
+- `<isFavorite />` node will be present if the currently playing media content is marked as a favorite.   
+- `<favoriteEnabled />` node will be present if the currently playing media content can be marked as a favorite.   
+- `<rateEnabled />` node will be present if the currently playing media content can be rated (e.g. thumbs up, down).   
+- `<skipEnabled />` node will be present if the currently playing media content supports skip control.  
+- `<shuffleSetting>` node will be present if the currently playing media supports shuffle mode.  
+- `<repeatSetting>` node will be present if the currently playing media supports repeat mode.  
 
 The following shows the request for this service, with service responses obtained while various sources were playing.
 
@@ -860,6 +1155,61 @@ _Figure 1c - Service Response, Music Library on NAS (STORED\_MUSIC)_
     <repeatSetting>REPEAT_OFF</repeatSetting>
     <skipPreviousEnabled />
 </nowPlaying>
+```
+_Figure 1d - Service Response, Music Service Advertisement_  
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<nowPlaying deviceID="9070658C9D4A" source="PANDORA" sourceAccount="YourPandoraUserId">
+  <ContentItem source="PANDORA" location="126740707481236361" sourceAccount="YourPandoraUserId" isPresetable="true">
+    <itemName>Zach Williams Radio</itemName>
+    <containerArt>https://content-images.p-cdn.com/images/68/88/0d/fb/aed34095a11118d2aa7b02a2/_500W_500H.jpg</containerArt>
+  </ContentItem>
+  <track></track>
+  <artist></artist>
+  <album></album>
+  <stationName>Zach Williams Radio</stationName>
+  <art artImageStatus="IMAGE_PRESENT">http://mediaserver-cont-usc-mp1-1-v4v6.pandora.com/images/public/devicead/e/l/i/t/daarv2audioprogtile_500W_500H.jpg</art>
+  <rating>NONE</rating>
+  <playStatus>PLAY_STATE</playStatus>
+  <isAdvertisement />
+</nowPlaying>
+```
+_Figure 1e - Service Response, Pandora Music Service (PANDORA)_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<nowPlaying deviceID="9070658C9D4A" source="PANDORA" sourceAccount="YourPandoraUserId">
+  <ContentItem source="PANDORA" location="126740707481236361" sourceAccount="YourPandoraUserId" isPresetable="true">
+    <itemName>Zach Williams Radio</itemName>
+    <containerArt>https://content-images.p-cdn.com/images/68/88/0d/fb/aed34095a11118d2aa7b02a2/_500W_500H.jpg</containerArt>
+  </ContentItem>
+  <track>Reckless Love</track>
+  <artist>Cory Asbury</artist>
+  <album>Reckless Love</album>
+  <stationName>Zach Williams Radio</stationName>
+  <art artImageStatus="IMAGE_PRESENT">http://mediaserver-cont-dc6-2-v4v6.pandora.com/images/b5/64/9a/55/983740f79c3ef30202ac2605/1080W_1080H.jpg</art>
+  <time total="333">17</time>
+  <rating>NONE</rating>
+  <skipEnabled />
+  <rateEnabled />
+  <playStatus>PLAY_STATE</playStatus>
+</nowPlaying>
+```
+
+
+# Play Notification Beep
+
+The `/playNotification` service plays a notification beep on the device.  This will cause device to pause the currently playing media, emit a double beep sound, and then resume the media play.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-10 will support this, but the ST-300 will not.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/playNotification
+```
+_Figure 1a - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/playNotification</status>
 ```
 
 
@@ -1104,6 +1454,23 @@ _Figure 1c - Service Websocket Update Event_
 ```
 
 
+# Rebroadcast Latency Mode
+
+The `/rebroadcastlatencymode` service returns the current rebroadcast latency mode configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/rebroadcastlatencymode
+```
+_Figure 1a - Service Response, ST-10 Wireless Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<rebroadcastlatencymode mode="SYNC_TO_ZONE" controllable="true" />
+```
+
+
 # Recents List
 
 The `/recents` service returns information about media content that has been played on the device recently.
@@ -1150,7 +1517,7 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 
 
-# Select (AIRPLAY iPhone)
+# Select (AIRPLAY)
 
 The `/select` service selects new media content to play on the device.
 
@@ -1196,7 +1563,7 @@ _Figure 1c - Service Websocket Update Event_
 ```
 
 
-# Select (BLUETOOTH iPhone)
+# Select (BLUETOOTH)
 
 The `/select` service selects new media content to play on the device.
 
@@ -1351,7 +1718,7 @@ http://192.168.1.131:8090/select
 ```
 _Figure 1a - Service Request, POST Body_
 ```
-<ContentItem source="PANDORA" location="78324812463748619" sourceAccount="MyPandora@yahoo.com" isPresetable="true">
+<ContentItem source="PANDORA" location="78324812463748619" sourceAccount="YourPandoraUserId" isPresetable="true">
   <itemName>MercyMe Radio</itemName>
   <containerArt>https://content-images.p-cdn.com/images/51/8c/74/06/8e734549b77c82dc86a76863/_500W_500H.jpg</containerArt>
 </ContentItem>
@@ -1365,8 +1732,8 @@ _Figure 1c - Service Websocket Update Event_
 ```
 <updates deviceID="9070658C9D4A">
   <nowPlayingUpdated>
-    <nowPlaying deviceID="9070658C9D4A" source="PANDORA" sourceAccount="MyPandora@yahoo.com">
-      <ContentItem source="PANDORA" location="78324812463748619" sourceAccount="MyPandora@yahoo.com" isPresetable="true">
+    <nowPlaying deviceID="9070658C9D4A" source="PANDORA" sourceAccount="YourPandoraUserId">
+      <ContentItem source="PANDORA" location="78324812463748619" sourceAccount="YourPandoraUserId" isPresetable="true">
         <itemName>MercyMe Radio</itemName>
         <containerArt>https://content-images.p-cdn.com/images/51/8c/74/06/8e734549b77c82dc86a76863/_500W_500H.jpg</containerArt>
       </ContentItem>
@@ -1435,7 +1802,7 @@ _Figure 1c - Service Websocket Update Event_
 ```
 
 
-# Select (TUNEIN radio station)
+# Select (TUNEIN)
 
 The `/select` service selects new media content to play on the device.
 
@@ -1478,6 +1845,58 @@ _Figure 1c - Service Websocket Update Event_
     </nowPlaying>
   </nowPlayingUpdated>
 </updates>
+```
+
+
+# Select Last SoundTouch Source
+
+The `/selectLastSoundTouchSource` service selects the last SoundTouch source that was selected.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/selectLastSoundTouchSource
+```
+_Figure 1a - Service Response, ST-10 Speaker_  
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/selectLastSoundTouchSource</status>
+```
+
+
+# Select Last Source
+
+The `/selectLastSource` service selects the last source that was selected.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/selectLastSource
+```
+_Figure 1a - Service Response, ST-10 Speaker_  
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/selectLastSource</status>
+```
+
+
+# Select Local Source
+
+The `/selectLocalSource` service selects the LOCAL source;  for some SoundTouch devices, this is the only way 
+that the LOCAL source can be selected.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/selectLocalSource
+```
+_Figure 1a - Service Response, ST-10 Speaker_  
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/selectLocalSource</status>
 ```
 
 
@@ -1757,6 +2176,23 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 <GetActiveWirelessProfileResponse>
   <ssid>my_wireless_ssid</ssid>
 </GetActiveWirelessProfileResponse>
+```
+
+
+# Wireless - Select Last Source
+
+The `/selectLastWiFiSource` service selects the last wifi source that was selected.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/selectLastWiFiSource
+```
+_Figure 1a - Service Response, ST-10 Speaker_  
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/selectLastWiFiSource</status>
 ```
 
 
