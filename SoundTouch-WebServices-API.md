@@ -502,9 +502,11 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 
 # Key Press
 
-The `/key` service sends (POST method) a specified key press and release sequence to the device.
+The `/key` service sends (POST method) a specified key press or release to the device.  Note that you have to send the press request separately from the release request.  There is also a `repeat` state that can be sent, but not sure what it does.
 
-The value must be one of the following supported keys:
+**IMPORTANT - Key values, state, and sender attributes are CaSe-SeNsItIvE!**
+
+The key value to send must be one of the following supported values:
 - `ADD_FAVORITE` - Adds the currently playing media to the device favorites.  
   Note that this key is reserved for source music services that support favorites (e.g. PANDORA, SPOTIFY, etc).  
 - `AUX_INPUT` - Switches the device source to AUX input.  
@@ -536,6 +538,19 @@ The value must be one of the following supported keys:
   Note that this key is reserved for source music services that support ratings (e.g. PANDORA, SPOTIFY, etc).  
 - `VOLUME_DOWN` - Decrease the volume of the device by one.  
 - `VOLUME_UP` - Increase the volume of the device by one.  
+
+The state attribute value to send must be one of the following supported values:
+- `press` - Indicates the key is pressed.  
+- `release` - Indicates the key is released.  
+- `repeat` - Indicates the key is repeated.  
+
+The sender attribute value to send must be one of the following supported values:
+- `Gabbo` - Default value to use for standard SoundTouch remote control device.
+- `IrRemote` - Not sure what this represents, but it IS an acceptable value.
+- `Console` - Not sure what this represents, but it IS an acceptable value.
+- `LightswitchRemote` - Not sure what this represents, but it IS an acceptable value.
+- `BoselinkRemote` - Not sure what this represents, but it IS an acceptable value.
+- `Etap` - Not sure what this represents, but it IS an acceptable value.
 
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
