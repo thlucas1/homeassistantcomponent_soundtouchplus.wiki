@@ -1269,6 +1269,7 @@ _Figure 1a - Service Response, ST-10 Speaker_
 <status>/speaker</status>
 ```
 _Figure 2a - Service Request, POST Body_  
+NOTE - for all of these examples, you will need to supply your own `<app_key>` value.  
 Play a message via Google TTS (in English), using the current volume level.
 ```
 <?xml version="1.0" encoding="UTF-8"?>
