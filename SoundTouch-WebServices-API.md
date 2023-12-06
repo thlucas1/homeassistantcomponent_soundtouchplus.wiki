@@ -54,7 +54,7 @@ _Figure 2b - Service Response, ST-300 SoundBar_
 ```
 _Figure 2c - Service Websocket Update Event_
 ```
-<updates deviceID="E8EB11B9B723">
+<updates deviceID="3004567890BB">
   <audiodspcontrols>
     <audiodspcontrols audiomode="AUDIO_MODE_NORMAL" videosyncaudiodelay="0" supportedaudiomodes="AUDIO_MODE_NORMAL|AUDIO_MODE_DIALOG" />
   </audiodspcontrols>
@@ -101,7 +101,7 @@ _Figure 2b - Service Response, ST-300 SoundBar_
 ```
 _Figure 2c - Service Websocket Update Event_
 ```
-<updates deviceID="E8EB11B9B723">
+<updates deviceID="3004567890BB">
   <audioproductlevelcontrols>
     <audioproductlevelcontrols>
       <frontCenterSpeakerLevel value="0" minValue="-100" maxValue="100" step="10" />
@@ -151,7 +151,7 @@ _Figure 2b - Service Response, ST-300 SoundBar_
 ```
 _Figure 2c - Service Websocket Update Event_
 ```
-<updates deviceID="E8EB11B9B723">
+<updates deviceID="3004567890BB">
   <audioproducttonecontrols>
     <audioproducttonecontrols>
       <bass value="25" minValue="-100" maxValue="100" step="25" />
@@ -197,7 +197,7 @@ http://192.168.1.131:8090/balance
 _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<balance deviceID="9070658C9D4A">
+<balance deviceID="1004567890AA">
   <balanceAvailable>false</balanceAvailable>
   <balanceMin>-7</balanceMin>
   <balanceMax>7</balanceMax>
@@ -228,7 +228,7 @@ http://192.168.1.131:8090/bass
 _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<bass deviceID="9070658C9D4A">
+<bass deviceID="1004567890AA">
   <targetbass>0</targetbass>
   <actualbass>0</actualbass>
 </bass>
@@ -257,7 +257,7 @@ http://192.168.1.131:8090/bassCapabilities
 _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<bassCapabilities deviceID="9070658C9D4A">
+<bassCapabilities deviceID="1004567890AA">
   <bassAvailable>true</bassAvailable>
   <bassMin>-9</bassMin>
   <bassMax>0</bassMax>
@@ -334,10 +334,10 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/capabilities
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<capabilities deviceID="9070658C9D4A">
+<capabilities deviceID="1004567890AA">
   <networkConfig>
     <dualMode>true</dualMode>
     <wsapiproxy>true</wsapiproxy>
@@ -360,7 +360,7 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<capabilities deviceID="E8EB11B9B723">
+<capabilities deviceID="3004567890BB">
   <networkConfig>
     <dualMode>true</dualMode>
     <wsapiproxy>true</wsapiproxy>
@@ -461,7 +461,7 @@ http://192.168.1.131:8090/DSPMonoStereo
 _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<DSPMonoStereo deviceID="9070658C9D4A">
+<DSPMonoStereo deviceID="1004567890AA">
   <mono enable="false" />
 </DSPMonoStereo>
 ```
@@ -477,10 +477,10 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/info
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<info deviceID="9070658C9D4A">
+<info deviceID="1004567890AA">
   <name>SoundTouch 10</name>
   <type>SoundTouch 10</type>
   <margeAccountUUID>1234567</margeAccountUUID>
@@ -498,7 +498,7 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
   </components>
   <margeURL>https://streaming.bose.com</margeURL>
   <networkInfo type="SCM">
-    <macAddress>9070658C9D4A</macAddress>
+    <macAddress>1004567890AA</macAddress>
     <ipAddress>192.168.1.131</ipAddress>
   </networkInfo>
   <networkInfo type="SMSC">
@@ -515,7 +515,7 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<info deviceID="E8EB11B9B723">
+<info deviceID="3004567890BB">
   <name>Bose SoundTouch 300</name>
   <type>SoundTouch 300</type>
   <margeAccountUUID>1234567</margeAccountUUID>
@@ -523,7 +523,7 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
     <component>
       <componentCategory>SCM</componentCategory>
       <softwareVersion>27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29</softwareVersion>
-      <serialNumber>e8eb11b9b723</serialNumber>
+      <serialNumber>3004567890BB</serialNumber>
     </component>
     <component>
       <componentCategory>PackagedProduct</componentCategory>
@@ -563,7 +563,7 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
   </components>
   <margeURL>https://streaming.bose.com</margeURL>
   <networkInfo type="SCM">
-    <macAddress>E8EB11B9B723</macAddress>
+    <macAddress>3004567890BB</macAddress>
     <ipAddress>192.168.1.130</ipAddress>
   </networkInfo>
   <networkInfo type="SMSC">
@@ -678,7 +678,7 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/listMediaServers
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <ListMediaServersResponse>
@@ -708,7 +708,7 @@ _Figure 1a - Service Request, POST Body_
   <name>Zach Williams &amp; Essential Worship</name>
 </addStation>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/addStation</status>
@@ -733,7 +733,7 @@ Note that the `startItem` and `numItems` parameters do not seem to control what 
   <numItems>100</numItems>
 </navigate>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <navigateResponse source="PANDORA" sourceAccount="yourUserId">
   <totalItems>4</totalItems>
@@ -805,7 +805,7 @@ _Figure 1a - Service Request, POST Body_
   <itemName>Zach Williams Radio</itemName>
 </ContentItem>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/removeStation</status>
@@ -831,9 +831,9 @@ NOTE - I have not been able to figure out how to specify other criteria with the
   Zach Williams
 </search>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
-<results deviceID="9070658C9D4A" source="PANDORA" sourceAccount="yourUserId">
+<results deviceID="1004567890AA" source="PANDORA" sourceAccount="yourUserId">
   <songs>
     <searchResult source="PANDORA" sourceAccount="yourUserId" token="S88589974">
       <name>Cornerstone (Radio Edit) (feat. Zach Williams)</name>
@@ -901,7 +901,7 @@ http://192.168.1.131:8090/trackInfo
 _Figure 1a - Service Response, ST-10 Speaker_  
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<trackInfo deviceID="9070658C9D4A">King Of Kings;upbeat lyrics;mixed acoustic and electric instrumentation;major key tonality;extensive vamping;basic rock song structures;</trackInfo>
+<trackInfo deviceID="1004567890AA">King Of Kings;upbeat lyrics;mixed acoustic and electric instrumentation;major key tonality;extensive vamping;basic rock song structures;</trackInfo>
 ```
 
 
@@ -999,7 +999,7 @@ _Figure 2b - Service Response, ST-10 Speaker_
 Response is the same as an [/info](#information) response.
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<info deviceID="9070658C9D4A">
+<info deviceID="1004567890AA">
   <name>SoundTouch LivingRoom</name>
   <type>SoundTouch 10</type>
   <margeAccountUUID>1234567</margeAccountUUID>
@@ -1017,7 +1017,7 @@ Response is the same as an [/info](#information) response.
   </components>
   <margeURL>https://worldwide.bose.com/updates/soundtouch</margeURL>
   <networkInfo type="SCM">
-    <macAddress>9070658C9D4A</macAddress>
+    <macAddress>1004567890AA</macAddress>
     <ipAddress>192.168.1.131</ipAddress>
   </networkInfo>
   <networkInfo type="SMSC">
@@ -1070,12 +1070,12 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 <?xml version="1.0" encoding="UTF-8" ?>
 <network-data>
   <devices>
-    <device deviceID="9070658C9D4A">
+    <device deviceID="1004567890AA">
       <deviceSerialNumber>P7277179802731234567890</deviceSerialNumber>
       <interfaces>
         <interface>
           <name>eth0</name>
-          <mac-addr>9070658C9D4A</mac-addr>
+          <mac-addr>1004567890AA</mac-addr>
           <bindings>
             <ipv4address>192.168.1.131</ipv4address>
           </bindings>
@@ -1118,7 +1118,7 @@ http://192.168.1.131:8090/nowPlaying
 _Figure 1a - Service Response, Radio Station (TUNEIN)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<nowPlaying deviceID="9070658C9D4A" source="TUNEIN" sourceAccount="">
+<nowPlaying deviceID="1004567890AA" source="TUNEIN" sourceAccount="">
     <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33828" sourceAccount="" isPresetable="true">
         <itemName>K-LOVE Radio</itemName>
         <containerArt>http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000</containerArt>
@@ -1137,7 +1137,7 @@ _Figure 1a - Service Response, Radio Station (TUNEIN)_
 _Figure 1b - Service Response, Music Library on Local Computer (LOCAL\_MEDIA)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<nowPlaying deviceID="9070658C9D4A" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-123456789012">
+<nowPlaying deviceID="1004567890AA" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-123456789012">
     <ContentItem source="LOCAL_MUSIC" type="album" location="album:983" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
         <itemName>Welcome to the New</itemName>
         <containerArt>http://192.168.1.12:8085/v1/albums/983/image?_=1&amp;w=62</containerArt>
@@ -1161,7 +1161,7 @@ _Figure 1b - Service Response, Music Library on Local Computer (LOCAL\_MEDIA)_
 _Figure 1c - Service Response, Music Library on NAS (STORED\_MUSIC)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<nowPlaying deviceID="9070658C9D4A" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+<nowPlaying deviceID="1004567890AA" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
     <ContentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
         <itemName>MercyMe, It&apos;s Christmas!</itemName>
     </ContentItem>
@@ -1181,7 +1181,7 @@ _Figure 1c - Service Response, Music Library on NAS (STORED\_MUSIC)_
 _Figure 1d - Service Response, Music Service Advertisement_  
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<nowPlaying deviceID="9070658C9D4A" source="PANDORA" sourceAccount="YourPandoraUserId">
+<nowPlaying deviceID="1004567890AA" source="PANDORA" sourceAccount="YourPandoraUserId">
   <ContentItem source="PANDORA" location="126740707481236361" sourceAccount="YourPandoraUserId" isPresetable="true">
     <itemName>Zach Williams Radio</itemName>
     <containerArt>https://content-images.p-cdn.com/images/68/88/0d/fb/aed34095a11118d2aa7b02a2/_500W_500H.jpg</containerArt>
@@ -1199,7 +1199,7 @@ _Figure 1d - Service Response, Music Service Advertisement_
 _Figure 1e - Service Response, Pandora Music Service (PANDORA)_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<nowPlaying deviceID="9070658C9D4A" source="PANDORA" sourceAccount="YourPandoraUserId">
+<nowPlaying deviceID="1004567890AA" source="PANDORA" sourceAccount="YourPandoraUserId">
   <ContentItem source="PANDORA" location="126740707481236361" sourceAccount="YourPandoraUserId" isPresetable="true">
     <itemName>Zach Williams Radio</itemName>
     <containerArt>https://content-images.p-cdn.com/images/68/88/0d/fb/aed34095a11118d2aa7b02a2/_500W_500H.jpg</containerArt>
@@ -1306,6 +1306,67 @@ Play a message via Google TTS (in English), using a volume level of 70 (loud).
 ```
 
 
+# Play URL
+
+The `/speaker` service plays media from the given URL.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.  Furthermore, some SoundTouch models still do not support this service, even though the [/supportedUrls] indicate they do (misleading)!  Only the ST-10 in the III series support notifications, as far as I know.  I could not get this to work on my ST-300, and another user reported that the ST-20 did not support it either.
+
+The given url content is played at the level specified by the volume argument.  Specify a volume value of zero to play the given url content at the current volume level.  The volume level is restored to the level it was before the given url content was played after play is complete; e.g. if you made changes to the volume while the given url content is playing then they are changed back to the volume level that was in effect prior to playing the given url content.  The SoundTouch device automatically takes care of the volume level switching.
+
+The currently playing content (if any) is paused while the given url content is played, and then resumed once the given url content ends.  If the currently playing content is a url (or other "notification" source type), then an error message will be returned; to avoid this, send a `NEXT_TRACK` key press and release to stop the current play before playing the given url content.
+
+The `<service>` node content will appear in the NowPlaying status `<artist>` node.  
+The `<message>` node content will appear in the NowPlaying status `<album>` node.  
+The `<reason>` node content will appear in the NowPlaying status `<track>` node.  
+
+If the device is the master controller of a zone, then the notification message will 
+be played on all devices that are members of the zone.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/speaker
+```
+_Figure 1a - Service Response, ST-10 Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/speaker</status>
+```
+_Figure 2a - Service Request, POST Body_  
+NOTE - for all of these examples, you will need to supply your own `<app_key>` value.  
+Play https url content using the current volume level.
+```
+<play_info>
+  <url>https://freetestdata.com/wp-content/uploads/2021/09/Free_Test_Data_1MB_MP3.mp3</url>
+  <app_key>Xp7YGBI9dh763Kj8sY8e86JPXtisddBa</app_key>
+  <service>FreeTestData.com</service>
+  <message>MP3 Test Data</message>
+  <reason>Free_Test_Data_1MB_MP3</reason>
+</play_info>
+```
+Play http url content using the current volume level.
+```
+<play_info>
+  <url>http://www.hyperion-records.co.uk/audiotest/14%20Clementi%20Piano%20Sonata%20in%20D%20major,%20Op%2025%20No%206%20-%20Movement%202%20Un%20poco%20andante.MP3</url>
+  <app_key>Xp7YGBI9dh763Kj8sY8e86JPXtisddBa</app_key>
+  <service>Clementi</service>
+  <message>Movements Album</message>
+  <reason>Piano Sonata in D major</reason>
+</play_info>
+```
+Play http url content using a volume level of 70 (loud).
+```
+<play_info>
+  <url>http://www.hyperion-records.co.uk/audiotest/14%20Clementi%20Piano%20Sonata%20in%20D%20major,%20Op%2025%20No%206%20-%20Movement%202%20Un%20poco%20andante.MP3</url>
+  <app_key>Xp7YGBI9dh763Kj8sY8e86JPXtisddBa</app_key>
+  <service>Clementi</service>
+  <message>Movements Album</message>
+  <reason>Piano Sonata in D major</reason>
+  <volume>70</volume>
+</play_info>
+```
+
+
 # Power Management
 
 The `/powerManagement` service returns information about the power state and battery capability of the device.
@@ -1314,7 +1375,7 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/powerManagement
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <powerManagementResponse>
@@ -1326,6 +1387,21 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 
 
+# Power Standby
+
+The `/standby` service places the device into STANDBY power mode (e.g. turns it off).
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/standby
+```
+_Figure 1a - Service Response, ST-10 Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/standby</status>
+```
+
+
 # Preset List
 
 The `/presets` service returns information about what presets have been stored to the device.
@@ -1334,7 +1410,7 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/presets
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <presets>
@@ -1388,7 +1464,7 @@ _Figure 1a - Service Request, POST Body_
 ```
 <preset id="4"></preset>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <presets>
@@ -1420,7 +1496,7 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="E8EB11B9B723">
+<updates deviceID="3004567890BB">
   <presetsUpdated>
     <presets>
       <preset id="1" createdOn="1700536011" updatedOn="1700536011">
@@ -1476,7 +1552,7 @@ _Figure 1a - Service Request, POST Body_
   </ContentItem>
 </preset>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <presets>
@@ -1514,7 +1590,7 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="E8EB11B9B723">
+<updates deviceID="3004567890BB">
   <presetsUpdated>
     <presets>
       <preset id="1" createdOn="1700536011" updatedOn="1700536011">
@@ -1557,7 +1633,7 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/rebroadcastlatencymode
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <rebroadcastlatencymode mode="SYNC_TO_ZONE" controllable="true" />
@@ -1572,36 +1648,36 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/recents
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <recents>
-  <recent deviceID="9070658C9D4A" utcTime="1701202831">
+  <recent deviceID="1004567890AA" utcTime="1701202831">
     <contentItem source="STORED_MUSIC" location="6_a2874b5d_4f83d999" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
       <itemName>MercyMe, It's Christmas!</itemName>
     </contentItem>
   </recent>
-  <recent deviceID="9070658C9D4A" utcTime="1700232917" id="2487503626">
+  <recent deviceID="1004567890AA" utcTime="1700232917" id="2487503626">
     <contentItem source="LOCAL_MUSIC" type="track" location="track:2590" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
       <itemName>Baby It's Cold Outside - ANNE MURRAY</itemName>
     </contentItem>
   </recent>
-  <recent deviceID="9070658C9D4A" utcTime="1700232868" id="2487503618">
+  <recent deviceID="1004567890AA" utcTime="1700232868" id="2487503618">
     <contentItem source="LOCAL_MUSIC" type="track" location="track:2281" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
       <itemName>You're Worthy of My Praise (feat. Barlowgirl)</itemName>
     </contentItem>
   </recent>
-  <recent deviceID="9070658C9D4A" utcTime="1699027517" id="2485930515">
+  <recent deviceID="1004567890AA" utcTime="1699027517" id="2485930515">
     <contentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoidGVzdCBzdGF0aW9uIiwiaW1hZ2VVcmwiOiIiLCJzdHJlYW1VcmwiOiJodHRwczovL2ZyZWV0ZXN0ZGF0YS5jb20vd3AtY29udGVudC91cGxvYWRzLzIwMjEvMDkvRnJlZV9UZXN0X0RhdGFfMU1CX01QMy5tcDMifQ%3D%3D" sourceAccount="" isPresetable="true">
       <itemName>test station</itemName>
     </contentItem>
   </recent>
-  <recent deviceID="9070658C9D4A" utcTime="1697087351" id="2482861958">
+  <recent deviceID="1004567890AA" utcTime="1697087351" id="2482861958">
     <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s33255" sourceAccount="" isPresetable="true">
       <itemName>89.7 | The River (College Radio)</itemName>
     </contentItem>
   </recent>
-  <recent deviceID="9070658C9D4A" utcTime="1697084775" id="2482052465">
+  <recent deviceID="1004567890AA" utcTime="1697084775" id="2482052465">
     <contentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s297990" sourceAccount="" isPresetable="true">
       <itemName>MSNBC</itemName>
     </contentItem>
@@ -1626,16 +1702,16 @@ _Figure 1a - Service Request, POST Body_
   <itemName>Todds iPhone</itemName>
 </ContentItem>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/select</status>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <nowPlayingUpdated>
-    <nowPlaying deviceID="9070658C9D4A" source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName">
+    <nowPlaying deviceID="1004567890AA" source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName">
       <ContentItem source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName" isPresetable="false" />
       <track>Dixieland Delight</track>
       <artist>Alabama</artist>
@@ -1672,16 +1748,16 @@ _Figure 1a - Service Request, POST Body_
   <itemName>Todds iPhone</itemName>
 </ContentItem>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/select</status>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <nowPlayingUpdated>
-    <nowPlaying deviceID="9070658C9D4A" source="BLUETOOTH" sourceAccount="">
+    <nowPlaying deviceID="1004567890AA" source="BLUETOOTH" sourceAccount="">
       <ContentItem source="BLUETOOTH" location="" sourceAccount="" isPresetable="false">
         <itemName>Todds iPhone</itemName>
       </ContentItem>
@@ -1717,16 +1793,16 @@ _Figure 1a - Service Request, POST Body_
     <itemName>Jmn 8096</itemName>
 </ContentItem>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/select</status>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <nowPlayingUpdated>
-    <nowPlaying deviceID="9070658C9D4A" source="LOCAL_INTERNET_RADIO" sourceAccount="">
+    <nowPlaying deviceID="1004567890AA" source="LOCAL_INTERNET_RADIO" sourceAccount="">
       <ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="https://content.api.bose.io/core02/svc-bmx-adapter-orion/prod/orion/station?data=eyJuYW1lIjoiWFhYWFhYWFhYWCIsImltYWdlVXJsIjoiIiwic3RyZWFtVXJsIjoiaHR0cHM6Ly9mcmVldGVzdGRhdGEuY29tL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDIxLzA5L0ZyZWVfVGVzdF9EYXRhXzFNQl9NUDMubXAzIn0%3D" sourceAccount="" isPresetable="true">
         <itemName>Jmn 8096</itemName>
       </ContentItem>
@@ -1764,16 +1840,16 @@ SoundTouch App Media Server must be running on the sourceAccount computer
   <containerArt>http://192.168.1.14:8085/v1/albums/983/image?_=1&amp;w=62</containerArt>
 </ContentItem>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/select</status>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <nowPlayingUpdated>
-    <nowPlaying deviceID="9070658C9D4A" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-123456789012">
+    <nowPlaying deviceID="1004567890AA" source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-123456789012">
       <ContentItem source="LOCAL_MUSIC" type="album" location="album:983" sourceAccount="3f205110-4a57-4e91-810a-123456789012" isPresetable="true">
         <itemName>Welcome to the New</itemName>
         <containerArt>http://192.168.1.14:8085/v1/albums/983/image?_=1&amp;w=62</containerArt>
@@ -1816,16 +1892,16 @@ _Figure 1a - Service Request, POST Body_
   <containerArt>https://content-images.p-cdn.com/images/51/8c/74/06/8e734549b77c82dc86a76863/_500W_500H.jpg</containerArt>
 </ContentItem>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/select</status>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <nowPlayingUpdated>
-    <nowPlaying deviceID="9070658C9D4A" source="PANDORA" sourceAccount="YourPandoraUserId">
+    <nowPlaying deviceID="1004567890AA" source="PANDORA" sourceAccount="YourPandoraUserId">
       <ContentItem source="PANDORA" location="78324812463748619" sourceAccount="YourPandoraUserId" isPresetable="true">
         <itemName>MercyMe Radio</itemName>
         <containerArt>https://content-images.p-cdn.com/images/51/8c/74/06/8e734549b77c82dc86a76863/_500W_500H.jpg</containerArt>
@@ -1866,16 +1942,16 @@ Windows Media Player Music Streaming must be enabled on the sourceAccount comput
   <itemName>Grown-Up Christmas List - Michael Bublé - Other</itemName>
 </ContentItem>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/select</status>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <nowPlayingUpdated>
-    <nowPlaying deviceID="9070658C9D4A" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+    <nowPlaying deviceID="1004567890AA" source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
       <ContentItem source="STORED_MUSIC" location="6_cf99cb10_2cad80d9" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
         <itemName>Other</itemName>
       </ContentItem>
@@ -1912,16 +1988,16 @@ _Figure 1a - Service Request, POST Body_
   <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
 </ContentItem>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/select</status>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <nowPlayingUpdated>
-    <nowPlaying deviceID="9070658C9D4A" source="TUNEIN" sourceAccount="">
+    <nowPlaying deviceID="1004567890AA" source="TUNEIN" sourceAccount="">
       <ContentItem source="TUNEIN" type="stationurl" location="/v1/playback/station/s309606" sourceAccount="" isPresetable="true">
         <itemName>K-LOVE 2000s</itemName>
         <containerArt>http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000</containerArt>
@@ -2001,7 +2077,7 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/serviceAvailability
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <serviceAvailability>
@@ -2029,6 +2105,46 @@ _Figure 1a - Service Response, ST-10 Wireless Speaker_
 ```
 
 
+# Software Update Check
+
+The `/swUpdateCheck` service gets the latest available software update release version information for the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/swUpdateCheck
+```
+_Figure 1a - Service Response, ST-10 Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<swUpdateCheckResponse deviceID="1004567890AA" indexFileUrl="https://worldwide.bose.com/updates/soundtouch">
+  <release revision="27.0.6.46330.5043500" />
+</swUpdateCheckResponse>
+```
+
+
+# Software Update Query
+
+The `/swUpdateQuery` service gets the status of a SoundTouch software update for the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/swUpdateQuery
+```
+_Figure 1a - Service Response, ST-10 Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<swUpdateQueryResponse deviceID="1004567890AA">
+  <state>IDLE</state>
+  <percentComplete>0</percentComplete>
+  <canAbort>false</canAbort>
+</swUpdateQueryResponse>
+```
+
+
 # Sources List
 
 The `/sources` service returns information about what sources the device supports (e.g. AIRPLAY, AUX, LOCAL_MUSIC, STORED_MUSIC, BLUETOOTH, SPOTIFY, ALEXA, QPLAY, TUNEIN, etc).
@@ -2037,10 +2153,10 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/sources
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<sources deviceID="9070658C9D4A">
+<sources deviceID="1004567890AA">
   <sourceItem source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="false">AirPlay2DefaultUserName</sourceItem>
   <sourceItem source="ALEXA" status="READY" isLocal="false" multiroomallowed="true" />
   <sourceItem source="AUX" sourceAccount="AUX" status="READY" isLocal="true" multiroomallowed="true">AUX IN</sourceItem>
@@ -2070,16 +2186,16 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/standby
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/standby</status>
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <nowPlayingUpdated>
-    <nowPlaying deviceID="9070658C9D4A" source="STANDBY">
+    <nowPlaying deviceID="1004567890AA" source="STANDBY">
       <ContentItem source="STANDBY" isPresetable="false" />
     </nowPlaying>
   </nowPlayingUpdated>
@@ -2095,10 +2211,10 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/supportedURLs
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_
+_Figure 1a - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<supportedURLs deviceID="9070658C9D4A">
+<supportedURLs deviceID="1004567890AA">
   <URL location="/addGroup" />
   <URL location="/addStation" />
   <URL location="/addWirelessProfile" />
@@ -2216,6 +2332,23 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 
 
+# System Timeout
+
+The `/systemtimeout` service gets the current system timeout configuration of the device.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/systemtimeout
+```
+_Figure 1a - Service Response, ST-10 Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<systemtimeout>
+  <powersaving_enabled>true</powersaving_enabled>
+</systemtimeout>
+```
+
+
 # Volume
 
 The `/volume` service returns or updates the current volume level on the device.  Volume is an integer in the range of 0 (muted) to 100 (max volume).
@@ -2230,10 +2363,10 @@ _Figure 1a - Service Request, POST Body_
 ```
 <volume>15</volume>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<volume deviceID="9070658C9D4A">
+<volume deviceID="1004567890AA">
   <targetvolume>15</targetvolume>
   <actualvolume>15</actualvolume>
   <muteenabled>false</muteenabled>
@@ -2241,7 +2374,7 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 ```
 _Figure 1c - Service Websocket Update Event_
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <volumeUpdated>
     <volume>
       <targetvolume>15</targetvolume>
@@ -2336,12 +2469,12 @@ http://192.168.1.131:8090/addZoneSlave
 _Figure 1a - Service Request, POST Body_  
 Ensure that the `zone master` attribute value contains the MASTER zone device id.
 ```
-<zone master="9070658C9D4A">
+<zone master="1004567890AA">
   <member ipaddress="192.168.1.132">F9BC35A6D825</member>
   <member ipaddress="192.168.1.133">B8BD47C7F452</member>
 </zone>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_  
+_Figure 1b - Service Response, ST-10 Speaker_  
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/addZoneSlave</status>
@@ -2349,11 +2482,11 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 _Figure 1c - Service Websocket Update Events_  
 Update received by the MASTER device that created the zone.  The response will contain ALL members that are currently part of the zone.
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <zoneUpdated>
-    <zone master="9070658C9D4A">
-      <member ipaddress="192.168.1.131">9070658C9D4A</member>
-      <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+    <zone master="1004567890AA">
+      <member ipaddress="192.168.1.131">1004567890AA</member>
+      <member ipaddress="192.168.1.130">3004567890BB</member>
       <member ipaddress="192.168.1.132">F9BC35A6D825</member>
       <member ipaddress="192.168.1.133">B8BD47C7F452</member>
     </zone>
@@ -2362,11 +2495,11 @@ Update received by the MASTER device that created the zone.  The response will c
 ```
 Update received by each MEMBER device that is a part of the new zone.  The response will contain ALL members that are currently part of the zone.
 ```
-<updates deviceID="E8EB11B9B723">
+<updates deviceID="3004567890BB">
   <zoneUpdated>
-    <zone master="9070658C9D4A" senderIPAddress="192.168.1.131" senderIsMaster="true">
-      <member ipaddress="192.168.1.131">9070658C9D4A</member>
-      <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+    <zone master="1004567890AA" senderIPAddress="192.168.1.131" senderIsMaster="true">
+      <member ipaddress="192.168.1.131">1004567890AA</member>
+      <member ipaddress="192.168.1.130">3004567890BB</member>
       <member ipaddress="192.168.1.132">F9BC35A6D825</member>
       <member ipaddress="192.168.1.133">B8BD47C7F452</member>
     </zone>
@@ -2388,12 +2521,12 @@ http://192.168.1.131:8090/setZone
 _Figure 1a - Service Request, POST Body_  
 When creating a zone, ensure that the `zone master` attribute value and the first `member` node value are the same.
 ```
-<zone master="9070658C9D4A">
-  <member ipaddress="192.168.1.131">9070658C9D4A</member>
-  <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+<zone master="1004567890AA">
+  <member ipaddress="192.168.1.131">1004567890AA</member>
+  <member ipaddress="192.168.1.130">3004567890BB</member>
 </zone>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/setZone</status>
@@ -2401,21 +2534,21 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 _Figure 1c - Service Websocket Update Events_  
 Update received by the MASTER device that created the new zone.
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <zoneUpdated>
-    <zone master="9070658C9D4A">
-      <member ipaddress="192.168.1.131">9070658C9D4A</member>
-      <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+    <zone master="1004567890AA">
+      <member ipaddress="192.168.1.131">1004567890AA</member>
+      <member ipaddress="192.168.1.130">3004567890BB</member>
     </zone>
   </zoneUpdated>
 </updates>
 ```
 Update received by each MEMBER device that is a part of the new zone.
 ```
-<updates deviceID="E8EB11B9B723">
+<updates deviceID="3004567890BB">
   <zoneUpdated>
-    <zone master="9070658C9D4A" senderIPAddress="192.168.1.131" senderIsMaster="true">
-      <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+    <zone master="1004567890AA" senderIPAddress="192.168.1.131" senderIsMaster="true">
+      <member ipaddress="192.168.1.130">3004567890BB</member>
     </zone>
   </zoneUpdated>
 </updates>
@@ -2435,11 +2568,11 @@ http://192.168.1.131:8090/removeZoneSlave
 _Figure 1a - Service Request, POST Body_  
 Ensure that the `zone master` attribute value contains the MASTER zone device id.
 ```
-<zone master="9070658C9D4A">
-  <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+<zone master="1004567890AA">
+  <member ipaddress="192.168.1.130">3004567890BB</member>
 </zone>
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_
+_Figure 1b - Service Response, ST-10 Speaker_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/removeZoneSlave</status>
@@ -2447,10 +2580,10 @@ _Figure 1b - Service Response, ST-10 Wireless Speaker_
 _Figure 1c - Service Websocket Update Events_  
 Update received by the MASTER device that created the zone.  The response will contain ALL members that are currently part of the zone.
 ```
-<updates deviceID="9070658C9D4A">
+<updates deviceID="1004567890AA">
   <zoneUpdated>
-    <zone master="9070658C9D4A">
-      <member ipaddress="192.168.1.131">9070658C9D4A</member>
+    <zone master="1004567890AA">
+      <member ipaddress="192.168.1.131">1004567890AA</member>
       <member ipaddress="192.168.1.132">F9BC35A6D825</member>
       <member ipaddress="192.168.1.133">B8BD47C7F452</member>
     </zone>
@@ -2459,10 +2592,10 @@ Update received by the MASTER device that created the zone.  The response will c
 ```
 Update received by each MEMBER device that is a part of the new zone.  The response will contain ALL members that are currently part of the zone.
 ```
-<updates deviceID="E8EB11B9B723">
+<updates deviceID="3004567890BB">
   <zoneUpdated>
-    <zone master="9070658C9D4A" senderIPAddress="192.168.1.131" senderIsMaster="true">
-      <member ipaddress="192.168.1.131">9070658C9D4A</member>
+    <zone master="1004567890AA" senderIPAddress="192.168.1.131" senderIsMaster="true">
+      <member ipaddress="192.168.1.131">1004567890AA</member>
       <member ipaddress="192.168.1.132">F9BC35A6D825</member>
       <member ipaddress="192.168.1.133">B8BD47C7F452</member>
     </zone>
@@ -2479,26 +2612,26 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/getZone
 ```
-_Figure 1a - Service Response, ST-10 Wireless Speaker_  
+_Figure 1a - Service Response, ST-10 Speaker_  
  Response returned if the device is not part of a zone.
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <zone />
 ```
-_Figure 1b - Service Response, ST-10 Wireless Speaker_  
+_Figure 1b - Service Response, ST-10 Speaker_  
  Response returned if the device is a MASTER of a zone.  In this case, the MASTER is the ST-10 device and the (one and only) group member is the ST-300.
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<zone master="9070658C9D4A">
-  <member ipaddress="192.168.1.131">9070658C9D4A</member>
-  <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+<zone master="1004567890AA">
+  <member ipaddress="192.168.1.131">1004567890AA</member>
+  <member ipaddress="192.168.1.130">3004567890BB</member>
 </zone>
 ```
-_Figure 1c - Service Response, ST-10 Wireless Speaker_  
+_Figure 1c - Service Response, ST-10 Speaker_  
  Response returned if the device is a MEMBER of a zone.  In this case, the MASTER is the ST-10 device and the (one and only) group member is the ST-300.
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<zone master="9070658C9D4A" senderIPAddress="192.168.1.131" senderIsMaster="true">
-  <member ipaddress="192.168.1.130">E8EB11B9B723</member>
+<zone master="1004567890AA" senderIPAddress="192.168.1.131" senderIsMaster="true">
+  <member ipaddress="192.168.1.130">3004567890BB</member>
 </zone>
 ```
