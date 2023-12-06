@@ -1274,7 +1274,7 @@ Play a message via Google TTS (in English), using the current volume level.
 <?xml version="1.0" encoding="UTF-8"?>
 <play_info>
   <url>http://translate.google.com/translate_tts?ie=UTF-8&amp;tl=EN&amp;client=tw-ob&amp;q=a.There%20is%20activity%20at%20the%20front%20door.</url>
-  <app_key>Ml7YGAI9JWjFhU7D348e86JPXtisddBa</app_key>
+  <app_key>Xp7YGBI9dh763Kj8sY8e86JPXtisddBa</app_key>
   <service>TTS Notification</service>
   <message>Google TTS</message>
   <reason>a.There is activity at the front door.</reason>
@@ -1285,7 +1285,7 @@ Play a message via Google TTS (in Dutch), using the current volume level.
 <?xml version="1.0" encoding="UTF-8"?>
 <play_info>
   <url>http://translate.google.com/translate_tts?ie=UTF-8&amp;tl=DE&amp;client=tw-ob&amp;q=a.There%20is%20activity%20at%20the%20front%20door.</url>
-  <app_key>Ml7YGAI9JWjFhU7D348e86JPXtisddBa</app_key>
+  <app_key>Xp7YGBI9dh763Kj8sY8e86JPXtisddBa</app_key>
   <service>TTS Notification</service>
   <message>Google TTS</message>
   <reason>a.There is activity at the front door.</reason>
@@ -1296,7 +1296,7 @@ Play a message via Google TTS (in English), using a volume level of 70 (loud).
 <?xml version="1.0" encoding="UTF-8"?>
 <play_info>
   <url>http://translate.google.com/translate_tts?ie=UTF-8&amp;tl=EN&amp;client=tw-ob&amp;q=a.There%20is%20activity%20at%20the%20front%20door.</url>
-  <app_key>Ml7YGAI9JWjFhU7D348e86JPXtisddBa</app_key>
+  <app_key>Xp7YGBI9dh763Kj8sY8e86JPXtisddBa</app_key>
   <service>TTS Notification</service>
   <message>Google TTS</message>
   <reason>a.There is activity at the front door.</reason>
