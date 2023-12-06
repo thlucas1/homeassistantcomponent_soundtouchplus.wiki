@@ -706,13 +706,13 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/addStation
 ```
-_Figure 1a - Service Request, POST Body_
+_Figure 1a - Service Request, POST Body, Pandora_
 ```
 <addStation source="PANDORA" sourceAccount="yourUserId" token="R4328162">
   <name>Zach Williams &amp; Essential Worship</name>
 </addStation>
 ```
-_Figure 1b - Service Response, ST-10 Speaker_
+_Figure 1b - Service Response, Pandora_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/addStation</status>
@@ -739,14 +739,14 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/navigate
 ```
-_Figure 1a - Service Request, POST Body_  
+_Figure 1a - Service Request, POST Body, Pandora_  
 ```
 <navigate source="PANDORA" sourceAccount="yourUserId" menu="radioStations" sort="dateCreated">
   <startItem>1</startItem>
   <numItems>100</numItems>
 </navigate>
 ```
-_Figure 1b - Service Response, ST-10 Speaker_
+_Figure 1b - Service Response, Pandora_
 ```
 <navigateResponse source="PANDORA" sourceAccount="yourUserId">
   <totalItems>4</totalItems>
@@ -814,13 +814,13 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/removeStation
 ```
-_Figure 1a - Service Request, POST Body_
+_Figure 1a - Service Request, POST Body, Pandora_
 ```
 <ContentItem source="PANDORA" location="126740707481236361" sourceAccount="yourUserId" isPresetable="true">
   <itemName>Zach Williams Radio</itemName>
 </ContentItem>
 ```
-_Figure 1b - Service Response, ST-10 Speaker_
+_Figure 1b - Service Response, Pandora_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/removeStation</status>
@@ -841,14 +841,14 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/searchStation
 ```
-_Figure 1a - Service Request, POST Body_  
+_Figure 1a - Service Request, POST Body, Pandora_  
 NOTE - I have not been able to figure out how to specify other criteria with the request (e.g. sortOrder, max number of items to return, etc).
 ```
 <search source="PANDORA" sourceAccount="yourUserId">
   Zach Williams
 </search>
 ```
-_Figure 1b - Service Response, ST-10 Speaker_
+_Figure 1b - Service Response, Pandora_
 ```
 <results deviceID="1004567890AA" source="PANDORA" sourceAccount="yourUserId">
   <songs>
@@ -915,7 +915,7 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/trackInfo
 ```
-_Figure 1a - Service Response, ST-10 Speaker_  
+_Figure 1a - Service Response, Pandora_  
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <trackInfo deviceID="1004567890AA">King Of Kings;upbeat lyrics;mixed acoustic and electric instrumentation;major key tonality;extensive vamping;basic rock song structures;</trackInfo>
@@ -937,7 +937,7 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/removeMusicServiceAccount</status>
 ```
-_Figure 2a - Service Request, POST Body_  
+_Figure 2a - Service Request, POST Body, Pandora_  
 This will remove a Pandora Music Service account.  
 ```
 <credentials source="PANDORA" displayName="Pandora Music Service">
@@ -945,7 +945,7 @@ This will remove a Pandora Music Service account.
   <pass />
 </credentials>
 ```
-_Figure 2b - Service Request, POST Body_  
+_Figure 2b - Service Request, POST Body, NAS Library_  
 This will remove a Music Library on NAS (STORED_MUSIC) Music Service account.  Note the `/0` on the end of the user name.
 ```
 <credentials source="STORED_MUSIC" displayName="My NAS Media Library:">
@@ -972,7 +972,7 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/setMusicServiceAccount</status>
 ```
-_Figure 2a - Service Request, POST Body_  
+_Figure 2a - Service Request, POST Body, Pandora_  
 This will add a Pandora Music Service account.  
 ```
 <credentials source="PANDORA" displayName="Pandora Music Service">
@@ -980,7 +980,7 @@ This will add a Pandora Music Service account.
   <pass>YourPandoraPassword$1pd</pass>
 </credentials>
 ```
-_Figure 2b - Service Request, POST Body_  
+_Figure 2b - Service Request, POST Body, NAS Library_  
 This will add a Music Library on NAS (STORED_MUSIC) Music Service account.  Note the `/0` on the end of the user name.
 ```
 <credentials source="STORED_MUSIC" displayName="My NAS Media Library:">
