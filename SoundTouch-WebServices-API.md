@@ -674,6 +674,8 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 
 The `/listMediaServers` service returns information about what UPnP (DLNA) media servers are detected by the device.  The devices returned should also have corresponding sourceAccount values in the [sources](#sources-list) list.
 
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
 _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/listMediaServers
@@ -698,6 +700,8 @@ The added station will be immediately selected for playing.
 
 A `<searchResult>` item from the `/searchStation` service can be used to find the `token=` value for an artist or song to add.  See the [Music Service - Search Stations](#music-service---search-stations) topic for more information.
 
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
 _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/addStation
@@ -721,6 +725,16 @@ NOTE - This has only been tested with Pandora at this point, so not sure if it w
 
 The `/navigate` service returns a list of your stored stations from the specified music service (e.g. PANDORA, etc).
 
+The first item returned should always be the "Shuffle" item, even when the list is sorted.
+
+Sorting is controlled by the `sort` attribute, and must be one of the following (if specified, **CaSe-SeNsItIvE!**):
+- `dateCreated` - sort by date created, descending.
+- `stationName` - sort by station name, ascending.
+
+The `startItem` and `numItems` nodes do not appear to do anything for some music services (e.g. Pandora).
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
 _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/navigate
@@ -728,7 +742,7 @@ http://192.168.1.131:8090/navigate
 _Figure 1a - Service Request, POST Body_  
 Note that the `startItem` and `numItems` parameters do not seem to control what the names indicate!  This returns the entire list of the preferred stations from the music service.
 ```
-<navigate source="PANDORA" sourceAccount="yourUserId" menu="radioStations">
+<navigate source="PANDORA" sourceAccount="yourUserId" menu="radioStations" sort="dateCreated">
   <startItem>1</startItem>
   <numItems>100</numItems>
 </navigate>
@@ -795,6 +809,8 @@ is not changed.
 
 A `navigateResponse` item can be used to obtain the `ContentItem` used for this request.  See the [Music Service - Get My Stations](#music-service---get-my-stations) topic for more information.
 
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
 _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/removeStation
@@ -819,6 +835,8 @@ NOTE - This has only been tested with Pandora at this point, so not sure if it w
 The `/searchStation` service searches a music service (e.g. PANDORA, etc) for stations that can be added to a users collection of stations.  
 
 Attributes from a `SearchResult` item can be used to add a found artist or song to your music service collection of favorite artists / songs.  See the [Music Service - Add Station](#music-service---add-station) topic for more information.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
 _Figure 1 - Service Request_
 ```
