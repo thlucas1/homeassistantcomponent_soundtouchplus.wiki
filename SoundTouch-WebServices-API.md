@@ -426,6 +426,28 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 
 
+# Configuration Status
+
+The `/soundTouchConfigurationStatus` service returns the current SoundTouch configuration status configuration of the device.
+
+The following are valid response status attribute values:  
+- `SOUNDTOUCH_CONFIGURED` - device configuration is complete.  
+- `SOUNDTOUCH_NOT_CONFIGURED` - device is not configured.  
+- `SOUNDTOUCH_CONFIGURING` - device configuration is in progress.  
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/soundTouchConfigurationStatus
+```
+_Figure 1a - Service Response, ST-10 Speaker_  
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<SoundTouchConfigurationStatus status="SOUNDTOUCH_CONFIGURED" />
+```
+
+
 # DSP Mono Stereo
 
 The `/DSPMonoStereo` service returns the current digital signal processor configuration of the device.
@@ -1210,6 +1232,80 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
 <status>/playNotification</status>
+```
+
+
+# Play TTS Message
+
+The `/speaker` service plays a notification message via Google TTS (Text-To-Speech) processing.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.  Furthermore, some SoundTouch models still do not support this service, even though the [/supportedUrls] indicate they do (misleading)!  Only the ST-10 in the III series support notifications, as far as I know.  I could not get this to work on my ST-300, and another user reported that the ST-20 did not support it either.
+
+The notification message is played at the level specified by the volumeLevel argument.  Specify a volumeLevel of zero to play the notification at the current volume level. The volume level is restored to the level it was before the notification message was played after the notification is complete; e.g. if you made changes to the volume while
+the notification is playing then they are changed back to the volume level that was in effect prior to playing the notification.  The SoundTouch device automatically takes care of the volume level switching; there are no calls in the method to change the volume or currently playing content status.  The SoundTouch device also limits the volume range between 10 (min) and 70 (max).
+
+The currently playing content (if any) is paused while the notification message
+content is played, and then resumed once the notification ends.  
+
+The `<service>` node content will appear in the NowPlaying status `<artist>` node.  
+The `<message>` node content will appear in the NowPlaying status `<album>` node.  
+The `<reason>` node content will appear in the NowPlaying status `<track>` node.  
+
+If the device is the master controller of a zone, then the notification message will 
+be played on all devices that are members of the zone.
+
+A small delay can be inserted at the start of the message by prefixing the `sayText`
+argument value with "a!".  Example: "a!This is a test message".  It's not a perfect
+solution, but works for me since my SoundTouch speaker takes a second or two to switch
+into active mode, and the first second of the played message is lost.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/speaker
+```
+_Figure 1a - Service Response, ST-10 Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/speaker</status>
+```
+_Figure 2a - Service Request, POST Body_  
+Play a message via Google TTS (in English), using the current volume level.
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<play_info>
+  <url>http://translate.google.com/translate_tts?ie=UTF-8&amp;tl=EN&amp;client=tw-ob&amp;q=a.There%20is%20activity%20at%20the%20front%20door.</url>
+  <app_key>Ml7YGAI9JWjFhU7D348e86JPXtisddBa</app_key>
+  <service>TTS Notification</service>
+  <message>Google TTS</message>
+  <reason>a.There is activity at the front door.</reason>
+</play_info>
+```
+Play a message via Google TTS (in Dutch), using the current volume level.
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<play_info>
+  <url>http://translate.google.com/translate_tts?ie=UTF-8&amp;tl=DE&amp;client=tw-ob&amp;q=a.There%20is%20activity%20at%20the%20front%20door.</url>
+  <app_key>Ml7YGAI9JWjFhU7D348e86JPXtisddBa</app_key>
+  <service>TTS Notification</service>
+  <message>Google TTS</message>
+  <reason>a.There is activity at the front door.</reason>
+</play_info>
+```
+Play a message via Google TTS (in English), using a volume level of 70 (loud).
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<play_info>
+  <url>http://translate.google.com/translate_tts?ie=UTF-8&amp;tl=EN&amp;client=tw-ob&amp;q=a.There%20is%20activity%20at%20the%20front%20door.</url>
+  <app_key>Ml7YGAI9JWjFhU7D348e86JPXtisddBa</app_key>
+  <service>TTS Notification</service>
+  <message>Google TTS</message>
+  <reason>a.There is activity at the front door.</reason>
+  <volume>70</volume>
+</play_info>
+```
+_Figure 2b - Service Response, ST-10 Speaker_
+Response is the same as an [/info](#information) response.
+```
 ```
 
 
