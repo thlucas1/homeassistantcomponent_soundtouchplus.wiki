@@ -718,7 +718,7 @@ http://192.168.1.131:8090/navigate
 _Figure 1a - Service Request, POST Body, Root Container_  
 Retrieve items from a NAS Music Library: Root container.
 ```
-<navigate source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
+<navigate source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
   <startItem>1</startItem>
   <numItems>1000</numItems>
 </navigate>
@@ -726,18 +726,18 @@ Retrieve items from a NAS Music Library: Root container.
 _Figure 1b - Service Response, Root Container_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
-<navigateResponse source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
+<navigateResponse source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
   <totalItems>4</totalItems>
   <items>
     <item Playable="1">
       <name>Music</name>
       <type>dir</type>
       <mediaItemContainer offset="0">
-        <ContentItem source="STORED_MUSIC" location="0" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
-          <itemName>d09708a1-5953-44bc-a413-7d516e04b819/0</itemName>
+        <ContentItem source="STORED_MUSIC" location="0" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
+          <itemName>d09708a1-5953-44bc-a413-123456789012/0</itemName>
         </ContentItem>
       </mediaItemContainer>
-      <ContentItem source="STORED_MUSIC" location="1" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+      <ContentItem source="STORED_MUSIC" location="1" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
         <itemName>Music</itemName>
       </ContentItem>
     </item>
@@ -745,11 +745,11 @@ _Figure 1b - Service Response, Root Container_
       <name>Playlists</name>
       <type>dir</type>
       <mediaItemContainer offset="2">
-        <ContentItem source="STORED_MUSIC" location="0" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
-          <itemName>d09708a1-5953-44bc-a413-7d516e04b819/0</itemName>
+        <ContentItem source="STORED_MUSIC" location="0" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
+          <itemName>d09708a1-5953-44bc-a413-123456789012/0</itemName>
         </ContentItem>
       </mediaItemContainer>
-      <ContentItem source="STORED_MUSIC" location="12" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+      <ContentItem source="STORED_MUSIC" location="12" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
         <itemName>Playlists</itemName>
       </ContentItem>
     </item>
@@ -759,13 +759,13 @@ _Figure 1b - Service Response, Root Container_
 _Figure 2a - Service Request, POST Body, Root \ Music Container_  
 Retrieve items from a NAS Music Library: Root \ Music container.
 ```
-<navigate source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
+<navigate source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
   <startItem>1</startItem>
   <numItems>1000</numItems>
   <item Playable="1">
     <name>Music</name>
     <type>dir</type>
-    <ContentItem source="STORED_MUSIC" location="1" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+    <ContentItem source="STORED_MUSIC" location="1" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
       <itemName>Music</itemName>
     </ContentItem>
   </item>
@@ -774,18 +774,18 @@ Retrieve items from a NAS Music Library: Root \ Music container.
 _Figure 2b - Service Response, Root \ Music Container_
 ```
 <?xml version='1.0' encoding='utf-8'?>
-<navigateResponse source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
+<navigateResponse source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
   <totalItems>10</totalItems>
   <items>
     <item Playable="1">
       <name>Album Artists</name>
       <type>dir</type>
       <mediaItemContainer offset="0">
-        <ContentItem source="STORED_MUSIC" location="1" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+        <ContentItem source="STORED_MUSIC" location="1" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
           <itemName>Music</itemName>
         </ContentItem>
       </mediaItemContainer>
-      <ContentItem source="STORED_MUSIC" location="107" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+      <ContentItem source="STORED_MUSIC" location="107" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
         <itemName>Album Artists</itemName>
       </ContentItem>
     </item>
@@ -793,11 +793,11 @@ _Figure 2b - Service Response, Root \ Music Container_
       <name>Albums</name>
       <type>dir</type>
       <mediaItemContainer offset="1">
-        <ContentItem source="STORED_MUSIC" location="1" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+        <ContentItem source="STORED_MUSIC" location="1" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
           <itemName>Music</itemName>
         </ContentItem>
       </mediaItemContainer>
-      <ContentItem source="STORED_MUSIC" location="7" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+      <ContentItem source="STORED_MUSIC" location="7" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
         <itemName>Albums</itemName>
       </ContentItem>
     </item>
@@ -808,13 +808,13 @@ _Figure 2b - Service Response, Root \ Music Container_
 _Figure 3a - Service Request, POST Body, Root Container_  
 Retrieve items from a NAS Music Library: specific container.
 ```
-<navigate source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
+<navigate source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
   <startItem>1</startItem>
   <numItems>1000</numItems>
   <item Playable="1">
     <name>Welcome to the New</name>
     <type>dir</type>
-    <ContentItem source="STORED_MUSIC" location="7_114e8de9" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+    <ContentItem source="STORED_MUSIC" location="7_114e8de9" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
       <itemName>Welcome to the New</itemName>
     </ContentItem>
   </item>
@@ -823,18 +823,18 @@ Retrieve items from a NAS Music Library: specific container.
 _Figure 3b - Service Response, specific Container_
 ```
 <?xml version='1.0' encoding='utf-8'?>
-<navigateResponse source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0">
+<navigateResponse source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
   <totalItems>10</totalItems>
   <items>
     <item Playable="1">
       <name>Burn Baby Burn</name>
       <type>track</type>
       <mediaItemContainer offset="0">
-        <ContentItem source="STORED_MUSIC" location="7_114e8de9" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+        <ContentItem source="STORED_MUSIC" location="7_114e8de9" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
           <itemName>Welcome to the New</itemName>
         </ContentItem>
       </mediaItemContainer>
-      <ContentItem source="STORED_MUSIC" location="7_114e8de9-8115 TRACK" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+      <ContentItem source="STORED_MUSIC" location="7_114e8de9-8115 TRACK" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
         <itemName>Burn Baby Burn</itemName>
       </ContentItem>
     </item>
@@ -843,11 +843,11 @@ _Figure 3b - Service Response, specific Container_
       <name>Wishful Thinking</name>
       <type>track</type>
       <mediaItemContainer offset="9">
-        <ContentItem source="STORED_MUSIC" location="7_114e8de9" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+        <ContentItem source="STORED_MUSIC" location="7_114e8de9" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
           <itemName>Welcome to the New</itemName>
         </ContentItem>
       </mediaItemContainer>
-      <ContentItem source="STORED_MUSIC" location="7_114e8de9-8114 TRACK" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" isPresetable="true">
+      <ContentItem source="STORED_MUSIC" location="7_114e8de9-8114 TRACK" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
         <itemName>Wishful Thinking</itemName>
       </ContentItem>
     </item>
