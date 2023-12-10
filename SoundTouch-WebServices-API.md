@@ -702,7 +702,9 @@ Music library containers can also be traversed by issuing calls that start at a 
 
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
-The following examples illustrate how to traverse the structure of a NAS Music Library.  My NAS Music Library has the following containers defined:
+The following examples illustrate how to traverse the structure of a NAS Music Library.  Your library `location` values will be different than the examples below, as they use GUID (globally unique identifiers) to identify the container.  
+
+My NAS Music Library has the following containers defined:  
 * Root container
 * \-- Music
 * \---- Albums
@@ -857,7 +859,9 @@ _Figure 3b - Service Response, specific Container_
 
 # Music Library - Search
 
-The `/search` service searches a specified music library container (e.g. STORED_MUSIC, etc).
+The `/search` service searches a specified music library container (e.g. STORED_MUSIC, etc).  
+
+Use the [/sources](#sources-list) service to get the `source` and `sourceAccount` values for the specific NAS Music Library you wish to search.
 
 A `<searchResponse>` `<item>` from the `/search` service response can be used to play the item's media content by passing its `<ContentItem>` value to the [/select](#select-stored_music) service.
 
@@ -869,7 +873,9 @@ Music library containers can found using the [/navigate](#music-library---get-it
 
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
-The following examples illustrate how to search a NAS Music Library.  My NAS Music Library has the following containers defined:
+The following examples illustrate how to search a NAS Music Library.  Your library `location` values will be different than the examples below, as they use GUID (globally unique identifiers) to identify the container.  
+
+My NAS Music Library has the following containers defined:
 * Root container
 * \-- Music
 * \---- Albums
