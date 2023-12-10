@@ -855,6 +855,179 @@ _Figure 3b - Service Response, specific Container_
 </navigateResponse>
 ```
 
+# Music Library - Search
+
+The `/search` service searches a specified music library container (e.g. STORED_MUSIC, etc).
+
+A `<searchResponse>` `<item>` from the `/search` service response can be used to play the item's media content by passing its `<ContentItem>` value to the [/select](#select-stored_music) service.
+
+You must pay close attention to the `filter` attribute on the `<searchTerm>` node, as the SoundTouch webservices API is very picky on what filter types are allowed for a container.  
+
+The `<startItem>` node is required; otherwise, the search fails.
+
+Music library containers can found using the [/navigate](#music-library---get-items) service.  Use the returned `<navigateResponse>` `<item>` `<ContentItem>` node in the `/search` request (see _Figure 1_ below).
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+The following examples illustrate how to search a NAS Music Library.  My NAS Music Library has the following containers defined:
+* Root container
+* \-- Music
+* \---- Albums
+* \------ Welcome to the New
+* \------ ... and more (albums from other artists)
+* \---- ... and more (Album Artists, All Artists, All Music, Composers, Genre, etc)
+* \-- ... and more (Pictures, PlayLists, Videos)
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/search
+```
+_Figure 1a - Service Request, POST Body, Music Playlists_  
+Search NAS library "Root \ Music \ Music Playlists" container for track names that contain "baby".
+```
+<search source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+  <startItem>1</startItem>
+  <numItems>1000</numItems>
+  <searchTerm filter="track">baby</searchTerm>
+  <item>
+    <name>Music Playlists</name>
+    <type>dir</type>
+    <ContentItem source="STORED_MUSIC" location="F" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true" />
+  </item>
+</search>
+```
+_Figure 1b - Service Response, Music Playlists_  
+```
+<?xml version='1.0' encoding='utf-8'?>
+<searchResponse source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+  <totalItems>2</totalItems>
+  <items>
+    <item Playable="1">
+      <name>Baby, It's Cold Outside</name>
+      <type>track</type>
+      <ContentItem source="STORED_MUSIC" location="F_a62301e2-7788 TRACK" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
+        <itemName>Baby, It's Cold Outside</itemName>
+      </ContentItem>
+      <artistName>Anne Murray</artistName>
+      <albumName>Christmas Album</albumName>
+    </item>
+    <item Playable="1">
+      <name>Santa Baby</name>
+      <type>track</type>
+      <ContentItem source="STORED_MUSIC" location="F_a62301e2-7966 TRACK" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
+        <itemName>Santa Baby</itemName>
+      </ContentItem>
+      <artistName>Eartha Kitt</artistName>
+      <albumName>Greatest Hits Purr-Fect</albumName>
+    </item>
+  </items>
+</searchResponse>
+```
+_Figure 2a - Service Request, POST Body, All Music_  
+Search NAS library "Root \ Music \ All Music" container for track names that contain "christmas".
+```
+<search source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+  <startItem>1</startItem>
+  <numItems>1000</numItems>
+  <searchTerm filter="track">christmas</searchTerm>
+  <item>
+    <name>All Music</name>
+    <type>dir</type>
+    <ContentItem source="STORED_MUSIC" location="4" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true" />
+  </item>
+</search>
+```
+_Figure 2b - Service Response, Music Playlists_  
+```
+<?xml version='1.0' encoding='utf-8'?>
+<searchResponse source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+  <totalItems>142</totalItems>
+  <items>
+    <item Playable="1">
+      <name>Christmas Gift</name>
+      <type>track</type>
+      <ContentItem source="STORED_MUSIC" location="4-7678 TRACK" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
+        <itemName>Christmas Gift</itemName>
+      </ContentItem>
+      <artistName>NJS</artistName>
+      <albumName>Sound of Night</albumName>
+    </item>
+    ...
+  </items>
+</searchResponse>
+```
+_Figure 3a - Service Request, POST Body, All Artists_  
+Search NAS library "Root \ Music \ All Artists" container for artist names that contain "MercyMe".
+```
+<search source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+  <startItem>1</startItem>
+  <numItems>1000</numItems>
+  <searchTerm filter="artist">MercyMe</searchTerm>
+  <item>
+    <name>All Artists</name>
+    <type>dir</type>
+    <ContentItem source="STORED_MUSIC" location="6" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true" />
+  </item>
+</search>
+```
+_Figure 3b - Service Response, Music Playlists_  
+```
+<?xml version='1.0' encoding='utf-8'?>
+<searchResponse source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+  <totalItems>2</totalItems>
+  <items>
+    <item Playable="1">
+      <name>MercyMe</name>
+      <type>dir</type>
+      <ContentItem source="STORED_MUSIC" location="6_a2874b5d" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
+        <itemName>MercyMe</itemName>
+      </ContentItem>
+      <artistName>MercyMe</artistName>
+    </item>
+    <item Playable="1">
+      <name>MercyMe feat. John Reuben</name>
+      <type>dir</type>
+      <ContentItem source="STORED_MUSIC" location="6_e43fcad" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
+        <itemName>MercyMe feat. John Reuben</itemName>
+      </ContentItem>
+      <artistName>MercyMe feat. John Reuben</artistName>
+    </item>
+  </items>
+</searchResponse>
+```
+_Figure 4a - Service Request, POST Body, Albume_  
+Search NAS library "Root \ Music \ Albums" container for album names that contain "Welcome to the New".
+```
+<search source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+  <startItem>1</startItem>
+  <numItems>1000</numItems>
+  <searchTerm filter="album">Welcome to the New</searchTerm>
+  <item>
+    <name>Albums</name>
+    <type>dir</type>
+    <ContentItem source="STORED_MUSIC" location="7" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true" />
+  </item>
+</search>
+```
+_Figure 4b - Service Response, Music Playlists_  
+```
+<?xml version='1.0' encoding='utf-8'?>
+<searchResponse source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0">
+  <totalItems>1</totalItems>
+  <items>
+    <item Playable="1">
+      <name>Welcome to the New</name>
+      <type>dir</type>
+      <ContentItem source="STORED_MUSIC" location="7_114e8de9" sourceAccount="d09708a1-5953-44bc-a413-123456789012/0" isPresetable="true">
+        <itemName>Welcome to the New</itemName>
+      </ContentItem>
+      <artistName>MercyMe</artistName>
+    </item>
+  </items>
+</searchResponse>
+```
+
+
 # Music Service - Add Station
 
 NOTE - This has only been tested with Pandora at this point, so not sure if it will work for Spotify, Amazon Music, etc.  Use at your own risk!
