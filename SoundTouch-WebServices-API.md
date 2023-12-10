@@ -1293,7 +1293,7 @@ _Figure 2b - Service Request, POST Body, NAS Library_
 This will remove a Music Library on NAS (STORED_MUSIC) Music Service account.  Note the `/0` on the end of the user name.
 ```
 <credentials source="STORED_MUSIC" displayName="My NAS Media Library:">
-  <user>d09708a1-5953-44bc-a413-7d1234567890/0</user>
+  <user>d09708a1-5953-44bc-a413-123456789012/0</user>
   <pass />
 </credentials>
 ```
@@ -1328,7 +1328,7 @@ _Figure 2b - Service Request, POST Body, NAS Library_
 This will add a Music Library on NAS (STORED_MUSIC) Music Service account.  Note the `/0` on the end of the user name.
 ```
 <credentials source="STORED_MUSIC" displayName="My NAS Media Library:">
-  <user>d09708a1-5953-44bc-a413-7d1234567890/0</user>
+  <user>d09708a1-5953-44bc-a413-123456789012/0</user>
   <pass />
 </credentials>
 ```
