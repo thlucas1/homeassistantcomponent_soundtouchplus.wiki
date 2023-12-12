@@ -481,7 +481,7 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 
 
-# Group - Stereo Pair Status
+# Group - Status
 
 The `/getGroup` service gets the current left / right stereo pair configuration of the device.
 
@@ -493,7 +493,7 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/group
 ```
-_Figure 1a - Service Response, ST-10_
+_Figure 2 - Service Response, ST-10_
 ```
 <?xml version='1.0' encoding='utf-8'?>
 <group id="1115893">
@@ -529,7 +529,27 @@ _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/addGroup
 ```
-_Figure 1a - Service Response, ST-10_
+_Figure 1a - Service Request, POST Body_  
+This will create a new stereo pair named "Bose-ST10-1 + Bose-ST10-4".  The Left speaker (and master) device id is 9070658C9D4A (192.168.1.131); the Right speaker device id is F45EAB3115DA (192.168.1.134).  
+```
+<group>
+  <name>Bose-ST10-1 + Bose-ST10-4</name>
+  <masterDeviceId>9070658C9D4A</masterDeviceId>
+  <roles>
+    <groupRole>
+      <deviceId>9070658C9D4A</deviceId>
+      <role>LEFT</role>
+      <ipAddress>192.168.1.131</ipAddress>
+    </groupRole>
+    <groupRole>
+      <deviceId>F45EAB3115DA</deviceId>
+      <role>RIGHT</role>
+      <ipAddress>192.168.1.134</ipAddress>
+    </groupRole>
+  </roles>
+</group>
+```
+_Figure 2 - Service Response, ST-10_
 ```
 <?xml version='1.0' encoding='utf-8'?>
 <group id="1115893">
@@ -551,11 +571,25 @@ _Figure 1a - Service Response, ST-10_
   <status>GROUP_OK</status>
 </group>
 ```
-_Figure 2a - Service Request, POST Body_  
-This will create a new stereo pair named "Bose-ST10-1 + Bose-ST10-4".  The Left speaker (and master) device id is 9070658C9D4A (192.168.1.131); the Right speaker device id is F45EAB3115DA (192.168.1.134).  
+
+
+# Group - Update Name
+
+The `/updateGroup` service updates the name of a left / right stereo pair speaker group.
+
+The ST-10 is the only SoundTouch product that supports stereo pair groups.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
 ```
-<group>
-  <name>Bose-ST10-1 + Bose-ST10-4</name>
+http://192.168.1.131:8090/updateGroup
+```
+_Figure 1a - Service Request, POST Body_  
+This will update an existing stereo pair group name to "Bose-ST10-1 + Bose-ST10-4 Group".  
+```
+<group id="1116267">
+  <name>Bose-ST10-1 + Bose-ST10-4 Group</name>
   <masterDeviceId>9070658C9D4A</masterDeviceId>
   <roles>
     <groupRole>
@@ -569,6 +603,27 @@ This will create a new stereo pair named "Bose-ST10-1 + Bose-ST10-4".  The Left 
       <ipAddress>192.168.1.134</ipAddress>
     </groupRole>
   </roles>
+</group>
+```
+_Figure 2 - Service Response, ST-10_
+```
+<?xml version='1.0' encoding='utf-8'?>
+<group id="1116267">
+  <name>Bose-ST10-1 + Bose-ST10-4 Group</name>
+  <masterDeviceId>9070658C9D4A</masterDeviceId>
+  <roles>
+    <groupRole>
+      <deviceId>9070658C9D4A</deviceId>
+      <role>LEFT</role>
+      <ipAddress>192.168.1.131</ipAddress>
+    </groupRole>
+    <groupRole>
+      <deviceId>F45EAB3115DA</deviceId>
+      <role>RIGHT</role>
+      <ipAddress>192.168.1.134</ipAddress>
+    </groupRole>
+  </roles>
+  <senderIPAddress>192.168.1.131</senderIPAddress>
 </group>
 ```
 
