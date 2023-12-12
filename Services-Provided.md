@@ -319,14 +319,16 @@ Note that some keys on the SoundTouch remote control are not sent to the SoundTo
 All parameters are required unless otherwise noted.
 - entity_id - Entity ID of the SoundTouch device to be controlled.
 - key_id - SoundTouch remote control key identifier. 
+- key_state - SoundTouch remote control key state.  Most key identifiers will use 'both' for state; the 'PRESET_n' key identifiers use 'press' to store a preset, and 'release' to select (or play) a preset.
 
 #### Example YAML
 ```
-# press and release the mute button.
+# press the mute button.
 service: soundtouchplus.remote_keypress
 data:
   entity_id: media_player.soundtouch_10
   key_id: MUTE
+  key_state: press
 ```
 ```
 # press and release the power button.
@@ -334,13 +336,23 @@ service: soundtouchplus.remote_keypress
 data:
   entity_id: media_player.soundtouch_10
   key_id: POWER
+  key_state: both
 ```
 ```
-# press and release the preset 2 button.
+# press preset 2 button to store the currently playing content as preset slot 2.
 service: soundtouchplus.remote_keypress
 data:
   entity_id: media_player.soundtouch_10
   key_id: PRESET_2
+  key_state: press
+```
+```
+# release preset 2 button to play stored preset slot 2 content.
+service: soundtouchplus.remote_keypress
+data:
+  entity_id: media_player.soundtouch_10
+  key_id: PRESET_2
+  key_state: release
 ```
 
 
