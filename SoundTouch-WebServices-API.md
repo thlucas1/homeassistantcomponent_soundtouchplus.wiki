@@ -184,7 +184,7 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 
 # Balance
 
-The `/balance` service returns (GET method) or updates (POST method) the balance level configuration of the device.
+The `/balance` service returns (GET method) or updates (POST method) the balance level configuration of the device.  This service only works if the device is configured as part of a stereo pair.
 
 If updating the configuration, the value must be in the respective range of values listed in the `balanceMinValue` and `balanceMaxValue` attributes from a GET request.
 
@@ -207,9 +207,23 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 </balance>
 ```
 _Figure 2a - Service Request, POST Body_  
-This will change the bass level to 0 (centered).  
+This will change the balance level to 0 (centered).  
 ```
-<balance>0</balance>
+<balance>
+  <targetBalance>0</targetBalance>
+</balance>
+```
+This will change the balance level to -7 (left speaker).  
+```
+<balance>
+  <targetBalance>-7</targetBalance>
+</balance>
+```
+This will change the balance level to 7 (right speaker).  
+```
+<balance>
+  <targetBalance>7</targetBalance>
+</balance>
 ```
 
 
