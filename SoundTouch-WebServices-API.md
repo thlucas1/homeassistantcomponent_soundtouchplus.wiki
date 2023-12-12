@@ -481,7 +481,7 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 
 
-# Group - Status
+# Group - Stereo Pair Status
 
 The `/getGroup` service gets the current left / right stereo pair configuration of the device.
 
