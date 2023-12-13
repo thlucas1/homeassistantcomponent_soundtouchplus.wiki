@@ -2930,6 +2930,33 @@ _Figure 1a - Service Response, ST-10 Speaker_
 ```
 
 
+# User Play Control
+
+The `/userPlayControl` service sends a user play control type command to stop / pause / play / resume media content playback.
+
+The Rating value to send must be one of the following supported values:
+- `PAUSE_CONTROL` - Pause currently playing content.  
+- `PLAY_CONTROL` - Play content that is currently paused or stopped.  
+- `PLAY_PAUSE_CONTROL` - Pause currently playing content, or Play currently paused content.  
+- `STOP_CONTROL` - Stop currently playing content.  
+
+No exception is raised if the device is currently in standby mode.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/userPlayControl
+```
+_Figure 1a - Service Request, POST Body_
+```
+<PlayControl>PLAY_CONTROL</PlayControl>
+```
+_Figure 1b - Service Response, ST-10 Speaker_
+```
+<?xml version='1.0' encoding='utf-8'?>
+<status>/userPlayControl</status>
+```
+
+
 # User Ratings
 
 The `/userRating` service rates the currently playing media, if ratings are supported.
