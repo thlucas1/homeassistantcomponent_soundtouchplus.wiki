@@ -2930,6 +2930,31 @@ _Figure 1a - Service Response, ST-10 Speaker_
 ```
 
 
+# User Ratings
+
+The `/userRating` service rates the currently playing media, if ratings are supported.
+
+The Rating value to send must be one of the following supported values:
+- `UP` - Assigns a thumbs up rating.  
+- `DOWN` - Assigns a thumbs down rating.  
+
+PANDORA is currently the only source that supports ratings.  Ratings are stored in the artist profile under "My Collection" settings.  If a ThumbsDown rating is assigned, then the current track play will stop and advance to the next track.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/userRating
+```
+_Figure 1a - Service Request, POST Body_
+```
+<Rating>UP</Rating>
+```
+_Figure 1b - Service Response, ST-10 Speaker_
+```
+<?xml version='1.0' encoding='utf-8'?>
+<status>/userRating</status>
+```
+
+
 # Volume
 
 The `/volume` service returns or updates the current volume level on the device.  Volume is an integer in the range of 0 (muted) to 100 (max volume).
