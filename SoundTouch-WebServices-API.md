@@ -523,6 +523,8 @@ The `/addGroup` service creates a new left / right stereo pair speaker group.
 
 The ST-10 is the only SoundTouch product that supports stereo pair groups.
 
+The POST method of this service request will generate a `groupUpdated` websocket event, which contains the updated group information.  The event will be sent to each ROLE device of the group.
+
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
 _Figure 1 - Service Request_  
@@ -570,6 +572,27 @@ _Figure 2 - Service Response, ST-10_
   <senderIPAddress>192.168.1.131</senderIPAddress>
   <status>GROUP_OK</status>
 </group>
+```
+
+
+# Group - Remove Stereo Pair
+
+The `/removeGroup` service removes an existing left / right stereo pair speaker group.
+
+The ST-10 is the only SoundTouch product that supports stereo pair groups.
+
+The GET method of this service request will generate a `groupUpdated` websocket event, which contains the updated group information.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+_Figure 1 - Service Request_  
+```
+http://192.168.1.131:8090/removeGroup
+```
+_Figure 1a - Service Response, ST-10_
+```
+<?xml version='1.0' encoding='utf-8'?>
+<group />
 ```
 
 
@@ -3016,9 +3039,9 @@ _Figure 1a - Service Response, ST-300 SoundBar_
 
 # Zone Add Member
 
-The `/addZoneSlave` service adds new members to an existing multi-room zone for the device.  A multi-room zone must exist prior to issuing this service call (use the `setZone` service to create a new zone if necessary).
+The `/addZoneSlave` service adds new members to an existing multi-room zone for the device.  A multi-room zone must exist prior to issuing this service call (use the [/setZone](#zone-create) service to create a new zone if necessary).
 
-The POST method of this service request will generate a `zoneUpdated` websocket event, which contains the updated zone information.  A `zoneUpdated` websocket event will also be sent to each MEMBER device (both new and existing members) of the zone.
+The POST method of this service request will generate a `zoneUpdated` websocket event, which contains the updated zone information.  The event will also be sent to each MEMBER device (both new and existing members) of the zone.
 
 _Figure 1 - Service Request_
 ```
@@ -3070,7 +3093,7 @@ Update received by each MEMBER device that is a part of the new zone.  The respo
 
 The `/setZone` service creates a new multi-room zone for the device.  The device that issues the command is the MASTER device by default.
 
-The POST method of this service request will generate a `zoneUpdated` websocket event, which contains the updated zone information.  A `zoneUpdated` websocket event will also be sent to each MEMBER device of the zone.
+The POST method of this service request will generate a `zoneUpdated` websocket event, which contains the updated zone information.  The event will also be sent to each MEMBER device of the zone.
 
 _Figure 1 - Service Request_
 ```
@@ -3117,7 +3140,7 @@ Update received by each MEMBER device that is a part of the new zone.
 
 The `/removeZoneSlave` service adds new members to an existing multi-room zone for the device.  A multi-room zone must exist prior to issuing this service call (use the `setZone` service to create a new zone if necessary).
 
-The POST method of this service request will generate a `zoneUpdated` websocket event, which contains the updated zone information.  A `zoneUpdated` websocket event will also be sent to each MEMBER device (both new and existing members) of the zone.
+The POST method of this service request will generate a `zoneUpdated` websocket event, which contains the updated zone information.  The event will also be sent to each MEMBER device (both new and existing members) of the zone.
 
 _Figure 1 - Service Request_
 ```
