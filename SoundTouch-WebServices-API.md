@@ -763,6 +763,31 @@ _Figure 1b - Service Response, ST-300 SoundBar with Subwoofer_
 ```
 
 
+# Introspect Data
+
+The `/introspect` service sends retrieves introspect data for a specified source.
+
+Some sources do not supply introspect data: PANDORA, STORED_MUSIC.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/introspect
+```
+_Figure 1a - Service Request, POST Body_
+```
+<introspect source="SPOTIFY" sourceAccount="SpotifyConnectUserName" />
+```
+_Figure 1b - Service Response, ST-10 Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<spotifyAccountIntrospectResponse state="InactiveUnselected" user="SpotifyConnectUserName" isPlaying="false" tokenLastChangedTimeSeconds="1702566495" tokenLastChangedTimeMicroseconds="427884" shuffleMode="OFF" playStatusState="2" currentUri="" receivedPlaybackRequest="false" subscriptionType="">
+  <cachedPlaybackRequest />
+  <nowPlaying skipPreviousSupported="false" seekSupported="false" resumeSupported="true" collectData="true" />
+  <contentItemHistory maxSize="10" />
+</spotifyAccountIntrospectResponse>
+```
+
+
 # Key Press, Release
 
 The `/key` service sends (POST method) a specified key press or release to the device.  Note that you have to send the press request separately from the release request.  There is also a `repeat` state that can be sent, but not sure what it does.
