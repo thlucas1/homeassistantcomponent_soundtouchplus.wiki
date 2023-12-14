@@ -310,6 +310,27 @@ data:
 ```
 
 
+# Reboot Device
+Reboots the operating system of the SoundTouch device.
+
+This service will open a telnet connection to the SoundTouch SSH server running on the device (port 17000).  It will then issue a `sys reboot` command to reboot the device.  The telnet session will fail if any other process has a telnet session open to the device; this is a SoundTouch device limitation, as only one SSH session is allowed per device.
+       
+If successful, all communication with the device will be lost while the device is rebooting. SoundTouch web-services API connectivity should be restored within 45 - 60 seconds if the reboot is successful.
+
+#### Parameters
+All parameters are required unless otherwise noted.  
+- entity_id - Entity ID of the SoundTouch device to be controlled.  
+- port - SSH port to connect to; default is 17000.  
+
+#### Example YAML
+```
+# reboot the speaker.
+service: soundtouchplus.reboot_device
+data:
+  entity_id: media_player.soundtouch_10
+```
+
+
 # Remote Keypress
 Simulates the press and release of a key on the SoundTouch device remote control.
 
