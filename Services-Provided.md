@@ -24,6 +24,8 @@ Retrieves a list of your stored stations from the specified music service (e.g. 
 
 The returned list is sorted by `stationName` ascending by default.  You can also sort by `dateCreated`.
 
+For PANDORA source, the first station returned is always the `Shuffle` station entry.
+
 This service will return service response data.
 
 #### Parameters
