@@ -19,6 +19,77 @@ data:
 ```
 
 
+# Get Music Station List
+Retrieves a list of your stored stations from the specified music service (e.g. PANDORA, etc).
+
+The returned list is sorted by `stationName` ascending by default.  You can also sort by `dateCreated`.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device whose recently played list will be retrieved.  
+- source - Music service source to navigate (e.g. 'PANDORA', etc); the value is case-sensitive, and should normally be UPPER case.  
+- source_account - Music service source account (e.g. the music service user-id).  Default is none.  
+- sort_type - Sort type used by the Music Service to sort the returned items by ('dateCreated', 'stationName'); the value is case-sensitive.
+
+#### Example YAML
+```
+service: soundtouchplus.musicservice_station_list
+data:
+  entity_id: media_player.bose_st10_1
+  source: PANDORA
+  source_account: youruseridvalue
+  sort_type: stationName
+```
+
+#### Example Response
+```
+items:
+  "@totalItems": "18"
+  "@itemCount": "18"
+  item:
+    - name: Shuffle
+      type: station
+      logo: https://www.pandora.com/img/shuffle_art_500W_500H.png
+      token: "78324812463748620"
+      ContentItem:
+        "@source": PANDORA
+        "@location": "78324812463748620"
+        "@sourceAccount": youruseridvalue
+        "@isPresetable": "true"
+        itemName: Shuffle
+        containerArt: https://www.pandora.com/img/shuffle_art_500W_500H.png
+    - name: Big Daddy Weave Radio
+      type: station
+      logo: >-
+        https://content-images.p-cdn.com/images/fa/2b/4f/a2/c1fa4f2c99b15e3f0cd1531c/_500W_500H.jpg
+      token: "132210777829423505"
+      ContentItem:
+        "@source": PANDORA
+        "@location": "132210777829423505"
+        "@sourceAccount": youruseridvalue
+        "@isPresetable": "true"
+        itemName: Big Daddy Weave Radio
+        containerArt: >-
+          https://content-images.p-cdn.com/images/fa/2b/4f/a2/c1fa4f2c99b15e3f0cd1531c/_500W_500H.jpg
+    - name: Chris Tomlin Radio
+      type: station
+      logo: >-
+        https://content-images.p-cdn.com/images/1b/c4/8c/ad/fc73402e84ab420c547570d7/_500W_500H.jpg
+      token: "134448283991947609"
+      ContentItem:
+        "@source": PANDORA
+        "@location": "134448283991947609"
+        "@sourceAccount": youruseridvalue
+        "@isPresetable": "true"
+        itemName: Chris Tomlin Radio
+        containerArt: >-
+          https://content-images.p-cdn.com/images/1b/c4/8c/ad/fc73402e84ab420c547570d7/_500W_500H.jpg
+...          
+```
+
+
 # Get Preset List
 Retrieves the list of presets defined to the device.  The SoundTouch App limits preset storage to 6 items.
 
