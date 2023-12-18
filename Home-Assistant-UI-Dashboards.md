@@ -6,7 +6,7 @@ Displays the current SoundTouch preset list for a given device.
 The list is automatically syncronized (if websockets are enabled) if presets are updated by applications outside of Home Assistant (e.g. SoundTouch App, Press / Hold of a preset button on the device, via the Python 3 BoseSoundTouchApi, etc).  
 
 #### Screenshot Examples:
-
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/263ae624-9f89-4773-87b0-4730109a2538)
 
 #### Requirements
 The following are required in order to use this dashboard:
