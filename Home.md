@@ -3,6 +3,7 @@ Welcome to the SoundTouchPlus custom component integration for Home Assistant wi
 Here are a few helpful links to get you started:
 * [Services Provided by the Integration](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided)
 * [Media Player Service Enhancements](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Media-Player-Service-Enhancements)
+* [Home Assistant UI Dashboards](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Home-Assistant-UI-Dashboards)
 * [SoundTouch WebServices API Reference (my notes)](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SoundTouch-WebServices-API)
 * [Advanced Logging using SmartInspect](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SmartInspect-Logging-Configuration)
 
