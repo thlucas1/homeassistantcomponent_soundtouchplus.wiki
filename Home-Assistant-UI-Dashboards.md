@@ -24,12 +24,12 @@ The following are required in order to use this dashboard:
 - `configuration.yaml` trigger definitions (see below).
 
 #### YAML - configuration.yaml
-The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the preset list changes on the device, and updates a sensor attribute with the updated list.  The `Lovelace HTML Jinja2 Template Card` detects the change, and updates the dashboard.
+The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the preset list changes on the device, and updates a template sensor attribute with the updated list.  The `Lovelace HTML Jinja2 Template Card` detects the change, and updates the dashboard.
 
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
 ```
 # Bose Preset List Update Trigger.
-# Detects when the Preset List changes, and updates a sensor with the updated list.
+# Detects when the Preset List changes, and updates a template sensor with the updated list.
 # IMPORTANT - Always set the sensor name and unique_id to match in the sensor step.
 template:
   - trigger:
@@ -137,7 +137,7 @@ content: >
 Displays the recently played content list for a given device.  
 
 #### How it Works
-A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `soundtouchplus_recents_lastupdated` attribute (e.g. an epoch datetime value).  The integration updates this attribute whenever the [recent_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-recent-list) service is called directly, or when a `recentsupdated` websocket event is received from the SoundTouch device.  The websocket event can occur from a variety of ways: by the SoundTouch App when new content is played; by the press of a preset button on the phsyical device; or by the Python 3 [BoseSoundTouchApi](https://github.com/thlucas1/bosesoundtouchapi?tab=readme-ov-file#bose-soundtouch-api-python3-library) play content methods ([PlayContentItem](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.PlayContentItem), etc).
+A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `soundtouchplus_recents_lastupdated` attribute (e.g. an epoch datetime value).  The integration updates this attribute whenever the [recent_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-recent-list) service is called directly, or when a `recentsupdated` websocket event is received from the SoundTouch device.  The websocket event can occur from a variety of ways: by the SoundTouch App when new content is played; by the press of a preset button on the phsyical device; or by the Python 3 [BoseSoundTouchApi](https://github.com/thlucas1/bosesoundtouchapi?tab=readme-ov-file#bose-soundtouch-api-python3-library) play content methods ([PlayContentItem](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.PlayContentItem), [SelectPreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.SelectPreset), etc).
 
 The template trigger action calls the integrations' [recent_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-recent-list) service to retrieve the current list of recently played content on the device.  The recent list is returned as service response data, which gets stored to a variable named `service_response`.
 
@@ -157,12 +157,12 @@ The following are required in order to use this dashboard:
 - `configuration.yaml` template definitions (see yaml below).
 
 #### YAML - configuration.yaml
-The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the recent list changes on the device, and updates a sensor with the updated list.  The `Lovelace HTML Jinja2 Template Card` detects the change, and updates the dashboard.
+The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the recent list changes on the device, and updates a template sensor with the updated list.  The `Lovelace HTML Jinja2 Template Card` detects the change, and updates the dashboard.
 
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
 ```
 # Bose Recent Station List Update Trigger.
-# Detects when the Recent Station List changes, and updates a sensor with the updated list.
+# Detects when the Recent Station List changes, and updates a template sensor with the updated list.
 # IMPORTANT - Always set the sensor name and unique_id to match in the sensor step.
   - trigger:
       - platform: state
