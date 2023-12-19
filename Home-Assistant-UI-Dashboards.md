@@ -3,7 +3,14 @@ The following dashboards are useful to me in my environment, so I thought I woul
 # Preset List
 Displays the current SoundTouch preset list for a given device.  
 
-The list is automatically syncronized (if websockets are enabled) if presets are updated by applications outside of Home Assistant (e.g. SoundTouch App, Press / Hold of a preset button on the device, via the Python 3 BoseSoundTouchApi, etc).  
+#### How it Works
+A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `soundtouchplus_presets_lastupdated` attribute (e.g. an epoch datetime value).  The integration updates this attribute whenever the [preset_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-preset-list) service is called directly, or when a `presetsupdated` websocket event is received from the SoundTouch device.  The websocket event can occur from a variety of ways: by the SoundTouch App when a preset is updated; by the 'press and hold' of a preset button on the phsyical device; or by the Python 3 [BoseSoundTouchApi](https://github.com/thlucas1/bosesoundtouchapi?tab=readme-ov-file#bose-soundtouch-api-python3-library) methods ([StorePreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.StorePreset), [RemovePreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.RemovePreset)).
+
+The template trigger action calls the integrations' [preset_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-preset-list) service to retrieve the current list of defined presets on the device.  The preset list is returned as service response data, which gets stored to a variable named `service_response`.
+
+The template trigger sensor step updates the `sensor.bose_preset_list` sensor state to the same value as the `soundtouchplus_presets_lastupdated` attribute.  It also sets the `sensor.bose_preset_list` sensor `serviceResponse` attribute with the preset list data.
+
+The template sensor can then be referenced in Lovelace UI cards that support templates.
 
 #### Limitations
 There is currently no tap-action support to select the preset for play.  I am still researching ways to accomplish that - stay tuned.
@@ -22,13 +29,8 @@ The following must be added to your `configuration.yaml` (or equivalent `templat
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
 ```
 # Bose Preset List Update Trigger.
-# This trigger will fire when the `soundtouchplus_presets_lastupdated`
-# attribute is changed by the soundtouchplus integration.
-# Detects when the Bose Preset List changes by triggering on the
-# `media_player., and updates the 
-# 'sensor.bose_preset_list' sensor's `serviceResponse' attribute 
-# with the service response data.
-# IMPORTANT - Always set the sensor name and unique_id to match
+# Detects when the Preset List changes, and updates a sensor with the updated list.
+# IMPORTANT - Always set the sensor name and unique_id to match in the sensor step.
 template:
   - trigger:
       - platform: state
@@ -134,7 +136,14 @@ content: >
 # Recently Played List
 Displays the recently played content list for a given device.  
 
-The list is automatically syncronized (if websockets are enabled) when a device updates the recently played list.
+#### How it Works
+A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `soundtouchplus_recents_lastupdated` attribute (e.g. an epoch datetime value).  The integration updates this attribute whenever the [recent_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-recent-list) service is called directly, or when a `recentsupdated` websocket event is received from the SoundTouch device.  The websocket event can occur from a variety of ways: by the SoundTouch App when new content is played; by the press of a preset button on the phsyical device; or by the Python 3 [BoseSoundTouchApi](https://github.com/thlucas1/bosesoundtouchapi?tab=readme-ov-file#bose-soundtouch-api-python3-library) play content methods ([PlayContentItem](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.PlayContentItem), etc).
+
+The template trigger action calls the integrations' [recent_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-recent-list) service to retrieve the current list of recently played content on the device.  The recent list is returned as service response data, which gets stored to a variable named `service_response`.
+
+The template trigger sensor step updates the `sensor.bose_recent_list` sensor state to the same value as the `soundtouchplus_recents_lastupdated` attribute.  It also sets the `sensor.bose_recent_list` sensor `serviceResponse` attribute with the recent list data.
+
+The template sensor can then be referenced in Lovelace UI cards that support templates.
 
 #### Limitations
 There is currently no tap-action support to select the recent item for play.  I am still researching ways to accomplish that - stay tuned.
@@ -152,10 +161,9 @@ The following must be added to your `configuration.yaml` (or equivalent `templat
 
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
 ```
-# Bose Recent Station List Update Template Sensor.
-# Detects when the Bose Recent Station List changes, and updates the 
-# 'bose_recent_list.serviceResponse' sensor with a service response.
-# IMPORTANT - Always set the sensor name and unique_id to match.
+# Bose Recent Station List Update Trigger.
+# Detects when the Recent Station List changes, and updates a sensor with the updated list.
+# IMPORTANT - Always set the sensor name and unique_id to match in the sensor step.
   - trigger:
       - platform: state
         entity_id:
