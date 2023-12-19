@@ -136,6 +136,7 @@ The list is automatically syncronized (if websockets are enabled) when a device 
 There is currently no tap-action support to select the recent item for play.  I am still researching ways to accomplish that - stay tuned.
 
 #### Screenshot Examples:
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/972cf80d-e688-4f03-86c6-52ff6fece10a)
 
 #### Requirements
 The following are required in order to use this dashboard:
