@@ -14,16 +14,20 @@ There is currently no tap-action support to select the preset for play.  I am st
 #### Requirements
 The following are required in order to use this dashboard:
 - [Lovelace HTML Jinja2 Template Card](https://github.com/PiotrMachowski/Home-Assistant-Lovelace-HTML-Jinja2-Template-card) is used to display the list.
-- `configuration.yaml` template definitions (see yaml below).
+- `configuration.yaml` trigger definitions (see below).
 
 #### YAML - configuration.yaml
-The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the preset list changes on the device, and updates a sensor with the updated list.  The `Lovelace HTML Jinja2 Template Card` detects the change, and updates the dashboard.
+The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the preset list changes on the device, and updates a sensor attribute with the updated list.  The `Lovelace HTML Jinja2 Template Card` detects the change, and updates the dashboard.
 
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
 ```
-# Bose Preset List Update Template Sensor.
-# Detects when the Bose Preset List changes, and updates the 
-# 'bose_preset_list.serviceResponse' sensor with a service response.
+# Bose Preset List Update Trigger.
+# This trigger will fire when the `soundtouchplus_presets_lastupdated`
+# attribute is changed by the soundtouchplus integration.
+# Detects when the Bose Preset List changes by triggering on the
+# `media_player., and updates the 
+# 'sensor.bose_preset_list' sensor's `serviceResponse' attribute 
+# with the service response data.
 # IMPORTANT - Always set the sensor name and unique_id to match
 template:
   - trigger:
