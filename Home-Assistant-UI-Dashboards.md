@@ -182,13 +182,9 @@ You will need to change the `media_player.your_soundtouch_device_entity_id` belo
           serviceResponse: "{{ service_response }}"
 ```
 
-#### YAML - Lovelace UI Card
+#### Lovelace UI Card Definition
 Add the following YAML (without modifications) to a dashboard of your choice.
 ```
-Lovelace UI card to display recent station list in HTML format.
-Note that there is no tap-action to the list.
-The list is updated when a user stores a preset (e.g. via SoundTouch App, press and hold preset on speaker, via API, etc).
-
 type: custom:html-template-card
 title: Bose SoundTouch Recent List
 ignore_line_breaks: true
