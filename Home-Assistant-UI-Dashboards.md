@@ -50,7 +50,7 @@ template:
           serviceResponse: "{{ service_response }}"
 ```
 
-#### YAML - Lovelace UI Card
+#### Lovelace UI Card Definition
 Add the following YAML (without modifications) to a dashboard of your choice.
 ```
 type: custom:html-template-card
