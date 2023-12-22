@@ -29,7 +29,14 @@ For example:
 
 ## `select_source`
 
-The `select_source` service call was extended to support the following source selection types:
+The `select_source` service call was extended to support source selection specific to the SoundTouch device.
+
+For sources that do not require a station or location value (e.g. AUX, BLUETOOTH, etc) the switch happens immediately
+
+For sources that require a station or location (e.g. PANDORA, SPOTIFY, TUNEIN, etc), a lookup is performed on the recent stations activity to retrieve the last station that was played on that source.  Note that the source WILL NOT SWITCH if there are no recently played items for that source.
+
+Use the following as guidelines when selecting sources:
+
 1) select only a named source (e.g. standard behavior for backward compatibility).  
 Your service call would look like this:  
     ```
@@ -40,7 +47,17 @@ Your service call would look like this:
       entity_id: media_player.soundtouch_10
     ```
 
-2) select a named source with a sourceAccount value.  
+2) select a source by title name.  This allows you to select a source by its UI-friendly title name.  The title names are listed in the device configuration dialog.
+Your service call would look like this:  
+    ```
+    service: media_player.select_source
+    data:
+      source: 'Pandora (yourpandorauserid)'
+    target:
+      entity_id: media_player.soundtouch_10
+    ```
+
+3) select a named source with a sourceAccount value.  
 This is required functionality for specific Bose SoundTouch devices (e.g. ST-300) that require you to supply a `sourceAcccount` value when switching the source.  For example, for selecting a `PRODUCT:TV` source:  
     ```
     service: media_player.select_source
@@ -58,7 +75,7 @@ This is required functionality for specific Bose SoundTouch devices (e.g. ST-300
       entity_id: media_player.soundtouch_300
     ```
 
-3) specify `LOCAL` to call the SoundTouch `SelectLocalSource` service.  
+4) specify `LOCAL` to call the SoundTouch `SelectLocalSource` service.  
 This is required functionality for specific Bose SoundTouch devices that utilize a `LOCAL` source.  Note that the `LOCAL` source does not show up in the list of sources provided by the device (via the `/sources` service).  The integration will issue a call to the `/selectLocalService` service via the SoundTouch webservices api to select the proper source.  
 Your service call would look like this:  
     ```
@@ -69,7 +86,7 @@ Your service call would look like this:
       entity_id: media_player.soundtouch_300
     ```
 
-4) specify `LASTSOURCE` to call the SoundTouch `SelectLastSource` service.  
+5) specify `LASTSOURCE` to call the SoundTouch `SelectLastSource` service.  
 This allows you to select the previous source that was selected prior to the currently selected source.  The integration will issue a call to the `/selectLastSource` service via the SoundTouch webservices api to select the proper source.  
 Your service call would look like this:  
     ```
@@ -80,7 +97,7 @@ Your service call would look like this:
       entity_id: media_player.soundtouch_300
     ```
 
-5) specify `LASTSOUNDTOUCHSOURCE` to call the SoundTouch `SelectLastSoundTouchSource` service.  
+6) specify `LASTSOUNDTOUCHSOURCE` to call the SoundTouch `SelectLastSoundTouchSource` service.  
 This allows you to select the previous SoundTouch source that was selected prior to the currently selected source.  The integration will issue a call to the `/selectLastSoundTouchSource` service via the SoundTouch webservices api to select the proper source.  
 Your service call would look like this:  
     ```
