@@ -3,13 +3,13 @@ The following enhancements were made to built-in services that are supported by 
 ## `select_sound_mode`
 
 The `select_sound_mode` service call was extended to support SoundTouch-specific sound modes.  The following sound modes are available, depending upon the device:  
-- `AUDIO_MODE_DIALOG`  
+- `AUDIO_MODE_DIALOG` or `Dialog`  
   Dialogue mode improves the clarity of dialogue and vocals in movies, TV programs and podcasts by adjusting the tonal balance of the system.
-- `AUDIO_MODE_DIRECT`  
+- `AUDIO_MODE_DIRECT` or `Direct`  
   No optimizations made; the audio is directly from the source.
-- `AUDIO_MODE_NIGHT`  
+- `AUDIO_MODE_NIGHT` or `Night`  
   Audio Mode for a nighttime environment.
-- `AUDIO_MODE_NORMAL`  
+- `AUDIO_MODE_NORMAL` or `Normal`  
   Audio Mode for a normal environment.
 - `AUDIO_MODE_UNSPECIFIED`  
   Audio Mode is not specified.
@@ -22,6 +22,14 @@ For example:
   service: media_player.select_sound_mode
   data:
     sound_mode: AUDIO_MODE_DIALOG
+  target:
+    entity_id: media_player.bose_soundtouch_300
+  ```
+  The sound mode title can also be used:
+  ```
+  service: media_player.select_sound_mode
+  data:
+    sound_mode: Dialog
   target:
     entity_id: media_player.bose_soundtouch_300
   ```
@@ -55,7 +63,7 @@ Your service call would look like this:
       entity_id: media_player.soundtouch_10
     ```
 
-2) select a source by title name.  This allows you to select a source by its UI-friendly title name.  The title names are listed in the device configuration dialog.
+2) select a source by title name.  This allows you to select a source by its UI-friendly title name.  The title names are listed in the device configuration options dialog.
 Your service call would look like this:  
     ```
     service: media_player.select_source
