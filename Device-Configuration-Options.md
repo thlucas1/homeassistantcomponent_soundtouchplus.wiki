@@ -14,7 +14,9 @@ The following fields are available for this options form:
 ### Source List Selections
 This multi-select listbox manages the source list that will be displayed in the HA UI for media players that support source selection.  Check all sources that you would like to display in the list.  
 
-For sources that require a station or location (e.g. PANDORA, SPOTIFY, TUNEIN, etc), a lookup is performed on the recent stations activity to retrieve the last station that was played on that source. Note that the source WILL NOT BE SWITCHED if there are no recently played items for that source.
+If no selections are made, then ALL available sources will be displayed by default.
+
+A note about source selection from the media player UI ... for sources that require a station or location (e.g. PANDORA, SPOTIFY, TUNEIN, etc), a lookup is performed on the recent stations activity to retrieve the last station that was played on that source. Note that the source WILL NOT BE SWITCHED if there are no recently played items for that source.  Regarding source that do not require a station or location (e.g. BLUETOOTH, AUX, etc), the source is switched immediately.
 
 _Figure 3 - Source List Selection_
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/cadf7508-f0c7-42d5-bd9c-dba891229bbc)
