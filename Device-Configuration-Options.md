@@ -7,6 +7,8 @@ _Figure 1 - Home Assistant UI Integration Page__
 
 # SoundTouchPlus Options Form
 
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/35cd5165-55f9-44e4-a78e-b9166b0ea09e)
+
 
 ### Source List
 This multi-select listbox manage sources that will be displayed in the user-interface for media players that support source selection.  Check all source that you would like to display in the list.  
