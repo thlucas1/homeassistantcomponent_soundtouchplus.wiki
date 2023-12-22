@@ -20,3 +20,4 @@ A note about source selection from the media player UI ... for sources that requ
 
 _Figure 3 - Source List Selection_
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/cadf7508-f0c7-42d5-bd9c-dba891229bbc)
+
