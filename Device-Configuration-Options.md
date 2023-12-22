@@ -6,4 +6,5 @@ _Figure 1 - Home Assistant UI Integration Page__
 # SoundTouchPlus Options Form
 ???
 
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/cadf7508-f0c7-42d5-bd9c-dba891229bbc)
 
