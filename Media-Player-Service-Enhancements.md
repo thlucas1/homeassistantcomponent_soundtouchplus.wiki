@@ -42,7 +42,15 @@ Your service call would look like this:
     ```
     service: media_player.select_source
     data:
-      source: AUX
+      source: BLUETOOTH
+    target:
+      entity_id: media_player.soundtouch_10
+    ```
+    Note that the AUX source requires the source account value to be specified, like so:
+    ```
+    service: media_player.select_source
+    data:
+      source: AUX:AUX
     target:
       entity_id: media_player.soundtouch_10
     ```
@@ -58,7 +66,7 @@ Your service call would look like this:
     ```
 
 3) select a named source with a sourceAccount value.  
-This is required functionality for specific Bose SoundTouch devices (e.g. ST-300) that require you to supply a `sourceAcccount` value when switching the source.  For example, for selecting a `PRODUCT:TV` source:  
+This is required functionality for specific SoundTouch devices (e.g. ST-300) that require you to supply a `sourceAcccount` value when switching the source.  For example, for selecting a `PRODUCT:TV` source:  
     ```
     service: media_player.select_source
     data:
@@ -76,7 +84,7 @@ This is required functionality for specific Bose SoundTouch devices (e.g. ST-300
     ```
 
 4) specify `LOCAL` to call the SoundTouch `SelectLocalSource` service.  
-This is required functionality for specific Bose SoundTouch devices that utilize a `LOCAL` source.  Note that the `LOCAL` source does not show up in the list of sources provided by the device (via the `/sources` service).  The integration will issue a call to the `/selectLocalService` service via the SoundTouch webservices api to select the proper source.  
+This is required functionality for specific SoundTouch devices that utilize a `LOCAL` source.  Note that the `LOCAL` source does not show up in the list of sources provided by the device (via the `/sources` service).  The integration will issue a call to the `/selectLocalService` service via the SoundTouch webservices api to select the proper source.  
 Your service call would look like this:  
     ```
     service: media_player.select_source
@@ -128,7 +136,7 @@ For example:
 
 ## `source_list`
 
-The `source_list` state value will now display both the `source` and `sourceAccount` values in the list, delimited by a semi-colon  (see [_Figure 1_](#state-enhancement-screenshot) below).  The list is also sorted alphabetically, to make it easier to find a source in the list.  The list is updated in real-time (if websocket support is enabled) as sources are added and removed.
+As of version 1.0.23, the `source_list` state value will now display a unique source title (see [_Figure 1_](#state-enhancement-screenshot) below).  The list is also sorted alphabetically, to make it easier to find a source in the list.  The list is updated in real-time (if websocket support is enabled) as sources are added and removed.
 
 The source in the list can be specified as-is on a call to the `media_player.select_source` service.  
 For example:
