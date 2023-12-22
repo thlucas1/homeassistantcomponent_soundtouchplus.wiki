@@ -172,4 +172,5 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
 _Figure 1 - Developer Tools, State Display, ST-300_  
 Unique values are hi-lited out for privacy.
 
-![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1ea57453-2f3d-4430-82ee-4b7fd53cef4d)
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/66cf0c10-a6ac-4ef8-940c-68a661b2cc53)
+
