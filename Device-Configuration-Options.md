@@ -1,10 +1,12 @@
-Device configuration options can be accessed from the Home Assistant UI [SoundTouchPlus Integration Details](http://homeassistant:8123/config/integrations/integration/soundtouchplus) page (see Figure 1).  Click the `CONFIGURE` button to access the options for each device.  Configuration options are device specific, so you will need to configure each device separately.
+Device configuration options can be accessed from the Home Assistant UI [SoundTouchPlus Integration Details](http://homeassistant:8123/config/integrations/integration/soundtouchplus) page (see Figure 1).  
+
+Click the `CONFIGURE` button to access the [Device Options Form](#device-options-form) for each device.  Configuration options are device specific, so you will need to configure each device separately.
 
 _Figure 1 - Home Assistant UI Integration Page_  
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1b59a5a3-9801-4d02-81b9-63b45b1af513)
 
 # Device Options Form
-The SoundTouchPlus Device Options Form (Figure 2) allows you to customize various aspects of the integration.  Make any desired changes you wish, then click the `Save` button to save your changes; click the `X` button at the top right to cancel any changes that were made.
+The SoundTouchPlus Device Options Form (Figure 2) allows you to customize various aspects of the integration.  Make any desired changes you wish, then click the `Save` button to save your changes, or the `X` button at the top right to cancel without saving.
 
 _Figure 2 - SoundTouchPlus Device Options Form_  
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/35cd5165-55f9-44e4-a78e-b9166b0ea09e)
