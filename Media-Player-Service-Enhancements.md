@@ -39,7 +39,7 @@ For example:
 
 The `select_source` service call was extended to support source selection specific to the SoundTouch device.
 
-For sources that do not require a station or location value (e.g. AUX, BLUETOOTH, etc) the switch happens immediately
+For sources that do not require a station or location value (e.g. AUX, BLUETOOTH, etc) the switch happens immediately.
 
 For sources that require a station or location (e.g. PANDORA, SPOTIFY, TUNEIN, etc), a lookup is performed on the recent stations activity to retrieve the last station that was played on that source.  Note that the source WILL NOT SWITCH if there are no recently played items for that source.
 
