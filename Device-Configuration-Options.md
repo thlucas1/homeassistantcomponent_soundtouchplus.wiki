@@ -13,7 +13,7 @@ Configuration options are device specific, so you will need to add / configure e
 # Add Device Form
 The SoundTouchPlus Add Device Form (Figure 2) allows you to configure a new SoundTouch device.  All fields are required; adjust the settings to your taste.  Click the `Submit` button once you are finished to submit your changes, or the `X` button at the top right to cancel without saving.
 
-_Figure 2 - Add Device Form_
+_Figure 2 - Add Device Form_  
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/3e6ccaa9-0a0b-4fa2-b8ac-9298367e1aa3)
 
 The following fields are available for this form:
