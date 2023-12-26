@@ -5,7 +5,9 @@ _Figure 1 - Home Assistant UI Integration Page_
 
 Click the `ADD DEVICE` button to manually add a new SoundTouch device using the [Add Device Form](#add-device-form).
 
-Click the `CONFIGURE` button to access the [Device Options Form](#device-options-form) for each device.  Configuration options are device specific, so you will need to configure each device separately.
+Click the `CONFIGURE` button to access the [Device Options Form](#device-options-form) for each device.  
+
+Configuration options are device specific, so you will need to add / configure each device separately.
 
 
 # Add Device Form
