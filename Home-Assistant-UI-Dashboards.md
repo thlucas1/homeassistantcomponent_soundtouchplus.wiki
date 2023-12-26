@@ -41,6 +41,7 @@ template:
       - service: soundtouchplus.preset_list
         data:
           entity_id: "{{ trigger.entity_id }}"
+          include_empty_slots: true
         response_variable: service_response
     sensor:
       - name: bose_preset_list
