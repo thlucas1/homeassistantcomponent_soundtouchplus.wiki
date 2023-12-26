@@ -102,12 +102,14 @@ This service will return service response data.
 #### Parameters
 All parameters are required unless otherwise noted.
 - entity_id - Entity ID of the SoundTouch device whose preset list will be retrieved.
+- include_empty_slots - True (default) to include ALL preset slots (both empty and set); otherwise, False to only include preset slots that have been set.
 
 #### Example YAML
 ```
 service: soundtouchplus.preset_list
 data:
   entity_id: media_player.soundtouch_livingroom
+  include_empty_slots: true
 ```
 
 #### Example Response
@@ -125,13 +127,10 @@ presets:
           http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
     - "@id": "2"
       ContentItem:
+        itemName: empty preset
+    - "@id": "3"
+      ContentItem:
         "@source": TUNEIN
-        "@type": stationurl
-        "@location": /v1/playback/station/s309606
-        "@isPresetable": "true"
-        itemName: K-LOVE 2000s
-        containerArt: >-
-          http://cdn-profiles.tunein.com/s309606/images/logog.png?t=637986893640000000
     ...      
 ```
 
