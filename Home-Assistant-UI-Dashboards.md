@@ -169,7 +169,7 @@ cards:
 
 #### SoundTouchPlus No Image File
 Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This image will be displayed for grid items that do not have cover art assigned or are an empty preset slot.  
-![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/4685df13-04f6-443c-a20e-f12cf20442da)
+![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
 
 
 # Recently Played List
@@ -237,7 +237,7 @@ cards:
   - type: custom:auto-entities
     card:
       type: grid
-      columns: 3
+      columns: 8
     card_param: cards
     filter:
       template: >-
@@ -299,4 +299,3 @@ cards:
 #### SoundTouchPlus No Image File
 Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This image will be displayed for grid items that do not have cover art assigned.  
 ![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
-
