@@ -84,6 +84,7 @@ filter:
       {%- for preset in serviceResponse['presets']['preset'] -%}
       
         {%- set itmId = preset['@id'] | default(0) -%}
+        {%- set itmSourceTitle = preset['@SourceTitle'] | default(0) -%}
         {%- set itmContainerArt = preset['ContentItem']['containerArt'] | default('/local/images/soundtouchplus_no_image.png') -%}
         {%- set itmItemName = preset['ContentItem']['itemName'] | default('') -%}
         {%- set itmSource = preset['ContentItem']['@source'] | default('') -%}
