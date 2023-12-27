@@ -77,7 +77,7 @@ cards:
     
         {% set serviceResponse = None -%} 
     
-        {%- set itmMediaPlayerEntityId = 'media_player.bose_st10_1' -%}
+        {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
     
         {%- if has_value('sensor.bose_preset_list') -%}
     
