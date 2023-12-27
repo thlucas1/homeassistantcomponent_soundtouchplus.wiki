@@ -80,6 +80,7 @@ cards:
       # Bose SoundTouch Preset List
       Tap an item to play the content.
       Tap and hold an item to store now playing media as preset.
+      Last refreshed on: {{ states('sensor.soundtouchplus_list_presets') }}
   - type: custom:auto-entities
     card:
       type: grid
@@ -90,7 +91,7 @@ cards:
 
         {% set serviceResponse = None -%} 
 
-        {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
+        {%- set itmMediaPlayerEntityId = 'media_player.bose_st10_1' -%}
 
         {%- if has_value('sensor.soundtouchplus_list_presets') -%}
 
@@ -114,11 +115,11 @@ cards:
             {%- if itmItemName != 'empty preset' -%}
             {{
               {
-        'type': 'picture-entity',   
-        'entity': 'input_boolean.always_enabled_helper', 
+        'type': 'picture-entity',    
+        'entity': 'input_boolean.always_enabled_helper',  
         'image': itmContainerArt,  
-        'show_state': false,   
-        'show_name': true,   
+        'show_state': false,    
+        'show_name': true,    
         'name': itmItemName,  
         'tap_action': {
           'action': 'fire-dom-event',
@@ -154,12 +155,12 @@ cards:
             {%- else -%}
             {{
               {
-        'type': 'picture-entity',   
-        'entity': 'input_boolean.always_enabled_helper', 
-        'image': '/local/images/soundtouchplus_no_image.png',   
+        'type': 'picture-entity',    
+        'entity': 'input_boolean.always_enabled_helper',  
+        'image': '/local/images/soundtouchplus_no_image.png',    
         'show_state': false,  
-        'show_name': true,   
-        'name': itmItemName,   
+        'show_name': true,    
+        'name': itmItemName,    
         'tap_action': {
           'action': 'fire-dom-event',
           'browser_mod': {
@@ -270,7 +271,7 @@ cards:
     
         {% set serviceResponse = None -%} 
     
-        {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
+        {%- set itmMediaPlayerEntityId = 'media_player.bose_st10_1' -%}
     
         {%- if has_value('sensor.soundtouchplus_list_musicservice_pandora') -%}
     
@@ -400,6 +401,7 @@ cards:
     content: |-
       # Bose SoundTouch Recent List
       Tap an item to play the content.
+      Last refreshed on: {{ states('sensor.soundtouchplus_list_recents') }}
   - type: custom:auto-entities
     card:
       type: grid
@@ -410,7 +412,7 @@ cards:
     
         {% set serviceResponse = None -%} 
     
-        {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
+        {%- set itmMediaPlayerEntityId = 'media_player.bose_st10_1' -%}
     
         {%- if has_value('sensor.soundtouchplus_list_recents') -%}
     
