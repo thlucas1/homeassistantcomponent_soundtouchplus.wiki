@@ -5,7 +5,7 @@ Displays the current SoundTouch preset list for a given device.
 
 This will allow you to select a preset item for play on the device by tapping on the preset image.  
 
-It will also allow you to SET an empty preset slot to the currently playing content item.  Simply tap on any preset image that contains 'empty preset', and a new preset is created.  Your SoundTouch device will also beep, indicating that a preset was stored.
+It will also allow you to SET a preset slot to the currently playing content item by tapping and holding on the preset image.  If the slot is empty, then it will be filled.  If the slot is not empty, then it will be overwritten.  Your SoundTouch device will also beep, indicating that a preset was stored.
 
 #### How it Works
 A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `soundtouchplus_presets_lastupdated` attribute (e.g. an epoch datetime value).  The integration updates this attribute whenever the [preset_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-preset-list) service is called directly, or when a `presetsupdated` websocket event is received from the SoundTouch device.  The websocket event can occur from a variety of ways: by the SoundTouch App when a preset is updated; by the 'press and hold' of a preset button on the phsyical device; or by the Python 3 [BoseSoundTouchApi](https://github.com/thlucas1/bosesoundtouchapi?tab=readme-ov-file#bose-soundtouch-api-python3-library) methods ([StorePreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.StorePreset), [RemovePreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.RemovePreset)).
@@ -71,7 +71,7 @@ filter:
 
     {% set serviceResponse = None -%} 
 
-    {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
+    {%- set itmMediaPlayerEntityId = 'media_player.bose_st10_1' -%}
 
     {%- if has_value('sensor.bose_preset_list') -%}
 
@@ -84,7 +84,7 @@ filter:
       {%- for preset in serviceResponse['presets']['preset'] -%}
       
         {%- set itmId = preset['@id'] | default(0) -%}
-        {%- set itmSourceTitle = preset['@SourceTitle'] | default(0) -%}
+        {%- set itmSourceTitle = preset['@SourceTitle'] | default('') -%}
         {%- set itmContainerArt = preset['ContentItem']['containerArt'] | default('/local/images/soundtouchplus_no_image.png') -%}
         {%- set itmItemName = preset['ContentItem']['itemName'] | default('') -%}
         {%- set itmSource = preset['ContentItem']['@source'] | default('') -%}
@@ -114,6 +114,18 @@ filter:
           'location': itmLocation,
           'container_art': itmContainerArt,
           'is_presetable': true
+                }
+              } 
+            },
+    'hold_action': {
+      'action': 'fire-dom-event',
+      'browser_mod': {
+        'browser_id': 'THIS',
+        'service': 'soundtouchplus.remote_keypress', 
+        'data': { 
+          'entity_id': itmMediaPlayerEntityId,
+          'key_id': 'PRESET_' + itmId,
+          'key_state': 'press'
                 }
               } 
             }
