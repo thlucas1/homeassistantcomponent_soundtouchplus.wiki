@@ -15,7 +15,7 @@ A template trigger is defined (via `configuration.yaml`) that will fire when the
 
 The template trigger action calls the integrations' [preset_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-preset-list) service to retrieve the current list of defined presets on the device.  The preset list is returned as service response data, which gets stored to a variable named `service_response`.
 
-The template trigger sensor step updates the `sensor.bose_preset_list` template sensor state to the same value as the `soundtouchplus_presets_lastupdated` attribute.  It also sets the `sensor.bose_preset_list` template sensor `serviceResponse` attribute with the preset list data.
+The template trigger sensor step updates the `sensor.soundtouchplus_list_presets` template sensor state to the same value as the `soundtouchplus_presets_lastupdated` attribute.  It also sets the `sensor.soundtouchplus_list_presets` template sensor `serviceResponse` attribute with the preset list data.
 
 The template sensor can then be referenced in Lovelace UI cards that support templates.
 
@@ -49,8 +49,8 @@ template:
           include_empty_slots: true
         response_variable: service_response
     sensor:
-      - name: bose_preset_list
-        unique_id: bose_preset_list
+      - name: soundtouchplus_list_presets
+        unique_id: soundtouchplus_list_presets
         state: "{{ state_attr(trigger.entity_id, 'soundtouchplus_presets_lastupdated') }}"
         attributes:
           serviceResponse: "{{ service_response }}"
@@ -86,9 +86,9 @@ cards:
 
         {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
 
-        {%- if has_value('sensor.bose_preset_list') -%}
+        {%- if has_value('sensor.soundtouchplus_list_presets') -%}
 
-        {%-   set serviceResponse = state_attr('sensor.bose_preset_list','serviceResponse') -%}
+        {%-   set serviceResponse = state_attr('sensor.soundtouchplus_list_presets','serviceResponse') -%}
 
         {%- endif -%}
 
@@ -191,7 +191,7 @@ A template trigger is defined (via `configuration.yaml`) that will fire every 2 
 
 The template trigger action calls the integrations' [musicservice_station_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-music-station-list) service to retrieve the current list of stations.  The list is returned as service response data, which gets stored to a variable named `service_response`.
 
-The template trigger sensor step updates the `sensor.bose_musicservice_list_pandora` template sensor state to the current datetime.  It also sets the `sensor.bose_musicservice_list_pandora` template sensor `serviceResponse` attribute with the list data.
+The template trigger sensor step updates the `sensor.soundtouchplus_list_musicservice_pandora` template sensor state to the current datetime.  It also sets the `sensor.soundtouchplus_list_musicservice_pandora` template sensor `serviceResponse` attribute with the list data.
 
 The template sensor can then be referenced in Lovelace UI cards that support templates.
 
@@ -231,8 +231,8 @@ You will need to make the following changes to the yaml:
           sort_type: dateCreated
         response_variable: service_response
     sensor:
-      - name: bose_musicservice_list_pandora
-        unique_id: bose_musicservice_list_pandora
+      - name: soundtouchplus_list_musicservice_pandora
+        unique_id: soundtouchplus_list_musicservice_pandora
         state: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
         attributes:
           serviceResponse: "{{ service_response }}"
@@ -253,7 +253,7 @@ cards:
     content: |-
       # Bose SoundTouch Pandora Stations
       Tap an item to play the content.
-      Last refreshed on: {{ states('sensor.bose_musicservice_list_pandora') }}
+      Last refreshed on: {{ states('sensor.soundtouchplus_list_musicservice_pandora') }}
   - type: custom:auto-entities
     card:
       type: grid
@@ -266,9 +266,9 @@ cards:
     
         {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
     
-        {%- if has_value('sensor.bose_musicservice_list_pandora') -%}
+        {%- if has_value('sensor.soundtouchplus_list_musicservice_pandora') -%}
     
-        {%-   set serviceResponse = state_attr('sensor.bose_musicservice_list_pandora','serviceResponse') -%}
+        {%-   set serviceResponse = state_attr('sensor.soundtouchplus_list_musicservice_pandora','serviceResponse') -%}
     
         {%- endif -%}
     
@@ -333,7 +333,7 @@ A template trigger is defined (via `configuration.yaml`) that will fire when the
 
 The template trigger action calls the integrations' [recent_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-recent-list) service to retrieve the current list of recently played content on the device.  The recent list is returned as service response data, which gets stored to a variable named `service_response`.
 
-The template trigger sensor step updates the `sensor.bose_recent_list` template sensor state to the same value as the `soundtouchplus_recents_lastupdated` attribute.  It also sets the `sensor.bose_recent_list` template sensor `serviceResponse` attribute with the recent list data.
+The template trigger sensor step updates the `sensor.soundtouchplus_list_recents` template sensor state to the same value as the `soundtouchplus_recents_lastupdated` attribute.  It also sets the `sensor.soundtouchplus_list_recents` template sensor `serviceResponse` attribute with the recent list data.
 
 The template sensor can then be referenced in Lovelace UI cards that support templates.
 
@@ -351,25 +351,30 @@ You will need to make the following changes to the yaml:
 - change `media_player.your_soundtouch_device_entity_id` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
 
 ```
-# Bose Recent Station List Update Trigger.
-# Detects when the Recent Station List changes, and updates a template sensor with the updated list.
-# IMPORTANT - Always set the sensor name and unique_id to match in the sensor step.
+# Bose Recent Station List Update Template Sensor.
+# Triggered when the 'soundtouchplus_recents_lastupdated' state changes.
+# IMPORTANT - Always set the sensor name and unique_id to match
   - trigger:
       - platform: state
         entity_id:
-          - media_player.your_soundtouch_device_entity_id  # <- change entity_id  
+          - media_player.bose_st10_1 
         attribute: soundtouchplus_recents_lastupdated
     action:
+      - service: system_log.write
+        data:
+          level: info
+          logger: my_templates_automation
+          message: 'Automation triggered: SoundTouchPlus Recent List Update Trigger'
       - service: soundtouchplus.recent_list
         data:
-          entity_id: "{{ trigger.entity_id }}"
+          entity_id: '{{ trigger.entity_id }}'
         response_variable: service_response
     sensor:
-      - name: bose_recent_list
-        unique_id: bose_recent_list
-        state: "{{ state_attr(trigger.entity_id, 'soundtouchplus_recents_lastupdated') }}"
+      - name: soundtouchplus_list_recents
+        unique_id: soundtouchplus_list_recents
+        state: '{{ state_attr(trigger.entity_id, "soundtouchplus_recents_lastupdated") }}'
         attributes:
-          serviceResponse: "{{ service_response }}"
+          serviceResponse: '{{ service_response }}'
 ```
 
 ### Lovelace UI Card Definition
@@ -399,9 +404,9 @@ cards:
     
         {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
     
-        {%- if has_value('sensor.bose_recent_list') -%}
+        {%- if has_value('sensor.soundtouchplus_list_recents') -%}
     
-        {%-   set serviceResponse = state_attr('sensor.bose_recent_list','serviceResponse') -%}
+        {%-   set serviceResponse = state_attr('sensor.soundtouchplus_list_recents','serviceResponse') -%}
     
         {%- endif -%}
     
