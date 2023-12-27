@@ -19,7 +19,7 @@ The template sensor can then be referenced in Lovelace UI cards that support tem
 
 #### Requirements
 The following are required in order to use this dashboard:
-- [HASS-Browser_Mod Custom Card](https://github.com/thomasloven/hass-browser_mod) is used to display the list.
+- [HASS-Browser_Mod 2 Custom Card](https://github.com/thomasloven/hass-browser_mod?tab=readme-ov-file#browser_mod-2) is used to display the list.  Install it via HACS using the [Install Instructions](https://github.com/thomasloven/hass-browser_mod?tab=readme-ov-file#installation-instructions) page.
 - `soundtouchplus_no_image.png` image - must be stored in the `config\www` folder.
 - `configuration.yaml` trigger definitions (see below).
 - `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
@@ -69,7 +69,7 @@ filter:
 
     {% set serviceResponse = None -%} 
 
-    {%- set itmMediaPlayerEntityId = 'media_player.bose_st10_1' -%}
+    {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
 
     {%- if has_value('sensor.bose_preset_list') -%}
 
@@ -143,6 +143,8 @@ filter:
       {%- endfor -%}
     {%- endif -%}
 ```
+#### SoundTouchPlus No Image File
+Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This is the image that is displayed for presets that do not have cover art assigned, as well as for empty presets.
 
 
 # Recently Played List
