@@ -57,7 +57,7 @@ template:
 #### Lovelace UI Card Definition
 Add the following YAML to a dashboard of your choice.  This will dynamically build the list of presets into a grid with cover artwork and titles.  It also supports tap actions on the grid items.
 
-You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
+You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`).
 
 ```
 type: vertical-stack
@@ -81,8 +81,7 @@ cards:
 
         {%- if has_value('sensor.bose_preset_list') -%}
 
-        {%-   set serviceResponse =
-        state_attr('sensor.bose_preset_list','serviceResponse') -%}
+        {%-   set serviceResponse = state_attr('sensor.bose_preset_list','serviceResponse') -%}
 
         {%- endif -%}
 
@@ -225,7 +224,7 @@ You will need to change the `media_player.your_soundtouch_device_entity_id` belo
 #### Lovelace UI Card Definition
 Add the following YAML to a dashboard of your choice.  This will dynamically build the list of recently played content into a grid with cover artwork and titles.  It also supports tap actions on the grid items.
 
-You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
+You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`).
 
 ```
 type: vertical-stack
