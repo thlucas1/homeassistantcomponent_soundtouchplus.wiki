@@ -55,7 +55,11 @@ template:
 ```
 
 #### Lovelace UI Card Definition
-Add the following YAML to a dashboard of your choice.  This will dynamically build the list of presets into a grid with cover artwork and titles.  It also supports tap actions on the grid items.
+Add the following YAML to a dashboard of your choice.  
+
+I chose a View Type of `Masonry (default)` for my preset dashboard, so it is centered in the viewport.  
+
+This will dynamically build the list of presets into a grid with cover artwork and titles.  It also supports tap actions on the grid items.
 
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`).
 
@@ -222,7 +226,9 @@ You will need to change the `media_player.your_soundtouch_device_entity_id` belo
 ```
 
 #### Lovelace UI Card Definition
-Add the following YAML to a dashboard of your choice.  This will dynamically build the list of recently played content into a grid with cover artwork and titles.  It also supports tap actions on the grid items.
+Add the following YAML to a dashboard of your choice.  I chose a View Type of `Panel (1 card)` for my recently played dashboard, so it covers the entire width of the viewport.  
+
+This will dynamically build the list of recently played content into a grid with cover artwork and titles.  It also supports tap actions on the grid items.  
 
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`).
 
