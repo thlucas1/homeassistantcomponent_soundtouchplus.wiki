@@ -34,13 +34,15 @@ You will need to make the following changes to the yaml:
 
 ```
 # Bose Preset List Update Template Sensor.
-# Triggered when the 'soundtouchplus_presets_lastupdated' state changes.
+# Triggered when the 'soundtouchplus_presets_lastupdated' state changes (or when HA starts).
 # IMPORTANT - Always set the sensor name and unique_id to match
   - trigger:
       - platform: state
         entity_id:
           - media_player.bose_st10_1 
         attribute: soundtouchplus_presets_lastupdated
+      - platform: homeassistant
+        event: start
     action:
       - service: system_log.write
         data:
@@ -214,30 +216,30 @@ You will need to make the following changes to the yaml:
 - change `yourpandorauserid` to your Pandora source account id; this is usually the email address that is used to login to Pandora.
 ```
 # Bose Music Service Pandora Station List Update Trigger.
-# Triggered every 240 minutes (4 hours) daily to refresh Pandora Music Service station favorites.
+# Triggered every 4 hours (or when HA starts) to refresh Pandora Music Service station favorites.
 # IMPORTANT - Always set the sensor name and unique_id to match in the sensor step.
   - trigger:
+      - platform: time_pattern
+        hours: '/4'
       - platform: homeassistant
         event: start
-      - platform: time_pattern
-        minutes: "/240"
     action:
       - service: system_log.write
         data:
           level: info
           logger: my_templates_automation
-          message: "Automation triggered: Bose Music Service Pandora Station List Update Trigger"
+          message: 'Automation triggered: SoundTouchPlus Music Service Pandora Station List Update Trigger'
       - service: soundtouchplus.musicservice_station_list
         data:
-          entity_id: media_player.your_soundtouch_device_entity_id  # <- change entity_id  
+          entity_id: media_player.bose_st10_1
           source: PANDORA
-          source_account: yourpandorauserid  # <- change source account
+          source_account: thlucas@yahoo.com
           sort_type: dateCreated
         response_variable: service_response
     sensor:
       - name: soundtouchplus_list_musicservice_pandora
         unique_id: soundtouchplus_list_musicservice_pandora
-        state: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+        state: '{{ now().strftime("%Y-%m-%d %H:%M:%S") }}'
         attributes:
           serviceResponse: "{{ service_response }}"
 ```
@@ -356,13 +358,15 @@ You will need to make the following changes to the yaml:
 
 ```
 # Bose Recent Station List Update Template Sensor.
-# Triggered when the 'soundtouchplus_recents_lastupdated' state changes.
+# Triggered when the 'soundtouchplus_recents_lastupdated' state changes (or when HA starts).
 # IMPORTANT - Always set the sensor name and unique_id to match
   - trigger:
       - platform: state
         entity_id:
           - media_player.bose_st10_1 
         attribute: soundtouchplus_recents_lastupdated
+      - platform: homeassistant
+        event: start
     action:
       - service: system_log.write
         data:
