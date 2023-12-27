@@ -22,7 +22,7 @@ The template sensor can then be referenced in Lovelace UI cards that support tem
 #### Requirements
 The following are required in order to use this dashboard:
 - [HASS-Browser_Mod 2 Custom Card](https://github.com/thomasloven/hass-browser_mod?tab=readme-ov-file#browser_mod-2) is used to display the list.  Install it via HACS using the [Install Instructions](https://github.com/thomasloven/hass-browser_mod?tab=readme-ov-file#installation-instructions) page.
-- `soundtouchplus_no_image.png` image - must be stored in the `config\www` folder.
+- `soundtouchplus_no_image.png` image to show for items that do not contain cover artwork.
 - `configuration.yaml` trigger definitions (see below).
 - `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
 
@@ -55,7 +55,7 @@ template:
 ```
 
 #### Lovelace UI Card Definition
-Add the following YAML to a dashboard of your choice.  This will dynamically build the list of presets into a 3x2 grid with cover artwork and titles.  It also supports tap actions on the cover artwork.
+Add the following YAML to a dashboard of your choice.  This will dynamically build the list of presets into a grid with cover artwork and titles.  It also supports tap actions on the grid items.
 
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
 
@@ -65,8 +65,8 @@ cards:
   - type: markdown
     content: |-
       # Bose SoundTouch Preset List
-      Tap a preset to play the content.
-      Tap and hold a preset item to store now playing media as preset.
+      Tap an item to play the content.
+      Tap and hold an item to store now playing media as preset.
   - type: custom:auto-entities
     card:
       type: grid
@@ -74,19 +74,20 @@ cards:
     card_param: cards
     filter:
       template: >-
-    
+
         {% set serviceResponse = None -%} 
-    
+
         {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
-    
+
         {%- if has_value('sensor.bose_preset_list') -%}
-    
-        {%-   set serviceResponse = state_attr('sensor.bose_preset_list','serviceResponse') -%}
-       
+
+        {%-   set serviceResponse =
+        state_attr('sensor.bose_preset_list','serviceResponse') -%}
+
         {%- endif -%}
-    
+
         {%- if serviceResponse != None -%}
-    
+
           {%- for preset in serviceResponse['presets']['preset'] -%}
           
             {%- set itmId = preset['@id'] | default(0) -%}
@@ -97,14 +98,15 @@ cards:
             {%- set itmSourceAccount = preset['ContentItem']['@sourceAccount'] | default('') -%}
             {%- set itmItemType = preset['ContentItem']['@type'] | default('') -%}
             {%- set itmLocation = preset['ContentItem']['@location'] | default('') -%}
+            {%- set itmIsPresetable = preset['ContentItem']['@isPresetable'] | default('false') -%}
             {%- if itmItemName != 'empty preset' -%}
             {{
               {
-        'type': 'picture-entity',  
-        'entity': 'input_boolean.always_enabled_helper',
+        'type': 'picture-entity',   
+        'entity': 'input_boolean.always_enabled_helper', 
         'image': itmContainerArt,  
-        'show_state': false,  
-        'show_name': true,  
+        'show_state': false,   
+        'show_name': true,   
         'name': itmItemName,  
         'tap_action': {
           'action': 'fire-dom-event',
@@ -119,7 +121,7 @@ cards:
               'item_type': itmItemType,
               'location': itmLocation,
               'container_art': itmContainerArt,
-              'is_presetable': true
+              'is_presetable': itmIsPresetable
                     }
                   } 
                 },
@@ -140,12 +142,12 @@ cards:
             {%- else -%}
             {{
               {
-        'type': 'picture-entity',  
-        'entity': 'input_boolean.always_enabled_helper',
-        'image': '/local/images/soundtouchplus_no_image.png',  
+        'type': 'picture-entity',   
+        'entity': 'input_boolean.always_enabled_helper', 
+        'image': '/local/images/soundtouchplus_no_image.png',   
         'show_state': false,  
-        'show_name': true,  
-        'name': itmItemName,  
+        'show_name': true,   
+        'name': itmItemName,   
         'tap_action': {
           'action': 'fire-dom-event',
           'browser_mod': {
@@ -164,13 +166,16 @@ cards:
           {%- endfor -%}
         {%- endif -%}
 ```
+
 #### SoundTouchPlus No Image File
-Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This is the image that is displayed for presets that do not have cover art assigned, as well as for empty presets.  
+Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This image will be displayed for grid items that do not have cover art assigned or are an empty preset slot.  
 ![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/4685df13-04f6-443c-a20e-f12cf20442da)
 
 
 # Recently Played List
 Displays the recently played content list for a given device.  
+
+This will allow you to select a preset item for play on the device by tapping on a preset image.  
 
 #### How it Works
 A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `soundtouchplus_recents_lastupdated` attribute (e.g. an epoch datetime value).  The integration updates this attribute whenever the [recent_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-recent-list) service is called directly, or when a `recentsupdated` websocket event is received from the SoundTouch device.  The websocket event can occur from a variety of ways: by the SoundTouch App when new content is played; by the press of a preset button on the phsyical device; or by the Python 3 [BoseSoundTouchApi](https://github.com/thlucas1/bosesoundtouchapi?tab=readme-ov-file#bose-soundtouch-api-python3-library) play content methods ([PlayContentItem](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.PlayContentItem), [SelectPreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.SelectPreset), etc).
@@ -181,19 +186,18 @@ The template trigger sensor step updates the `sensor.bose_recent_list` sensor st
 
 The template sensor can then be referenced in Lovelace UI cards that support templates.
 
-#### Limitations
-There is currently no tap-action support to select the recent item for play.  I am still researching ways to accomplish that - stay tuned.
-
 #### Screenshot Examples:
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/972cf80d-e688-4f03-86c6-52ff6fece10a)
 
 #### Requirements
 The following are required in order to use this dashboard:
-- [Lovelace HTML Jinja2 Template Card](https://github.com/PiotrMachowski/Home-Assistant-Lovelace-HTML-Jinja2-Template-card) is used to display the list.
-- `configuration.yaml` template definitions (see yaml below).
+- [HASS-Browser_Mod 2 Custom Card](https://github.com/thomasloven/hass-browser_mod?tab=readme-ov-file#browser_mod-2) is used to display the list.  Install it via HACS using the [Install Instructions](https://github.com/thomasloven/hass-browser_mod?tab=readme-ov-file#installation-instructions) page.
+- `soundtouchplus_no_image.png` image to show for items that do not contain cover artwork.
+- `configuration.yaml` trigger definitions (see below).
+- `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
 
 #### YAML - configuration.yaml
-The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the recent list changes on the device, and updates a template sensor with the updated list.  The `Lovelace HTML Jinja2 Template Card` detects the change, and updates the dashboard.
+The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the recent list changes on the device, and updates a template sensor with the updated list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
 
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
 ```
@@ -219,81 +223,80 @@ You will need to change the `media_player.your_soundtouch_device_entity_id` belo
 ```
 
 #### Lovelace UI Card Definition
-Add the following YAML (without modifications) to a dashboard of your choice.
+Add the following YAML to a dashboard of your choice.  This will dynamically build the list of recently played content into a grid with cover artwork and titles.  It also supports tap actions on the grid items.
+
+You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
+
 ```
-type: custom:html-template-card
-title: Bose SoundTouch Recent List
-ignore_line_breaks: true
-always_update: false
-content: >
-  {% set serviceResponse = None %} 
-
-  {% if has_value('sensor.bose_recent_list'): %}
-
-  {%   set serviceResponse = state_attr('sensor.bose_recent_list','serviceResponse') %}
-
-  {% endif %} 
-
-  {% if serviceResponse == None: %}  
-    <div>Recent list is empty</div>
-  {% else: %} 
-
-  <style>
-    table, td {
-        border: none;
-        padding: none;
-        margin: none;
-        text-align: left;
-    }  
-    .colName {
-        display: normal;
-        text-align: left;
-        vertical-align: middle;
-        font-size: larger;
-    }
-    .colSource {
-        display: normal;
-        text-align: left;
-        vertical-align: middle;
-        font-size: xx-small;
-    }
-    .colHide { 
-        display:none;
-    }  
-    .colWide { 
-        padding-left: 6px;
-        width: 90%;
-    }  
-  </style> 
-
-  <table class="colWide">
-    <thead class="colHide">
-      <tr>
-        <th>containerArt</th>
-        <th>itemName</th>
-        <th>@source</th>
-        <th>@type</th>
-        <th>@location</th>
-        <th>@sourceAccount</th>
-      </tr>
-    </thead>
-    <tbody>{% for recent in serviceResponse['recents']['recent']: %}
-      <tr>
-       <td><img src="{{ recent['ContentItem']['containerArt'] | default('') }}" width="50" height="50" onerror="this.style.display='none'"></td>
-       <td class="colWide">
-         <table class="colWide">
-           <tr class="colName"><td>{{ recent['ContentItem']['itemName'] | default('') }}</td></tr>
-           <tr class="colSource"><td>{{ recent['ContentItem']['@source'] | default('') }} (created on {{ ((recent['@createdOn'] | default(0)) | int) | timestamp_custom('%Y/%m/%d %H:%M:%S') }})</td></tr>
-         </table>
-       </td>
-       <td class="colHide">{{ recent['ContentItem']['itemName'] | default('') }}</td>
-       <td class="colHide">{{ recent['ContentItem']['@source'] | default('') }}</td>
-       <td class="colHide">{{ recent['ContentItem']['@type'] | default('') }}</td>
-       <td class="colHide">{{ recent['ContentItem']['@location'] | default('') }}</td>
-       <td class="colHide">{{ recent['ContentItem']['@sourceAccount'] | default('') }}</td>
-      </tr>{% endfor %}
-    </tbody>
-  </table> 
-
-  {% endif %}
+type: vertical-stack
+cards:
+  - type: markdown
+    content: |-
+      # Bose SoundTouch Recent List
+      Tap an item to play the content.
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 3
+    card_param: cards
+    filter:
+      template: >-
+    
+        {% set serviceResponse = None -%} 
+    
+        {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
+    
+        {%- if has_value('sensor.bose_recent_list') -%}
+    
+        {%-   set serviceResponse = state_attr('sensor.bose_recent_list','serviceResponse') -%}
+    
+        {%- endif -%}
+    
+        {%- if serviceResponse != None -%}
+    
+          {%- for recent in serviceResponse['recents']['recent'] -%}
+          
+            {%- set itmId = recent['@id'] | default(0) -%}
+            {%- set itmSourceTitle = recent['@SourceTitle'] | default('') -%}
+            {%- set itmContainerArt = recent['ContentItem']['containerArt'] | default('/local/images/soundtouchplus_no_image.png') -%}
+            {%- set itmItemName = recent['ContentItem']['itemName'] | default('') -%}
+            {%- set itmSource = recent['ContentItem']['@source'] | default('') -%}
+            {%- set itmSourceAccount = recent['ContentItem']['@sourceAccount'] | default('') -%}
+            {%- set itmItemType = recent['ContentItem']['@type'] | default('') -%}
+            {%- set itmLocation = recent['ContentItem']['@location'] | default('') -%}
+            {%- set itmIsPresetable = recent['ContentItem']['@isPresetable'] | default('') -%}
+            {{
+              {
+        'type': 'picture-entity',   
+        'entity': 'input_boolean.always_enabled_helper',
+        'image': itmContainerArt,   
+        'show_state': false,   
+        'show_name': true,  
+        'name': itmItemName,   
+        'tap_action': {
+          'action': 'fire-dom-event',
+          'browser_mod': {
+            'browser_id': 'THIS',
+            'service': 'soundtouchplus.play_contentitem', 
+            'data': { 
+              'entity_id': itmMediaPlayerEntityId,
+              'name': itmItemName,
+              'source': itmSource,
+              'source_account': itmSourceAccount,
+              'item_type': itmItemType,
+              'location': itmLocation,
+              'container_art': itmContainerArt,
+              'is_presetable': itmIsPresetable
+                    }
+                  } 
+                }
+              }
+            }},
+          {%- endfor -%}
+        {%- endif -%}
 ```
+
+#### SoundTouchPlus No Image File
+Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This image will be displayed for grid items that do not have cover art assigned.  
+![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/4685df13-04f6-443c-a20e-f12cf20442da)
+
