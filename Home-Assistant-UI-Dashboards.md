@@ -184,7 +184,7 @@ Displays your collection of Pandora Music Service station favorites.
 This will allow you to select a station item for play on the device by tapping on an item image.  
 
 ### How it Looks
-TODO
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/2ea05899-9797-4e7a-839a-3885b3b7decf)
 
 ### How it Works
 A template trigger is defined (via `configuration.yaml`) that will fire every 2 hours to update the list.
