@@ -33,27 +33,31 @@ You will need to make the following changes to the yaml:
 - change `media_player.your_soundtouch_device_entity_id` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
 
 ```
-# Bose Preset List Update Trigger.
-# Detects when the Preset List changes, and updates a template sensor with the updated list.
-# IMPORTANT - Always set the sensor name and unique_id to match in the sensor step.
-template:
+# Bose Preset List Update Template Sensor.
+# Triggered when the 'soundtouchplus_presets_lastupdated' state changes.
+# IMPORTANT - Always set the sensor name and unique_id to match
   - trigger:
       - platform: state
         entity_id:
-          - media_player.your_soundtouch_device_entity_id  # <- change entity_id 
+          - media_player.bose_st10_1 
         attribute: soundtouchplus_presets_lastupdated
     action:
+      - service: system_log.write
+        data:
+          level: info
+          logger: my_templates_automation
+          message: 'Automation triggered: SoundTouchPlus Preset List Update Trigger'
       - service: soundtouchplus.preset_list
         data:
-          entity_id: "{{ trigger.entity_id }}"
+          entity_id: '{{ trigger.entity_id }}'
           include_empty_slots: true
         response_variable: service_response
     sensor:
       - name: soundtouchplus_list_presets
         unique_id: soundtouchplus_list_presets
-        state: "{{ state_attr(trigger.entity_id, 'soundtouchplus_presets_lastupdated') }}"
+        state: '{{ state_attr(trigger.entity_id, "soundtouchplus_presets_lastupdated") }}'
         attributes:
-          serviceResponse: "{{ service_response }}"
+          serviceResponse: '{{ service_response }}'
 ```
 
 ### Lovelace UI Card Definition
