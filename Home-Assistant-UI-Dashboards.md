@@ -15,7 +15,7 @@ A template trigger is defined (via `configuration.yaml`) that will fire when the
 
 The template trigger action calls the integrations' [preset_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-preset-list) service to retrieve the current list of defined presets on the device.  The preset list is returned as service response data, which gets stored to a variable named `service_response`.
 
-The template trigger sensor step updates the `sensor.bose_preset_list` sensor state to the same value as the `soundtouchplus_presets_lastupdated` attribute.  It also sets the `sensor.bose_preset_list` sensor `serviceResponse` attribute with the preset list data.
+The template trigger sensor step updates the `sensor.bose_preset_list` template sensor state to the same value as the `soundtouchplus_presets_lastupdated` attribute.  It also sets the `sensor.bose_preset_list` template sensor `serviceResponse` attribute with the preset list data.
 
 The template sensor can then be referenced in Lovelace UI cards that support templates.
 
@@ -29,7 +29,9 @@ The following are required in order to use this dashboard:
 #### YAML - configuration.yaml
 The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the preset list changes on the device, and updates a template sensor attribute with the updated list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
 
-You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
+You will need to make the following changes to the yaml:
+- change `media_player.your_soundtouch_device_entity_id` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
+
 ```
 # Bose Preset List Update Trigger.
 # Detects when the Preset List changes, and updates a template sensor with the updated list.
@@ -59,9 +61,10 @@ Add the following YAML to a dashboard of your choice.
 
 I chose a View Type of `Masonry (default)` for my preset dashboard, so it is centered in the viewport.  
 
-This will dynamically build the list of presets into a grid with cover artwork and titles.  It also supports tap actions on the grid items.
+This will dynamically build and format the content list into a grid with cover artwork and titles.  It also supports tap actions on the grid items.  
 
-You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`).
+You will need to make the following changes to the yaml:
+- change `media_player.your_soundtouch_device_entity_id` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
 
 ```
 type: vertical-stack
@@ -188,7 +191,7 @@ A template trigger is defined (via `configuration.yaml`) that will fire when the
 
 The template trigger action calls the integrations' [recent_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-recent-list) service to retrieve the current list of recently played content on the device.  The recent list is returned as service response data, which gets stored to a variable named `service_response`.
 
-The template trigger sensor step updates the `sensor.bose_recent_list` sensor state to the same value as the `soundtouchplus_recents_lastupdated` attribute.  It also sets the `sensor.bose_recent_list` sensor `serviceResponse` attribute with the recent list data.
+The template trigger sensor step updates the `sensor.bose_recent_list` template sensor state to the same value as the `soundtouchplus_recents_lastupdated` attribute.  It also sets the `sensor.bose_recent_list` template sensor `serviceResponse` attribute with the recent list data.
 
 The template sensor can then be referenced in Lovelace UI cards that support templates.
 
@@ -202,7 +205,9 @@ The following are required in order to use this dashboard:
 #### YAML - configuration.yaml
 The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the recent list changes on the device, and updates a template sensor with the updated list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
 
-You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
+You will need to make the following changes to the yaml:
+- change `media_player.your_soundtouch_device_entity_id` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
+
 ```
 # Bose Recent Station List Update Trigger.
 # Detects when the Recent Station List changes, and updates a template sensor with the updated list.
@@ -228,9 +233,10 @@ You will need to change the `media_player.your_soundtouch_device_entity_id` belo
 #### Lovelace UI Card Definition
 Add the following YAML to a dashboard of your choice.  I chose a View Type of `Panel (1 card)` for my recently played dashboard, so it covers the entire width of the viewport.  
 
-This will dynamically build the list of recently played content into a grid with cover artwork and titles.  It also supports tap actions on the grid items.  
+This will dynamically build and format the content list into a grid with cover artwork and titles.  It also supports tap actions on the grid items.  
 
-You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`).
+You will need to make the following changes to the yaml:
+- change `media_player.your_soundtouch_device_entity_id` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
 
 ```
 type: vertical-stack
@@ -270,6 +276,148 @@ cards:
             {%- set itmItemType = recent['ContentItem']['@type'] | default('') -%}
             {%- set itmLocation = recent['ContentItem']['@location'] | default('') -%}
             {%- set itmIsPresetable = recent['ContentItem']['@isPresetable'] | default('') -%}
+            {{
+              {
+        'type': 'picture-entity',   
+        'entity': 'input_boolean.always_enabled_helper',
+        'image': itmContainerArt,   
+        'show_state': false,   
+        'show_name': true,  
+        'name': itmItemName,   
+        'tap_action': {
+          'action': 'fire-dom-event',
+          'browser_mod': {
+            'browser_id': 'THIS',
+            'service': 'soundtouchplus.play_contentitem', 
+            'data': { 
+              'entity_id': itmMediaPlayerEntityId,
+              'name': itmItemName,
+              'source': itmSource,
+              'source_account': itmSourceAccount,
+              'item_type': itmItemType,
+              'location': itmLocation,
+              'container_art': itmContainerArt,
+              'is_presetable': itmIsPresetable
+                    }
+                  } 
+                }
+              }
+            }},
+          {%- endfor -%}
+        {%- endif -%}
+```
+
+#### SoundTouchPlus No Image File
+Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This image will be displayed for grid items that do not have cover art assigned.  
+![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
+
+
+# Pandora Music Service List
+Displays my collection of Pandora Music Service station favorites.
+
+This will allow you to select a station item for play on the device by tapping on an item image.  
+
+#### How it Looks
+TODO
+
+#### How it Works
+A template trigger is defined (via `configuration.yaml`) that will fire every 2 hours to update the list.
+
+The template trigger action calls the integrations' [musicservice_station_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-music-station-list) service to retrieve the current list of stations.  The list is returned as service response data, which gets stored to a variable named `service_response`.
+
+The template trigger sensor step updates the `sensor.bose_musicservice_list_pandora` template sensor state to the current datetime.  It also sets the `sensor.bose_musicservice_list_pandora` template sensor `serviceResponse` attribute with the list data.
+
+The template sensor can then be referenced in Lovelace UI cards that support templates.
+
+#### Requirements
+The following are required in order to use this dashboard:
+- [HASS-Browser_Mod 2 Custom Card](https://github.com/thomasloven/hass-browser_mod?tab=readme-ov-file#browser_mod-2) is used to display the list.  Install it via HACS using the [Install Instructions](https://github.com/thomasloven/hass-browser_mod?tab=readme-ov-file#installation-instructions) page.
+- `soundtouchplus_no_image.png` image to show for items that do not contain cover artwork.
+- `configuration.yaml` trigger definitions (see below).
+- `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
+
+#### YAML - configuration.yaml
+The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that fires every 2 hours to update a template sensor with the music service list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
+
+You will need to make the following changes to the yaml:
+- change `media_player.your_soundtouch_device_entity_id` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
+- change `yourpandorauserid` to your Pandora source account id; this is usually the email address that is used to login to Pandora.
+```
+# Bose Music Service Pandora Station List Update Trigger.
+# Triggered every 240 minutes (4 hours) daily to refresh Pandora Music Service station favorites.
+# IMPORTANT - Always set the sensor name and unique_id to match in the sensor step.
+  - trigger:
+      - platform: homeassistant
+        event: start
+      - platform: time_pattern
+        minutes: "/240"
+    action:
+      - service: system_log.write
+        data:
+          level: info
+          logger: my_templates_automation
+          message: "Automation triggered: Bose Music Service Pandora Station List Update Trigger"
+      - service: soundtouchplus.musicservice_station_list
+        data:
+          entity_id: media_player.your_soundtouch_device_entity_id  # <- change entity_id  
+          source: PANDORA
+          source_account: yourpandorauserid  # <- change source account
+          sort_type: dateCreated
+        response_variable: service_response
+    sensor:
+      - name: bose_musicservice_list_pandora
+        unique_id: bose_musicservice_list_pandora
+        state: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+        attributes:
+          serviceResponse: "{{ service_response }}"
+```
+
+#### Lovelace UI Card Definition
+Add the following YAML to a dashboard of your choice.  I chose a View Type of `Panel (1 card)` for my dashboard, so it covers the entire width of the viewport.  
+
+This will dynamically build and format the content list into a grid with cover artwork and titles.  It also supports tap actions on the grid items.  
+
+You will need to make the following changes to the yaml:
+- change `media_player.your_soundtouch_device_entity_id` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
+
+```
+type: vertical-stack
+cards:
+  - type: markdown
+    content: |-
+      # Bose SoundTouch Pandora Stations
+      Tap an item to play the content.
+      Last refreshed on: {{ states('sensor.bose_musicservice_list_pandora') }}
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 8
+    card_param: cards
+    filter:
+      template: >-
+    
+        {% set serviceResponse = None -%} 
+    
+        {%- set itmMediaPlayerEntityId = 'media_player.your_soundtouch_device_entity_id' -%}
+    
+        {%- if has_value('sensor.bose_musicservice_list_pandora') -%}
+    
+        {%-   set serviceResponse = state_attr('sensor.bose_musicservice_list_pandora','serviceResponse') -%}
+    
+        {%- endif -%}
+    
+        {%- if serviceResponse != None -%}
+    
+          {%- for item in serviceResponse['items']['item'] -%}
+
+            {%- set itmSourceTitle = item['@SourceTitle'] | default('') -%}
+            {%- set itmContainerArt = item['ContentItem']['containerArt'] | default('/local/images/soundtouchplus_no_image.png') -%}
+            {%- set itmItemName = item['ContentItem']['itemName'] | default('') -%}
+            {%- set itmSource = item['ContentItem']['@source'] | default('') -%}
+            {%- set itmSourceAccount = item['ContentItem']['@sourceAccount'] | default('') -%}
+            {%- set itmItemType = 'stationurl' -%}
+            {%- set itmLocation = item['ContentItem']['@location'] | default('') -%}
+            {%- set itmIsPresetable = item['ContentItem']['@isPresetable'] | default('') -%}
             {{
               {
         'type': 'picture-entity',   
