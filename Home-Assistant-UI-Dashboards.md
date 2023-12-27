@@ -187,7 +187,7 @@ The template trigger sensor step updates the `sensor.bose_recent_list` sensor st
 The template sensor can then be referenced in Lovelace UI cards that support templates.
 
 #### Screenshot Examples:
-![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/972cf80d-e688-4f03-86c6-52ff6fece10a)
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/c5f5993b-82f3-464c-99ab-e43bc58c9d59)
 
 #### Requirements
 The following are required in order to use this dashboard:
