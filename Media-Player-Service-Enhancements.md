@@ -140,6 +140,14 @@ For example:
   target:
     entity_id: media_player.bose_soundtouch_300
   ```
+Or by using the sound mode title value:  
+  ```
+  service: media_player.select_sound_mode
+  data:
+    sound_mode: Dialog
+  target:
+    entity_id: media_player.bose_soundtouch_300
+  ```
 
 
 ## `source_list`
@@ -147,7 +155,7 @@ For example:
 As of version 1.0.23, the `source_list` state value will now display a unique source title (see [_Figure 1_](#state-enhancement-screenshot) below).  The list is also sorted alphabetically, to make it easier to find a source in the list.  The list is updated in real-time (if websocket support is enabled) as sources are added and removed.
 
 The source in the list can be specified as-is on a call to the `media_player.select_source` service.  
-For example:
+For example:  
   ```
   service: media_player.select_source
   data:

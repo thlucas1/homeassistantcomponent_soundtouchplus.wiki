@@ -1,7 +1,9 @@
 The following dashboards are useful to me in my environment, so I thought I would post them here in case anyone else finds them useful.
 
 # Preset List
-Displays the current SoundTouch preset list for a given device.  
+Displays the current SoundTouch preset list for a given device. 
+
+This will allow you to select a preset item for play on the device.  It will also allow you to SET an empty preset slot to the currently playing content item.
 
 #### How it Works
 A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `soundtouchplus_presets_lastupdated` attribute (e.g. an epoch datetime value).  The integration updates this attribute whenever the [preset_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-preset-list) service is called directly, or when a `presetsupdated` websocket event is received from the SoundTouch device.  The websocket event can occur from a variety of ways: by the SoundTouch App when a preset is updated; by the 'press and hold' of a preset button on the phsyical device; or by the Python 3 [BoseSoundTouchApi](https://github.com/thlucas1/bosesoundtouchapi?tab=readme-ov-file#bose-soundtouch-api-python3-library) methods ([StorePreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.StorePreset), [RemovePreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.RemovePreset)).
@@ -12,19 +14,18 @@ The template trigger sensor step updates the `sensor.bose_preset_list` sensor st
 
 The template sensor can then be referenced in Lovelace UI cards that support templates.
 
-#### Limitations
-There is currently no tap-action support to select the preset for play.  I am still researching ways to accomplish that - stay tuned.
-
 #### Screenshot Examples:
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/263ae624-9f89-4773-87b0-4730109a2538)
 
 #### Requirements
 The following are required in order to use this dashboard:
-- [Lovelace HTML Jinja2 Template Card](https://github.com/PiotrMachowski/Home-Assistant-Lovelace-HTML-Jinja2-Template-card) is used to display the list.
+- [HASS-Browser_Mod Custom Card](https://github.com/thomasloven/hass-browser_mod) is used to display the list.
+- `soundtouchplus_no_image.png` image - must be stored in the `config\www` folder.
 - `configuration.yaml` trigger definitions (see below).
+- `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
 
 #### YAML - configuration.yaml
-The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the preset list changes on the device, and updates a template sensor attribute with the updated list.  The `Lovelace HTML Jinja2 Template Card` detects the change, and updates the dashboard.
+The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the preset list changes on the device, and updates a template sensor attribute with the updated list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
 
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
 ```
@@ -52,85 +53,95 @@ template:
 ```
 
 #### Lovelace UI Card Definition
-Add the following YAML (without modifications) to a dashboard of your choice.
+Add the following YAML to a dashboard of your choice.  This will dynamically build the list of presets into a 3x2 grid with cover artwork and titles.  It also supports tap actions on the cover artwork.
+
+You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
+
 ```
-type: custom:html-template-card
-title: Bose SoundTouch Preset List
-ignore_line_breaks: true
-always_update: false
-content: >
-  {% set serviceResponse = None %} 
+type: custom:auto-entities
+card:
+  type: grid
+  columns: 3
+  title: Bose SoundTouch Preset List
+card_param: cards
+filter:
+  template: >-
 
-  {% if has_value('sensor.bose_preset_list'): %}
+    {% set serviceResponse = None -%} 
 
-  {%   set serviceResponse = state_attr('sensor.bose_preset_list','serviceResponse') %}
+    {%- set itmMediaPlayerEntityId = 'media_player.bose_st10_1' -%}
 
-  {% endif %} 
+    {%- if has_value('sensor.bose_preset_list') -%}
 
-  {% if serviceResponse == None: %}  
-    <div>Preset list is empty</div>
-  {% else: %} 
+    {%-   set serviceResponse = state_attr('sensor.bose_preset_list','serviceResponse') -%}
+   
+    {%- endif -%}
 
-  <style>
-    table, td {
-        border: none;
-        padding: none;
-        margin: none;
-        text-align: left;
-    }  
-    .colName {
-        display: normal;
-        text-align: left;
-        vertical-align: middle;
-        font-size: larger;
-    }
-    .colSource {
-        display: normal;
-        text-align: left;
-        vertical-align: middle;
-        font-size: xx-small;
-    }
-    .colHide { 
-        display:none;
-    }  
-    .colWide { 
-        padding-left: 6px;
-        width: 90%;
-    }  
-  </style> 
+    {%- if serviceResponse != None -%}
 
-  <table class="colWide">
-    <thead class="colHide">
-      <tr>
-        <th>containerArt</th>
-        <th>itemName</th>
-        <th>@source</th>
-        <th>@id</th>
-        <th>@type</th>
-        <th>@location</th>
-        <th>@sourceAccount</th>
-      </tr>
-    </thead>
-    <tbody>{% for preset in serviceResponse['presets']['preset']: %}
-      <tr>
-       <td><img src="{{ preset['ContentItem']['containerArt'] | default('') }}" width="50" height="50" onerror="this.style.display='none'"></td>
-       <td class="colWide">
-         <table class="colWide">
-           <tr class="colName"><td>{{ preset['ContentItem']['itemName'] | default('') }}</td></tr>
-           <tr class="colSource"><td>{{ preset['ContentItem']['@source'] | default('') }} (preset # {{ preset['@id'] | default('') }})</td></tr>
-         </table>
-       </td>
-       <td class="colHide">{{ preset['ContentItem']['itemName'] | default('') }}</td>
-       <td class="colHide">{{ preset['ContentItem']['@source'] | default('') }}</td>
-       <td class="colHide">{{ preset['ContentItem']['@type'] | default('') }}</td>
-       <td class="colHide">{{ preset['ContentItem']['@location'] | default('') }}</td>
-       <td class="colHide">{{ preset['ContentItem']['@sourceAccount'] | default('') }}</td>
-       <td class="colHide">{{ preset['@id'] | default('')}}</td>
-      </tr>{% endfor %}
-    </tbody>
-  </table>  
-
-  {% endif %}
+      {%- for preset in serviceResponse['presets']['preset'] -%}
+      
+        {%- set itmId = preset['@id'] | default(0) -%}
+        {%- set itmContainerArt = preset['ContentItem']['containerArt'] | default('/local/images/soundtouchplus_no_image.png') -%}
+        {%- set itmItemName = preset['ContentItem']['itemName'] | default('') -%}
+        {%- set itmSource = preset['ContentItem']['@source'] | default('') -%}
+        {%- set itmSourceAccount = preset['ContentItem']['@sourceAccount'] | default('') -%}
+        {%- set itmItemType = preset['ContentItem']['@type'] | default('') -%}
+        {%- set itmLocation = preset['ContentItem']['@location'] | default('') -%}
+        {%- if itmItemName != 'empty preset' -%}
+        {{
+          {
+    'type': 'picture-entity',  
+    'entity': 'input_boolean.always_enabled_helper',
+    'image': itmContainerArt,  
+    'show_state': false,  
+    'show_name': true,  
+    'name': itmItemName,  
+    'tap_action': {
+      'action': 'fire-dom-event',
+      'browser_mod': {
+        'browser_id': 'THIS',
+        'service': 'soundtouchplus.play_contentitem', 
+        'data': { 
+          'entity_id': itmMediaPlayerEntityId,
+          'name': itmItemName,
+          'source': itmSource,
+          'source_account': itmSourceAccount,
+          'item_type': itmItemType,
+          'location': itmLocation,
+          'container_art': itmContainerArt,
+          'is_presetable': true
+                }
+              } 
+            }
+          }
+        }},
+        {%- else -%}
+        {{
+          {
+    'type': 'picture-entity',  
+    'entity': 'input_boolean.always_enabled_helper',
+    'image': '/local/images/soundtouchplus_no_image.png',  
+    'show_state': false,  
+    'show_name': true,  
+    'name': itmItemName,  
+    'tap_action': {
+      'action': 'fire-dom-event',
+      'browser_mod': {
+        'browser_id': 'THIS',
+        'service': 'soundtouchplus.remote_keypress', 
+        'data': { 
+          'entity_id': itmMediaPlayerEntityId,
+          'key_id': 'PRESET_' + itmId,
+          'key_state': 'press'
+                }
+              } 
+            }
+          }
+        }},
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
 ```
 
 
