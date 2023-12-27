@@ -7,6 +7,9 @@ This will allow you to select a preset item for play on the device by tapping on
 
 It will also allow you to SET a preset slot to the currently playing content item by tapping and holding on a preset image.  If the slot is empty, then it will be filled.  If the slot is not empty, then it will be overwritten.  Your SoundTouch device will also beep, indicating that a preset was stored.
 
+#### How it Looks
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/3e40d1c4-8e53-4e4a-ba69-cda0e3f1cd61)
+
 #### How it Works
 A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `soundtouchplus_presets_lastupdated` attribute (e.g. an epoch datetime value).  The integration updates this attribute whenever the [preset_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-preset-list) service is called directly, or when a `presetsupdated` websocket event is received from the SoundTouch device.  The websocket event can occur from a variety of ways: by the SoundTouch App when a preset is updated; by the 'press and hold' of a preset button on the phsyical device; or by the Python 3 [BoseSoundTouchApi](https://github.com/thlucas1/bosesoundtouchapi?tab=readme-ov-file#bose-soundtouch-api-python3-library) methods ([StorePreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.StorePreset), [RemovePreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.RemovePreset)).
 
@@ -15,9 +18,6 @@ The template trigger action calls the integrations' [preset_list](https://github
 The template trigger sensor step updates the `sensor.bose_preset_list` sensor state to the same value as the `soundtouchplus_presets_lastupdated` attribute.  It also sets the `sensor.bose_preset_list` sensor `serviceResponse` attribute with the preset list data.
 
 The template sensor can then be referenced in Lovelace UI cards that support templates.
-
-#### Screenshot Examples:
-![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/3e40d1c4-8e53-4e4a-ba69-cda0e3f1cd61)
 
 #### Requirements
 The following are required in order to use this dashboard:
@@ -177,6 +177,9 @@ Displays the recently played content list for a given device.
 
 This will allow you to select a preset item for play on the device by tapping on a preset image.  
 
+#### How it Looks
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/c5f5993b-82f3-464c-99ab-e43bc58c9d59)
+
 #### How it Works
 A template trigger is defined (via `configuration.yaml`) that will fire when the integration updates its `soundtouchplus_recents_lastupdated` attribute (e.g. an epoch datetime value).  The integration updates this attribute whenever the [recent_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-recent-list) service is called directly, or when a `recentsupdated` websocket event is received from the SoundTouch device.  The websocket event can occur from a variety of ways: by the SoundTouch App when new content is played; by the press of a preset button on the phsyical device; or by the Python 3 [BoseSoundTouchApi](https://github.com/thlucas1/bosesoundtouchapi?tab=readme-ov-file#bose-soundtouch-api-python3-library) play content methods ([PlayContentItem](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.PlayContentItem), [SelectPreset](https://bosesoundtouchapi.readthedocs.io/en/latest/bosesoundtouchapi/soundtouchclient.html#SoundTouchClient.SelectPreset), etc).
 
@@ -185,9 +188,6 @@ The template trigger action calls the integrations' [recent_list](https://github
 The template trigger sensor step updates the `sensor.bose_recent_list` sensor state to the same value as the `soundtouchplus_recents_lastupdated` attribute.  It also sets the `sensor.bose_recent_list` sensor `serviceResponse` attribute with the recent list data.
 
 The template sensor can then be referenced in Lovelace UI cards that support templates.
-
-#### Screenshot Examples:
-![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/c5f5993b-82f3-464c-99ab-e43bc58c9d59)
 
 #### Requirements
 The following are required in order to use this dashboard:
