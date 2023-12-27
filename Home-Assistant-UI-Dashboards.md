@@ -179,7 +179,7 @@ Save the following to the `\config\www\images\soundtouchplus_no_image.png` locat
 
 
 ## Music Service - Pandora List
-Displays my collection of Pandora Music Service station favorites.
+Displays your collection of Pandora Music Service station favorites.
 
 This will allow you to select a station item for play on the device by tapping on an item image.  
 
