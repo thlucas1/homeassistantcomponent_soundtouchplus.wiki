@@ -312,15 +312,15 @@ Save the following to the `\config\www\images\soundtouchplus_no_image.png` locat
 ![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
 
 
-# Pandora Music Service List
+## Music Service - Pandora List
 Displays my collection of Pandora Music Service station favorites.
 
 This will allow you to select a station item for play on the device by tapping on an item image.  
 
-#### How it Looks
+### How it Looks
 TODO
 
-#### How it Works
+### How it Works
 A template trigger is defined (via `configuration.yaml`) that will fire every 2 hours to update the list.
 
 The template trigger action calls the integrations' [musicservice_station_list](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided#get-music-station-list) service to retrieve the current list of stations.  The list is returned as service response data, which gets stored to a variable named `service_response`.
@@ -329,14 +329,14 @@ The template trigger sensor step updates the `sensor.bose_musicservice_list_pand
 
 The template sensor can then be referenced in Lovelace UI cards that support templates.
 
-#### Requirements
+### Requirements
 The following are required in order to use this dashboard:
 - [HASS-Browser_Mod 2 Custom Card](https://github.com/thomasloven/hass-browser_mod?tab=readme-ov-file#browser_mod-2) is used to display the list.  Install it via HACS using the [Install Instructions](https://github.com/thomasloven/hass-browser_mod?tab=readme-ov-file#installation-instructions) page.
 - `soundtouchplus_no_image.png` image to show for items that do not contain cover artwork.
 - `configuration.yaml` trigger definitions (see below).
 - `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
 
-#### YAML - configuration.yaml
+### YAML - configuration.yaml
 The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that fires every 2 hours to update a template sensor with the music service list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
 
 You will need to make the following changes to the yaml:
@@ -372,7 +372,7 @@ You will need to make the following changes to the yaml:
           serviceResponse: "{{ service_response }}"
 ```
 
-#### Lovelace UI Card Definition
+### Lovelace UI Card Definition
 Add the following YAML to a dashboard of your choice.  I chose a View Type of `Panel (1 card)` for my dashboard, so it covers the entire width of the viewport.  
 
 This will dynamically build and format the content list into a grid with cover artwork and titles.  It also supports tap actions on the grid items.  
@@ -449,6 +449,6 @@ cards:
         {%- endif -%}
 ```
 
-#### SoundTouchPlus No Image File
+### SoundTouchPlus No Image File
 Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This image will be displayed for grid items that do not have cover art assigned.  
 ![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
