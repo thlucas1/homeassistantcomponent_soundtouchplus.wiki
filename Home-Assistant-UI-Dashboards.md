@@ -60,103 +60,109 @@ Add the following YAML to a dashboard of your choice.  This will dynamically bui
 You will need to change the `media_player.your_soundtouch_device_entity_id` below to your main SoundTouch device entity_id.
 
 ```
-type: custom:auto-entities
-card:
-  type: grid
-  columns: 3
-  title: Bose SoundTouch Preset List
-card_param: cards
-filter:
-  template: >-
-
-    {% set serviceResponse = None -%} 
-
-    {%- set itmMediaPlayerEntityId = 'media_player.bose_st10_1' -%}
-
-    {%- if has_value('sensor.bose_preset_list') -%}
-
-    {%-   set serviceResponse = state_attr('sensor.bose_preset_list','serviceResponse') -%}
-   
-    {%- endif -%}
-
-    {%- if serviceResponse != None -%}
-
-      {%- for preset in serviceResponse['presets']['preset'] -%}
-      
-        {%- set itmId = preset['@id'] | default(0) -%}
-        {%- set itmSourceTitle = preset['@SourceTitle'] | default('') -%}
-        {%- set itmContainerArt = preset['ContentItem']['containerArt'] | default('/local/images/soundtouchplus_no_image.png') -%}
-        {%- set itmItemName = preset['ContentItem']['itemName'] | default('') -%}
-        {%- set itmSource = preset['ContentItem']['@source'] | default('') -%}
-        {%- set itmSourceAccount = preset['ContentItem']['@sourceAccount'] | default('') -%}
-        {%- set itmItemType = preset['ContentItem']['@type'] | default('') -%}
-        {%- set itmLocation = preset['ContentItem']['@location'] | default('') -%}
-        {%- if itmItemName != 'empty preset' -%}
-        {{
-          {
-    'type': 'picture-entity',  
-    'entity': 'input_boolean.always_enabled_helper',
-    'image': itmContainerArt,  
-    'show_state': false,  
-    'show_name': true,  
-    'name': itmItemName,  
-    'tap_action': {
-      'action': 'fire-dom-event',
-      'browser_mod': {
-        'browser_id': 'THIS',
-        'service': 'soundtouchplus.play_contentitem', 
-        'data': { 
-          'entity_id': itmMediaPlayerEntityId,
-          'name': itmItemName,
-          'source': itmSource,
-          'source_account': itmSourceAccount,
-          'item_type': itmItemType,
-          'location': itmLocation,
-          'container_art': itmContainerArt,
-          'is_presetable': true
-                }
-              } 
-            },
-    'hold_action': {
-      'action': 'fire-dom-event',
-      'browser_mod': {
-        'browser_id': 'THIS',
-        'service': 'soundtouchplus.remote_keypress', 
-        'data': { 
-          'entity_id': itmMediaPlayerEntityId,
-          'key_id': 'PRESET_' + itmId,
-          'key_state': 'press'
-                }
-              } 
-            }
-          }
-        }},
-        {%- else -%}
-        {{
-          {
-    'type': 'picture-entity',  
-    'entity': 'input_boolean.always_enabled_helper',
-    'image': '/local/images/soundtouchplus_no_image.png',  
-    'show_state': false,  
-    'show_name': true,  
-    'name': itmItemName,  
-    'tap_action': {
-      'action': 'fire-dom-event',
-      'browser_mod': {
-        'browser_id': 'THIS',
-        'service': 'soundtouchplus.remote_keypress', 
-        'data': { 
-          'entity_id': itmMediaPlayerEntityId,
-          'key_id': 'PRESET_' + itmId,
-          'key_state': 'press'
-                }
-              } 
-            }
-          }
-        }},
+type: vertical-stack
+cards:
+  - type: markdown
+    content: |-
+      # Bose SoundTouch Preset List
+      Tap a preset to play the content.
+      Tap and hold a preset item to store now playing media as preset.
+  - type: custom:auto-entities
+    card:
+      type: grid
+      columns: 3
+    card_param: cards
+    filter:
+      template: >-
+    
+        {% set serviceResponse = None -%} 
+    
+        {%- set itmMediaPlayerEntityId = 'media_player.bose_st10_1' -%}
+    
+        {%- if has_value('sensor.bose_preset_list') -%}
+    
+        {%-   set serviceResponse = state_attr('sensor.bose_preset_list','serviceResponse') -%}
+       
         {%- endif -%}
-      {%- endfor -%}
-    {%- endif -%}
+    
+        {%- if serviceResponse != None -%}
+    
+          {%- for preset in serviceResponse['presets']['preset'] -%}
+          
+            {%- set itmId = preset['@id'] | default(0) -%}
+            {%- set itmSourceTitle = preset['@SourceTitle'] | default('') -%}
+            {%- set itmContainerArt = preset['ContentItem']['containerArt'] | default('/local/images/soundtouchplus_no_image.png') -%}
+            {%- set itmItemName = preset['ContentItem']['itemName'] | default('') -%}
+            {%- set itmSource = preset['ContentItem']['@source'] | default('') -%}
+            {%- set itmSourceAccount = preset['ContentItem']['@sourceAccount'] | default('') -%}
+            {%- set itmItemType = preset['ContentItem']['@type'] | default('') -%}
+            {%- set itmLocation = preset['ContentItem']['@location'] | default('') -%}
+            {%- if itmItemName != 'empty preset' -%}
+            {{
+              {
+        'type': 'picture-entity',  
+        'entity': 'input_boolean.always_enabled_helper',
+        'image': itmContainerArt,  
+        'show_state': false,  
+        'show_name': true,  
+        'name': itmItemName,  
+        'tap_action': {
+          'action': 'fire-dom-event',
+          'browser_mod': {
+            'browser_id': 'THIS',
+            'service': 'soundtouchplus.play_contentitem', 
+            'data': { 
+              'entity_id': itmMediaPlayerEntityId,
+              'name': itmItemName,
+              'source': itmSource,
+              'source_account': itmSourceAccount,
+              'item_type': itmItemType,
+              'location': itmLocation,
+              'container_art': itmContainerArt,
+              'is_presetable': true
+                    }
+                  } 
+                },
+        'hold_action': {
+          'action': 'fire-dom-event',
+          'browser_mod': {
+            'browser_id': 'THIS',
+            'service': 'soundtouchplus.remote_keypress', 
+            'data': { 
+              'entity_id': itmMediaPlayerEntityId,
+              'key_id': 'PRESET_' + itmId,
+              'key_state': 'press'
+                    }
+                  } 
+                }
+              }
+            }},
+            {%- else -%}
+            {{
+              {
+        'type': 'picture-entity',  
+        'entity': 'input_boolean.always_enabled_helper',
+        'image': '/local/images/soundtouchplus_no_image.png',  
+        'show_state': false,  
+        'show_name': true,  
+        'name': itmItemName,  
+        'tap_action': {
+          'action': 'fire-dom-event',
+          'browser_mod': {
+            'browser_id': 'THIS',
+            'service': 'soundtouchplus.remote_keypress', 
+            'data': { 
+              'entity_id': itmMediaPlayerEntityId,
+              'key_id': 'PRESET_' + itmId,
+              'key_state': 'press'
+                    }
+                  } 
+                }
+              }
+            }},
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
 ```
 #### SoundTouchPlus No Image File
 Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This is the image that is displayed for presets that do not have cover art assigned, as well as for empty presets.  
