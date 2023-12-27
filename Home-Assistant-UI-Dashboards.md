@@ -144,7 +144,7 @@ filter:
     {%- endif -%}
 ```
 #### SoundTouchPlus No Image File
-Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This is the image that is displayed for presets that do not have cover art assigned, as well as for empty presets.
+Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This is the image that is displayed for presets that do not have cover art assigned, as well as for empty presets.  
 ![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/4685df13-04f6-443c-a20e-f12cf20442da)
 
 
