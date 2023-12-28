@@ -33,7 +33,7 @@ You will need to make the following changes to the yaml:
 - change `media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
 
 ```
-# Bose Preset List Update Template Sensor.
+# SoundTouchPlus Preset List Update Template Sensor.
 # Triggered when the 'soundtouchplus_presets_lastupdated' state changes (or when HA starts).
 # IMPORTANT - Always set the sensor name and unique_id to match
   - trigger:
@@ -216,7 +216,7 @@ You will need to make the following changes to the yaml:
 - change `media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
 - change `YOUR_PANDORA_USERID` to your Pandora source account id; this is usually the email address that is used to login to Pandora.
 ```
-# Bose Music Service Pandora Station List Update Trigger.
+# SoundTouchPlus Music Service Pandora Station List Update Trigger.
 # Triggered every 4 hours (or when HA starts) to refresh Pandora Music Service station favorites.
 # IMPORTANT - Always set the sensor name and unique_id to match in the sensor step.
   - trigger:
@@ -358,7 +358,7 @@ You will need to make the following changes to the yaml:
 - change `media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
 
 ```
-# Bose Recent Station List Update Template Sensor.
+# SoundTouchPlus Recent Station List Update Template Sensor.
 # Triggered when the 'soundtouchplus_recents_lastupdated' state changes (or when HA starts).
 # IMPORTANT - Always set the sensor name and unique_id to match
   - trigger:
