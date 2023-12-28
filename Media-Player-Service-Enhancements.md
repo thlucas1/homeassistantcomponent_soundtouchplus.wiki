@@ -1,8 +1,65 @@
 The following enhancements were made to built-in services that are supported by the HA Media Player platform.
 
+## `join` / `unjoin` (Grouping / Zone)
+
+The integration supports the HA media player `GROUPING` feature, which allow you to easily create groups (or Zones as they are referred to in the SoundTouch world).  The HA media player `join` and `unjoin` services can be used to create a zone, add / remove members, remove a zone, etc.  
+
+For example:
+
+```
+# Create zone - bose_st10_1 is master, bose_st10_2,3,4 are members.
+service: media_player.join
+target:
+  entity_id:
+    - media_player.bose_st10_1
+  device_id: []
+  area_id: []
+data:
+  group_members:
+    - media_player.bose_st10_2
+    - media_player.bose_st10_3
+    - media_player.bose_st10_4
+```
+
+```
+# Remove members bose_st10_2,3 from the zone:
+service: media_player.unjoin
+data: {}
+target:
+  entity_id:
+    - media_player.bose_st10_3
+    - media_player.bose_st10_4
+```
+
+The HACS custom mini-media player also supports the join / unjoin calls for grouping as well; just make sure you specify `platform: media_player` instead of `platform: soundtouch` in the `speaker_group` settings, like so:
+```
+...
+    speaker_group:
+      platform: media_player
+      show_group_count: true
+      sync_volume: true
+      icon: mdi:speaker-multiple
+      entities:
+        - entity_id: media_player.bose_st10_1
+          name: Bose ST10-1
+        - entity_id: media_player.bose_st10_2
+          name: Bose ST10-2
+        - entity_id: media_player.bose_st10_3
+          name: Bose ST10-3
+        - entity_id: media_player.bose_st10_4
+          name: Bose ST10-4
+        - entity_id: media_player.bose_st300
+          name: Bose ST-300 SoundBar
+```
+
+
 ## `select_sound_mode`
 
-The `select_sound_mode` service call was extended to support SoundTouch-specific sound modes.  The following sound modes are available, depending upon the device:  
+The integration supports the HA media player `SELECT_SOUND_MODE` feature for SoundTouch devices that support the `/audiodspcontrols` service.  Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, then sound mode enhancements are not supported, and the `sound_mode_list` state will display a "not capable" status.  Please refer to the wiki [Audio DSP Controls](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SoundTouch-WebServices-API#audio-dsp-controls) guide for more information on the `/audiodspcontrols` service, and how to check what audio modes your SoundTouch device supports.
+
+If the device supports it, you can switch between various audio modes that the device supports.  For example, a SoundTouch 300 SoundBar will support `Normal` and `Dialog` audio modes but will not support `Direct` or `Night` audio modes.  
+
+The following values are possible when calling the HA media player `select_sound_mode` service:  
 - `AUDIO_MODE_DIALOG` or `Dialog`  
   Dialogue mode improves the clarity of dialogue and vocals in movies, TV programs and podcasts by adjusting the tonal balance of the system.
 - `AUDIO_MODE_DIRECT` or `Direct`  
@@ -14,9 +71,6 @@ The `select_sound_mode` service call was extended to support SoundTouch-specific
 - `AUDIO_MODE_UNSPECIFIED`  
   Audio Mode is not specified.
 
-Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, then sound mode enhancements are not supported, and the `sound_mode_list` state will display a "not capable" status.
-
-The sound_mode can be changed via the `media_player.select_sound_mode` service.  
 For example:  
   ```
   service: media_player.select_sound_mode
