@@ -26,7 +26,7 @@ The following are required in order to use this dashboard:
 - `configuration.yaml` trigger definitions (see below).
 - `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
 
-### YAML - configuration.yaml
+### configuration.yaml Changes
 The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the preset list changes on the device, and updates a template sensor attribute with the updated list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
 
 You will need to make the following changes to the yaml:
@@ -209,7 +209,7 @@ The following are required in order to use this dashboard:
 - `configuration.yaml` trigger definitions (see below).
 - `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
 
-### YAML - configuration.yaml
+### configuration.yaml Changes
 The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that fires every 2 hours to update a template sensor with the music service list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
 
 You will need to make the following changes to the yaml:
@@ -351,7 +351,7 @@ The following are required in order to use this dashboard:
 - `configuration.yaml` trigger definitions (see below).
 - `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
 
-### YAML - configuration.yaml
+### configuration.yaml Changes
 The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the recent list changes on the device, and updates a template sensor with the updated list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
 
 You will need to make the following changes to the yaml:
