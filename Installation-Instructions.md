@@ -1,3 +1,6 @@
+The easiest way to install the integration is via the Home Assistant Community Store, or HACS as it's commonly known as.  Check out the [HACS Install Documentation](https://hacs.xyz/docs/setup/download/) form more information on how to install HACS in your Home Assistant environment.
+
+
 ## HACS Installation Instructions
 
 - go to HACS main menu.
@@ -7,6 +10,7 @@
 - you can then click on the SoundTouchPlus repository entry (you may need to filter your list first to find the new entry).
 - click on `download` to start the download. It will install the soundtouchplus integration to your config/custom_components directory.
 - restart HA to start using the component.
+
 
 ## Manual Installation
 
