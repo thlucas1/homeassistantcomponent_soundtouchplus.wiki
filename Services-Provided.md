@@ -118,8 +118,8 @@ data:
 presets:
   preset:
     - "@id": "1"
+      "@SourceTitle": Tunein
       ContentItem:
-        "@SourceTitle": Tunein
         "@source": TUNEIN
         "@type": stationurl
         "@location": /v1/playback/station/s33828
@@ -131,8 +131,6 @@ presets:
       ContentItem:
         itemName: empty preset
     - "@id": "3"
-      ContentItem:
-        "@source": TUNEIN
     ...      
 ```
 
