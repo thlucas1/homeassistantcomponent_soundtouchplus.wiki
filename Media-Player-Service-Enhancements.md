@@ -55,6 +55,30 @@ The HACS custom mini-media player also supports the join / unjoin calls for grou
 ```
 
 
+## `media_seek` (Seek Support)
+
+The integration supports the HA media player `SEEK` feature, which allows you to change the position of the currently playing media as it is playing.  Note that not all sources or media support seek functions.  
+
+The following HA media player attributes are updated to support seek functions:
+
+- `media_duration` - current duration (total time) of the playing media, in seconds.
+- `media_position` - current position in the playing media, in seconds.
+- `media_position_updated_at` - utc datetime of when the position was last updated.
+
+For example:
+
+```
+# Start playing media from 100 seconds going forward.
+service: media_player.media_seek
+target:
+  entity_id: media_player.bose_st10_1
+data:
+  seek_position: 100
+```
+
+The HACS custom mini-media player also supports `media_seek` functions; just make sure you specify the `runtime: false` option under the `hide:` options.  This will show a progress bar with current position, duration, and time remaining values, like so:
+
+
 ## `select_sound_mode`
 
 The integration supports the HA media player `SELECT_SOUND_MODE` feature for SoundTouch devices that support the `/audiodspcontrols` service.  Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, then sound mode enhancements are not supported, and the `sound_mode_list` state will display a "not capable" status.  Please refer to the wiki [Audio DSP Controls](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SoundTouch-WebServices-API#audio-dsp-controls) guide for more information on the `/audiodspcontrols` service, and how to check what audio modes your SoundTouch device supports.
