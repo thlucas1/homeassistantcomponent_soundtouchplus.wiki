@@ -502,7 +502,7 @@ data:
 ```
 
 
-# Zone Toggle Member
+# Zone Member Toggle
 Toggles the given zone member to or from the master device's zone.  A new zone will be created automatically if needed.
 
 #### Parameters
