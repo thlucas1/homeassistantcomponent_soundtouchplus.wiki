@@ -50,6 +50,7 @@ data:
 items:
   "@totalItems": "18"
   "@itemCount": "18"
+  "@SourceTitle": Pandora (youruseridvalue)
   item:
     - name: Shuffle
       type: station
@@ -118,6 +119,7 @@ presets:
   preset:
     - "@id": "1"
       ContentItem:
+        "@SourceTitle": Tunein
         "@source": TUNEIN
         "@type": stationurl
         "@location": /v1/playback/station/s33828
@@ -159,6 +161,7 @@ recents:
   recent:
     - "@id": "2482521126"
       "@createdOn": "1700942079"
+      "@SourceTitle": Tunein
       ContentItem:
         "@source": TUNEIN
         "@type": stationurl
@@ -169,6 +172,7 @@ recents:
           http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000
     - "@id": "2482862902"
       "@createdOn": "1700941687"
+      "@SourceTitle": Tunein
       ContentItem:
         "@source": TUNEIN
         "@type": stationurl
