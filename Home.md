@@ -1,6 +1,7 @@
 Welcome to the SoundTouchPlus custom component integration for Home Assistant wiki.
 
 Here are a few helpful links to get you started:
+* [Installation Instructions](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Installation-Instructions)
 * [Services Provided by the Integration](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided)
 * [Media Player Service Enhancements](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Media-Player-Service-Enhancements)
 * [Device Configuration Options](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Device-Configuration-Options)
