@@ -65,7 +65,9 @@ The following HA media player attributes are updated to support seek functions:
 - `media_position` - current position in the playing media, in seconds.
 - `media_position_updated_at` - utc datetime of when the position was last updated.
 
-For example:
+Note that the current media position value will only be updated every 30 seconds for devices that are members of a zone, while the master zone will update the position value every second.  This is driven by the SoundTouch device, and cannot be corrected by the integration nor the underlying API.  This causes progress bars for zone members to be off in the HA UI since they can be up to 30 seconds different than the master zone.
+
+YAML example:
 
 ```
 # Start playing media from 100 seconds going forward.
