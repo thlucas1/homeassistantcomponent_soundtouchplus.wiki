@@ -78,6 +78,8 @@ data:
 
 The HACS custom mini-media player also supports `media_seek` functions; just make sure you specify the `runtime: false` option under the `hide:` options.  This will show a progress bar with current position, duration, and time remaining values, like so:
 
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/0f1402ac-8ad2-40c9-b212-8af313e62e02)
+
 
 ## `select_sound_mode`
 
