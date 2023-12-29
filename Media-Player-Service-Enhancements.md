@@ -4,6 +4,8 @@ The following enhancements were made to built-in services that are supported by 
 
 The integration supports the HA media player `GROUPING` feature, which allow you to easily create groups (or Zones as they are referred to in the SoundTouch world).  The HA media player `join` and `unjoin` services can be used to create a zone, add / remove members, remove a zone, etc.  
 
+The `join` service will create a new zone if one does not already exist.
+
 For example:
 
 ```
