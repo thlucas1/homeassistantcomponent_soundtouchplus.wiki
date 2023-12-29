@@ -500,3 +500,22 @@ service: soundtouchplus.snapshot_store
 data:
   entity_id: media_player.soundtouch_livingroom
 ```
+
+
+# Zone Toggle Member
+Toggles the given zone member to or from the master device's zone.  A new zone will be created automatically if needed.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id_master - Entity ID of the SoundTouch device master zone.
+- entity_id_member - Entity ID of the SoundTouch device that will be toggled to or from the master zone.
+
+#### Example YAML
+```
+service: soundtouchplus.zone_toggle_member
+data:
+  entity_id_master: media_player.bose_st10_1
+  entity_id_member: media_player.bose_st10_2
+```
+
+

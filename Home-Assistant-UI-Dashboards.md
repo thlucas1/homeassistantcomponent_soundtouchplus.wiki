@@ -288,7 +288,6 @@ cards:
             {%- set itmItemName = item['ContentItem']['itemName'] | default('') -%}
             {%- set itmSource = item['ContentItem']['@source'] | default('') -%}
             {%- set itmSourceAccount = item['ContentItem']['@sourceAccount'] | default('') -%}
-            {%- set itmItemType = 'stationurl' -%}
             {%- set itmLocation = item['ContentItem']['@location'] | default('') -%}
             {%- set itmIsPresetable = item['ContentItem']['@isPresetable'] | default('') -%}
             {{
@@ -309,7 +308,6 @@ cards:
               'name': itmItemName,
               'source': itmSource,
               'source_account': itmSourceAccount,
-              'item_type': itmItemType,
               'location': itmLocation,
               'container_art': itmContainerArt,
               'is_presetable': itmIsPresetable
