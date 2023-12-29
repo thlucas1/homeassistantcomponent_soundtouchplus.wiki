@@ -28,4 +28,4 @@ Both installation types are covered below.
 
 ## Configuration 
 
-All configuration of the integration is done in the UI.
+All configuration of the integration is done in the UI.  Check out the [Device Configuration Options](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Device-Configuration-Options) wiki page for more details.
