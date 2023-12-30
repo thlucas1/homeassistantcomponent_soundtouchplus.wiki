@@ -1,4 +1,12 @@
-The following enhancements were made to built-in services that are supported by the HA Media Player platform.
+The following enhancements were made to built-in services that are supported by the HA Media Player platform.  
+
+As a quick summary, the following options are NOT present in the original `soundtouch` component and will be new functionality for SoundTouch device users:
+- [Grouping / Zone Support](#join--unjoin-zone-support)
+- [Repeat Modes](#repeat_set-repeat-mode)
+- [Seek Position Play](#media_seek-seek-support)
+- [Shuffle Modes](#shuffle_set-shuffle-mode)
+- [Sound Modes](#select_sound_mode)
+
 
 ## `join` / `unjoin` (Zone Support)
 
