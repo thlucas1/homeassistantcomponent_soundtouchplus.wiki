@@ -83,6 +83,40 @@ The HACS custom mini-media player also supports `media_seek` functions; just mak
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/0f1402ac-8ad2-40c9-b212-8af313e62e02)
 
 
+## `repeat_set` (Repeat Mode)
+
+The integration supports the HA media player `REPEAT_SET` feature, which allow you to repeat media content that is currently playing.  
+
+Note that not all sources or media support repeat functions.  
+
+For example:
+
+```
+# Repeat one track.
+service: media_player.repeat_set
+data:
+  repeat: one
+target:
+  entity_id: media_player.bose_st10_1
+```
+```
+# Repeat all tracks.
+service: media_player.repeat_set
+data:
+  repeat: all
+target:
+  entity_id: media_player.bose_st10_1
+```
+```
+# Disable repeat mode.
+service: media_player.repeat_set
+data:
+  repeat: "off"
+target:
+  entity_id: media_player.bose_st10_1
+```
+
+
 ## `select_sound_mode`
 
 The integration supports the HA media player `SELECT_SOUND_MODE` feature for SoundTouch devices that support the `/audiodspcontrols` service.  Note that not all SoundTouch devices support the `/audiodspcontrols` service.  If not supported, then sound mode enhancements are not supported, and the `sound_mode_list` state will display a "not capable" status.  Please refer to the wiki [Audio DSP Controls](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SoundTouch-WebServices-API#audio-dsp-controls) guide for more information on the `/audiodspcontrols` service, and how to check what audio modes your SoundTouch device supports.
@@ -207,6 +241,32 @@ Your service call would look like this:
     target:
       entity_id: media_player.soundtouch_300
     ```
+
+
+## `shuffle_set` (Shuffle Mode)
+
+The integration supports the HA media player `SHUFFLE_SET` feature, which allow you to shuffle tracks in a playlist for random play order.  
+
+Note that not all sources or media support shuffle functions.  
+
+For example:
+
+```
+# enable shuffle mode (on).
+service: media_player.shuffle_set
+data:
+  shuffle: true
+target:
+  entity_id: media_player.bose_st10_1
+```
+```
+# disable shuffle mode (off).
+service: media_player.shuffle_set
+data:
+  shuffle: false
+target:
+  entity_id: media_player.bose_st10_1
+```
 
 
 ## `sound_mode_list`
