@@ -197,7 +197,7 @@ All parameters are required unless otherwise noted.
 - container_art - A direct link to the container art (if present).
 - is_presetable - true if this item can be saved as a Preset; otherwise, false.
 
-#### Example YAML
+#### Example YAML - TuneIn
 ```
 # play tunein radio station content.
 service: soundtouchplus.play_contentitem
@@ -210,6 +210,7 @@ data:
   container_art: http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
   is_presetable: false
 ```
+#### Example YAML - Local Music
 ```
 # play dlna local music content.
 service: soundtouchplus.play_contentitem
@@ -223,6 +224,7 @@ data:
   container_art: http://192.168.1.1:8085/v1/albums/983/image?_=1&amp;w=62
   is_presetable: true
 ```
+#### Example YAML - Pandora
 ```
 # play Pandora music service content.
 service: soundtouchplus.play_contentitem
@@ -235,6 +237,7 @@ data:
   container_art: https://content-images.p-cdn.com/images/8b/a1/c6/4f/b1984bf7881e1e207790968b/_500W_500H.jpg
   is_presetable: true
 ```
+#### Example YAML - Spotify
 Note that a Premium-level membership is required in order to play Spotify content.  
 
 I prefer playing Spotify content using the `uri` item type, as the location values appear to match what you see in the Spotify.com web-site url when playing content.  For example, take a link from spotify.com such as https://open.spotify.com/album/6vc9OTcyd3hyzabCmsdnwE - the uri value to play the same content would be `spotify:album:6vc9OTcyd3hyzabCmsdnwE`.  It seems to apply for all of the different content types (e.g. album, artist, track, playlist, episode, show, etc).
