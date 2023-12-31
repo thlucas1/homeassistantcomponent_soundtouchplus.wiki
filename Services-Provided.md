@@ -210,7 +210,7 @@ data:
   container_art: http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
   is_presetable: false
 ```
-#### Example YAML - Local Music
+#### Example YAML - DLNA
 ```
 # play dlna local music content.
 service: soundtouchplus.play_contentitem
