@@ -235,6 +235,102 @@ data:
   container_art: https://content-images.p-cdn.com/images/8b/a1/c6/4f/b1984bf7881e1e207790968b/_500W_500H.jpg
   is_presetable: true
 ```
+Note that a Premium-level membership is required in order to play Spotify content.  
+
+I prefer playing Spotify content using the `uri` item type, as the location values appear to match what you see in the Spotify.com web-site url when playing content.  For example, take a link from spotify.com such as https://open.spotify.com/album/6vc9OTcyd3hyzabCmsdnwE - the uri value to play the same content would be `spotify:album:6vc9OTcyd3hyzabCmsdnwE`.  It seems to apply for all of the different content types (e.g. album, artist, track, playlist, episode, show, etc).
+
+With that said, you can also play Spotify content using the `tracklisturl` item type, and specifying the container url (e.g. "/playback/container/c3BvdGlmeTphcnRpc3Q6NkFQbThFanhPSFNZTTVCNGkzdlQzcQ==") in the location value.  The `tracklisturl` item type is what shows in the [\nowPlaying](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SoundTouch-WebServices-API#now-playing-status) service status under the `ContentItem` parameters.
+```
+# play Spotify music service content - artist.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.bose_st10_1
+  name: MercyMe
+  source: SPOTIFY
+  source_account: yourSpotifyUserId
+  location: 'spotify:artist:6APm8EjxOHSYM5B4i3vT3q'
+  item_type: uri
+  container_art: https://i.scdn.co/image/ab67616d0000b27316c019c87a927829804caf0b
+  is_presetable: true
+```
+```
+# play Spotify music service content - artist (by tracklisturl type).
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.bose_st10_1
+  name: MercyMe
+  source: SPOTIFY
+  source_account: yourSpotifyUserId
+  location: '/playback/container/c3BvdGlmeTphcnRpc3Q6NkFQbThFanhPSFNZTTVCNGkzdlQzcQ=='
+  item_type: tracklisturl
+  container_art: https://i.scdn.co/image/ab67616d0000b27316c019c87a927829804caf0b
+  is_presetable: true
+```
+```
+# play Spotify music service content - album.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.bose_st10_1
+  name: Welcome to the New
+  source: SPOTIFY
+  source_account: yourSpotifyUserId
+  location: 'spotify:album:6vc9OTcyd3hyzabCmsdnwE'
+  item_type: uri
+  container_art: https://i.scdn.co/image/ab67616d0000b27316c019c87a927829804caf0b
+  is_presetable: true
+```
+```
+# play Spotify music service content - track.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.bose_st10_1
+  name: Flawless
+  source: SPOTIFY
+  source_account: yourSpotifyUserId
+  location: 'spotify:track:1kWUud3vY5ij5r62zxpTRy'
+  item_type: uri
+  container_art: https://i.scdn.co/image/ab67616d0000b2734e3dd900c3352f0ad34fbdd7
+  is_presetable: true
+```
+```
+# play Spotify music service content - playlist.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.bose_st10_1
+  name: Worship Playlist
+  source: SPOTIFY
+  source_account: yourSpotifyUserId
+  location: 'spotify:playlist:5v5ETK9WFXAnGQ3MRubKuE'
+  item_type: uri
+  container_art: https://i.scdn.co/image/ab67706c0000da84820d2514932c9e2ea40f6473
+  is_presetable: true
+```
+```
+# play Spotify music service content - episode.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.bose_st10_1
+  name: We Can Do Hard Things
+  source: SPOTIFY
+  source_account: yourSpotifyUserId
+  location: 'spotify:episode:3tWDribcG7X5Q6KBx8xupp'
+  item_type: uri
+  container_art: https://i.scdn.co/image/ab6765630000ba8a31936fcc7887c8a10ba9af9d
+  is_presetable: true
+```
+```
+# play Spotify music service content - podcast, audiobook.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.bose_st10_1
+  name: K-Love On The Mic
+  source: SPOTIFY
+  source_account: yourSpotifyUserId
+  location: 'spotify:show:39EidgdUzHLZ1Wab01NiGk'
+  item_type: uri
+  container_art: https://i.scdn.co/image/206f1a5d5e27e9516a5c0cdb06ee3ae079a78ac9
+  is_presetable: true
+```
 
 
 # Play Handoff
