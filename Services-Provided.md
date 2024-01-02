@@ -197,19 +197,6 @@ All parameters are required unless otherwise noted.
 - container_art - A direct link to the container art (if present).
 - is_presetable - true if this item can be saved as a Preset; otherwise, false.
 
-#### Example YAML - TuneIn
-```
-# play tunein radio station content.
-service: soundtouchplus.play_contentitem
-data:
-  entity_id: media_player.soundtouch_10
-  name: K-LOVE Radio
-  source: TUNEIN
-  item_type: stationurl
-  location: '/v1/playback/station/s33828'
-  container_art: http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
-  is_presetable: false
-```
 #### Example YAML - DLNA
 ```
 # play dlna local music content.
@@ -222,6 +209,19 @@ data:
   item_type: album
   location: 'album:983'
   container_art: http://192.168.1.1:8085/v1/albums/983/image?_=1&amp;w=62
+  is_presetable: true
+```
+#### Example YAML - NAS
+```
+# play music library on NAS content.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.soundtouch_10
+  name: Welcome to the New
+  source: STORED_MUSIC
+  source_account: 'd09708a1-5953-44bc-a413-123456789012/0'
+  location: '7_11412345'
+  container_art: http://192.168.1.1:10243/WMPNSSv4/2050238549/0_N18xMTRlOGRlOS00MDE5.jpg?albumArt=true
   is_presetable: true
 ```
 #### Example YAML - Pandora
@@ -333,6 +333,19 @@ data:
   item_type: uri
   container_art: https://i.scdn.co/image/206f1a5d5e27e9516a5c0cdb06ee3ae079a78ac9
   is_presetable: true
+```
+#### Example YAML - TuneIn
+```
+# play tunein radio station content.
+service: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.soundtouch_10
+  name: K-LOVE Radio
+  source: TUNEIN
+  item_type: stationurl
+  location: '/v1/playback/station/s33828'
+  container_art: http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
+  is_presetable: false
 ```
 
 
