@@ -1,25 +1,66 @@
-The following are notes on specific models of SoundTouch devices that I put together.  They try to document the various capabilities and limitations of each of the SoundTouch device models that I have tested with and fielded questions for.
-- SoundTouch 10
+The following are notes on specific models of SoundTouch devices that I put together.  They try to document the various capabilities and limitations of each of the SoundTouch device models that I have tested with and fielded questions for.  
+
+This information will grow over time.  Please send me a message if you have information on SoundTouch models not listed below, or if something is listed incorrectly.
+
+- [SoundTouch 10](#soundtouch-10)
+- [SoundTouch 20](#soundtouch-20)
+- [SoundTouch 30](#soundtouch-30)
+- [SoundTouch 300](#soundtouch-300)
+- [SoundTouch 520](#soundtouch-520)
 
 ## SoundTouch 10
-TODO
+The SoundTouch 10 supports most features of the integration.  I have 4 of these devices in my home, and regularly use them for testing the integration.
+
+### Links (ST-10)
+- [Owners Guide](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/soundtouch_10_wireless_music_system/pdf/785169_og_soundtouch-10-wireless-system_en.pdf)
+- [How To's](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/soundtouch_10/guides.html)
+- [Repair](https://www.bose.co.uk/en_gb/support/self_service/service_and_repair_request.html)
+- [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/soundtouch_10/troubleshooting.html)
 
 
 ## SoundTouch 20
 TODO
 
 
-## SoundTouch 300
+## SoundTouch 30
 TODO
 
 
+## SoundTouch 300
+The SoundTouch 300 supports most features of the integration.  I have 1 of these devices in my home, and regularly use it for testing the integration.
+
+### Links (ST-300)
+- [Owners Guide](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/st_300_product_page/pdf/788924_qsg_soundtouch-300-soundbar_ml_eu.pdf)
+- [Downloads](https://www.bose.co.uk/en_gb/support/products/bose_home_theater_support/bose_soundbar_and_1_speaker_home_theater_support/bose-soundtouch-300-soundbar/manuals_downloads.html)
+- [How To's](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/soundtouch_300_pkg/guides.html)
+- [Repair](https://www.bose.co.uk/en_gb/support/self_service/service_and_repair_request.html)
+- [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/soundtouch_300_pkg/troubleshooting.html)
+
+
 ## SoundTouch 520
-The SoundTouch 520 5.1 Home Cinema System utilizes the SoundTouch Wireless Adapter to provide limited functionality.  Per the manual ... "Once you have set up SoundTouch, you can use the remote to control a subset of features on your system".
+The SoundTouch 520 5.1 Home Cinema System utilizes the SoundTouch Wireless Adapter to provide limited functionality.  Per the manual (see [links](#links-st-520)) ... "Once you have set up SoundTouch, you can use the remote to control a subset of features on your system".
+
+What I have found (thus far) is that the SoundTouch Wireless Adapter box simply adds SoundTouch sources (e.g. BLUETOOTH, AUX, Pandora, Spotify, TuneIn, etc) that get fed into the main 520 console via a dedicated SoundTouch input, and cannot control the other console inputs (e.g. HDMI 1-5, AUX, etc) themselves.  
+
+For example, you cannot switch to the console's HDMI 1 input via the soundtouchplus integration nor services calls (e.g. `media_player.select_source`).  You can switch to the `LOCAL` source (e.g. the dedicated SoundTouch input) like so:
+```
+# select dedicated SoundTouch source.
+service: media_player.select_source
+data:
+  source: LOCAL
+target:
+  entity_id: media_player.bose_st10_1
+```
 
 ### Capabilities
 - Personalize and play Presets using numbers 1-6 on the numeric keypad.
 - Control playback (play, pause, stop, skip to the next track, etc.).
 
 ### Limitations
-- Power on / off cannot be controlled by the integration.
-- Volume Level up / down / mute cannot be controlled by the integration.
+- Other 520 input sources cannot be selected via the integration nor HA services (e.g. `media_player.select_source`).
+
+### Links (ST-520)
+- [Owners Guide](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/soundtouch_series_ii_wireless_adapter/pdf/og_st_adapter_ii_ST120-130-220-520_ENG_DAN_GER_DUT_SPA_FIN_FRE_ITA_HUN_POL_POR_SWE_THAI_KOR_CHI_JAP_ARA.pdf)
+- [Downloads](https://www.bose.co.uk/en_gb/support/products/bose_home_theater_support/bose_5_speaker_home_theater_support/soundtouch-520-home-theater-system/manuals_downloads.html)
+- [How To's](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/soundtouch_520/guides.html)
+- [Repair](https://www.bose.co.uk/en_gb/support/self_service/service_and_repair_request.html)- [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/soundtouch_520/troubleshooting.html)
