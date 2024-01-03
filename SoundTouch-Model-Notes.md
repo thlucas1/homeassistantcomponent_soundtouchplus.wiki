@@ -1,4 +1,5 @@
 The following are notes on specific models of SoundTouch devices that I put together.  They try to document the various capabilities and limitations of each of the SoundTouch device models that I have tested with and fielded questions for.
+- SoundTouch 10
 
 ## SoundTouch 10
 TODO
