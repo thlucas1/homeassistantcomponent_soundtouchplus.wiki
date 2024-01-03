@@ -63,4 +63,5 @@ target:
 - [Owners Guide](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/soundtouch_series_ii_wireless_adapter/pdf/og_st_adapter_ii_ST120-130-220-520_ENG_DAN_GER_DUT_SPA_FIN_FRE_ITA_HUN_POL_POR_SWE_THAI_KOR_CHI_JAP_ARA.pdf)
 - [Downloads](https://www.bose.co.uk/en_gb/support/products/bose_home_theater_support/bose_5_speaker_home_theater_support/soundtouch-520-home-theater-system/manuals_downloads.html)
 - [How To's](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/soundtouch_520/guides.html)
-- [Repair](https://www.bose.co.uk/en_gb/support/self_service/service_and_repair_request.html)- [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/soundtouch_520/troubleshooting.html)
+- [Repair](https://www.bose.co.uk/en_gb/support/self_service/service_and_repair_request.html)
+- [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/soundtouch_520/troubleshooting.html)
