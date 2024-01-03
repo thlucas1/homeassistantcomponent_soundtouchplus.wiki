@@ -6,6 +6,7 @@ Here are a few helpful links to get you started:
 * [Media Player Service Enhancements](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Media-Player-Service-Enhancements)
 * [Device Configuration Options](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Device-Configuration-Options)
 * [Home Assistant UI Dashboards](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Home-Assistant-UI-Dashboards)
+* [SoundTouch Model Notes)](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SoundTouch-Model-Notes)
 * [SoundTouch WebServices API Reference (my notes)](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SoundTouch-WebServices-API)
 * [Advanced Logging using SmartInspect](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SmartInspect-Logging-Configuration)
 
