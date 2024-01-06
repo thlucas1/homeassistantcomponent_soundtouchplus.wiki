@@ -40,7 +40,7 @@ The SoundTouch 300 supports most features of the integration.  I have 1 of these
 ## SoundTouch 520
 The SoundTouch 520 5.1 Home Cinema System utilizes the SoundTouch Wireless Adapter to provide limited functionality.  Per the manual (see [links](#links-st-520)) ... "Once you have set up SoundTouch, you can use the remote to control a subset of features on your system".
 
-What I have found (thus far) is that the SoundTouch Wireless Adapter box simply adds SoundTouch sources (e.g. BLUETOOTH, AUX, Pandora, Spotify, TuneIn, etc) that get fed into the main 520 console via a dedicated SoundTouch input, and cannot control the other console inputs (e.g. HDMI 1-5, AUX, etc) themselves.  
+What I have found (thus far) is that the SoundTouch Wireless Adapter box simply adds SoundTouch sources (e.g. BLUETOOTH, Pandora, Spotify, TuneIn, etc) that get fed into the main 520 console via a dedicated SoundTouch input, and cannot control the other console inputs (e.g. AUX, HDMI 1-5, etc) themselves.  
 
 For example, you cannot switch to the console's HDMI 1 input via the soundtouchplus integration nor services calls (e.g. `media_player.select_source`).  You can switch to the `LOCAL` source (e.g. the dedicated SoundTouch input) like so:
 ```
