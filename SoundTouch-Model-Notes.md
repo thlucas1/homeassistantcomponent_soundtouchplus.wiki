@@ -53,11 +53,15 @@ target:
 ```
 
 ### Capabilities
-- Personalize and play Presets using numbers 1-6 on the numeric keypad.
-- Control playback (play, pause, stop, skip to the next track, etc.).
+All of the following have been verified with service calls via the HA `Developer Tools \ Services` tab by 520 owners (thank you [Bingo2023](https://github.com/Bingo2023)).
+- control power on \ off via `media_player.turn_on\turn_off` services.
+- control volume up \ down \ mute via `media_player.volume_up\down\mute` services.
+- control source switch to inputs on the Wireless Adapter via `media_player.select_source` service (e.g. BLUETOOTH, AIRPLAY, etc).
+- play Presets via the `soundtouchplus.remote_keypress` service.
+- Control playback via the `media_player.media_play` services (play, pause, stop, skip to the next track, etc).
 
 ### Limitations
-- Other 520 input sources cannot be selected via the integration nor HA services (e.g. `media_player.select_source`).
+- Cannot switch to sources on the 520 main console via `media_player.select_source` service (e.g. AUX, HDMI1-5, etc).
 
 ### Links (ST-520)
 - [Owners Guide](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/soundtouch_series_ii_wireless_adapter/pdf/og_st_adapter_ii_ST120-130-220-520_ENG_DAN_GER_DUT_SPA_FIN_FRE_ITA_HUN_POL_POR_SWE_THAI_KOR_CHI_JAP_ARA.pdf)
