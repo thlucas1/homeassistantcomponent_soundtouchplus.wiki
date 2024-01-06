@@ -49,7 +49,7 @@ service: media_player.select_source
 data:
   source: LOCAL
 target:
-  entity_id: media_player.bose_st10_1
+  entity_id: media_player.soundtouch_520_1
 ```
 
 ### Capabilities
