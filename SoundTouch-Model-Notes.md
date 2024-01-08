@@ -37,6 +37,40 @@ The SoundTouch 300 supports most features of the integration.  I have 1 of these
 - [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/soundtouch_300_pkg/troubleshooting.html)
 
 
+## SoundTouch 120
+The CineMate 120 Home Theater System utilizes the SoundTouch Wireless Adapter to provide limited functionality.  Per the manual (see [links](#links-st-120)) ... "Once you have set up SoundTouch, you can use the remote to control a subset of features on your system".
+
+What I have found (thus far) is that the SoundTouch Wireless Adapter box simply adds SoundTouch sources (e.g. BLUETOOTH, Pandora, Spotify, TuneIn, etc) that get fed into the main 120 console via a dedicated SoundTouch input, and cannot control the other console inputs (e.g. AUX, HDMI 1-5, etc) themselves.  
+
+For example, you cannot switch to the console's HDMI 1 input via the soundtouchplus integration nor services calls (e.g. `media_player.select_source`).  You can switch to the `LOCAL` source (e.g. the dedicated SoundTouch input) like so:
+```
+# select dedicated SoundTouch source.
+service: media_player.select_source
+data:
+  source: LOCAL
+target:
+  entity_id: media_player.soundtouch_120_1
+```
+
+### Capabilities
+None of the following have been verified, but I suspect they behave the same as the ST-520 device since they both use the SoundTouch Wireless Adapter.
+- control power on \ off via `media_player.turn_on\turn_off` services.
+- control volume up \ down \ mute via `media_player.volume_up\down\mute` services.
+- control playback via the `media_player.media_play\pause\stop\next\etc` services (play, pause, stop, skip to the next track, etc).
+- play Presets via the `soundtouchplus.remote_keypress` service.
+- control source switch to inputs on the Wireless Adapter via `media_player.select_source` service (e.g. BLUETOOTH, AIRPLAY, etc).
+
+### Limitations
+- cannot switch to sources on the 120 main console via `media_player.select_source` service (e.g. AUX, HDMI1-5, etc).
+
+### Links (ST-120)
+- [Owners Guide](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/cinemate_120_home_theater_system/pdf/cinemate_120_PDF_ownersguide_MULTI.pdf)
+- [Downloads](https://www.bose.co.uk/en_gb/support/products/bose_home_theater_support/bose_soundbar_and_1_speaker_home_theater_support/cinemate-120-home-theater-system/manuals_downloads.html)
+- [How To's](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/cinemate_120/guides.html)
+- [Repair](https://www.bose.co.uk/en_gb/support/self_service/service_and_repair_request.html)
+- [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/cinemate_120/troubleshooting.html)
+
+
 ## SoundTouch 520
 The SoundTouch 520 5.1 Home Cinema System utilizes the SoundTouch Wireless Adapter to provide limited functionality.  Per the manual (see [links](#links-st-520)) ... "Once you have set up SoundTouch, you can use the remote to control a subset of features on your system".
 
