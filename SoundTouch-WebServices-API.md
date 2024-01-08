@@ -2513,6 +2513,171 @@ _Figure 1c - Service Websocket Update Event_
 ```
 
 
+# Select (PRODUCT TV)
+
+The `/select` service selects new media content to play on the device.  
+
+The `PRODUCT` source is only available with the ST-300 device, as far as I know.  This will not work for an ST-520 device.  Issue a call to the [/sources](#sources-list) service to see what sources are defined for your device.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.130:8090/select
+```
+_Figure 1a - Service Request, POST Body_
+```
+<!-- 
+Switch ST-300 Source to TV input.
+-->
+<ContentItem source="PRODUCT" sourceAccount="TV" isPresetable="true" />
+```
+_Figure 1b - Service Response, ST-300 Soundbar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+
+
+# Select (PRODUCT HDMI1)
+
+The `/select` service selects new media content to play on the device.  
+
+The `PRODUCT` source is only available with the ST-300 device, as far as I know.  This will not work for an ST-520 device.  Issue a call to the [/sources](#sources-list) service to see what sources are defined for your device.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.130:8090/select
+```
+_Figure 1a - Service Request, POST Body_
+```
+<!-- 
+Switch ST-300 Source to TV input.
+-->
+<ContentItem source="PRODUCT" sourceAccount="HDMI_1" isPresetable="true" />
+```
+_Figure 1b - Service Response, ST-300 Soundbar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+
+
+# Select (SPOTIFY)
+
+The `/select` service selects new media content to play on the device.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
+
+The following illustrate how to play various Spotify media types (artist, album, playlist, etc).
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/select
+```
+_Figure 1a - Service Request, POST Body, Spotify Artist_
+```
+<!-- 
+Play Content by uri: Artist
+Must have signed up for a PREMIUM account at Spotify.com 
+-->
+<ContentItem source="SPOTIFY" type="uri" location="spotify:artist:6APm8EjxOHSYM5B4i3vT3q" sourceAccount="yourspotifysourceaccount" isPresetable="true">
+  <itemName>MercyMe</itemName>
+  <containerArt>https://i.scdn.co/image/ab67616d0000b27316c019c87a927829804caf0b</containerArt>
+</ContentItem>
+```
+_Figure 1b - Service Request, POST Body, Spotify Album_
+```
+<!-- 
+Play Content by uri: Album
+Must have signed up for a PREMIUM account at Spotify.com 
+-->
+<ContentItem source="SPOTIFY" type="uri" location="spotify:album:6vc9OTcyd3hyzabCmsdnwE" sourceAccount="yourspotifysourceaccount" isPresetable="true">
+  <itemName>Welcome to the New</itemName>
+  <containerArt>https://i.scdn.co/image/ab67616d0000b27316c019c87a927829804caf0b</containerArt>
+</ContentItem>
+```
+_Figure 1c - Service Request, POST Body, Spotify Track_
+```
+<!-- 
+Play Content by uri: Track
+Must have signed up for a PREMIUM account at Spotify.com 
+-->
+<ContentItem source="SPOTIFY" type="uri" location="spotify:track:1kWUud3vY5ij5r62zxpTRy" sourceAccount="yourspotifysourceaccount" isPresetable="true">
+  <itemName>Flawless</itemName>
+  <containerArt>https://i.scdn.co/image/ab67616d0000b2734e3dd900c3352f0ad34fbdd7</containerArt>
+</ContentItem>
+```
+_Figure 1d - Service Request, POST Body, Spotify Playlist_
+```
+<!-- 
+Play Content by uri: Playlist
+Must have signed up for a PREMIUM account at Spotify.com 
+-->
+<ContentItem source="SPOTIFY" type="uri" location="spotify:playlist:5v5ETK9WFXAnGQ3MRubKuE" sourceAccount="yourspotifysourceaccount" isPresetable="true">
+  <itemName>Worship Playlist</itemName>
+  <containerArt>https://i.scdn.co/image/ab67706c0000da84820d2514932c9e2ea40f6473</containerArt>
+</ContentItem>
+```
+_Figure 1e - Service Request, POST Body, Spotify Episode_
+```
+<!-- 
+Play Content by uri: Episode
+Must have signed up for a PREMIUM account at Spotify.com 
+-->
+<ContentItem source="SPOTIFY" type="uri" location="spotify:episode:3tWDribcG7X5Q6KBx8xupp" sourceAccount="yourspotifysourceaccount" isPresetable="true">
+  <itemName>We Can Do Hard Things</itemName>
+  <containerArt>https://i.scdn.co/image/ab6765630000ba8a31936fcc7887c8a10ba9af9d</containerArt>
+</ContentItem>
+```
+_Figure 1f - Service Request, POST Body, Spotify Podcast / AudioBook_
+```
+<!-- 
+Play Content by uri: Podcast / AudioBook
+Must have signed up for a PREMIUM account at Spotify.com 
+-->
+<ContentItem source="SPOTIFY" type="uri" location="spotify:show:39EidgdUzHLZ1Wab01NiGk" sourceAccount="yourspotifysourceaccount" isPresetable="true">
+  <itemName>K-Love On The Mic</itemName>
+  <containerArt>https://i.scdn.co/image/206f1a5d5e27e9516a5c0cdb06ee3ae079a78ac9</containerArt>
+</ContentItem>
+```
+_Figure 2a - Service Response, ST-10 Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+_Figure 2b - Service Websocket Update Event_
+```
+<updates deviceID="9070658C9D4A">
+  <nowPlayingUpdated>
+    <nowPlaying deviceID="9070658C9D4A" source="SPOTIFY" sourceAccount="yourspotifysourceaccount">
+      <ContentItem source="SPOTIFY" type="tracklisturl" location="/playback/container/c3BvdGlmeTpwbGF5bGlzdDo1djVFVEs5V0ZYQW5HUTNNUnViS3VF" sourceAccount="yourspotifysourceaccount" isPresetable="true">
+        <itemName>Worship Playlist</itemName>
+        <containerArt>https://i.scdn.co/image/ab67706c0000da84820d2514932c9e2ea40f6473</containerArt>
+      </ContentItem>
+      <track>Chain Breaker</track>
+      <artist>Zach Williams</artist>
+      <album>Chain Breaker (Deluxe Edition)</album>
+      <stationName />
+      <art artImageStatus="IMAGE_PRESENT">https://i.scdn.co/image/ab67616d0000b273ec3db5825471d1c0f8bc3619</art>
+      <time total="196">60</time>
+      <skipEnabled />
+      <favoriteEnabled />
+      <playStatus>PLAY_STATE</playStatus>
+      <shuffleSetting>SHUFFLE_OFF</shuffleSetting>
+      <repeatSetting>REPEAT_OFF</repeatSetting>
+      <skipPreviousEnabled />
+      <seekSupported value="true" />
+      <streamType>TRACK_ONDEMAND</streamType>
+      <trackID>spotify:track:17GmwQ9Q3MTAz05OokmNNB</trackID>
+    </nowPlaying>
+  </nowPlayingUpdated>
+</updates>
+```
+
+
 # Select (STORED_MUSIC)
 
 The `/select` service selects new media content to play on the device.
@@ -2740,6 +2905,8 @@ _Figure 1a - Service Response, ST-10 Speaker_
 
 The `/sources` service returns information about what sources the device supports (e.g. AIRPLAY, AUX, LOCAL_MUSIC, STORED_MUSIC, BLUETOOTH, SPOTIFY, ALEXA, QPLAY, TUNEIN, etc).
 
+The output of this service will vary based upon the SoundTouch device type.  For example, the ST-300 SoundBar supports more sources than the ST-10 Wireless Speaker.
+
 _Figure 1 - Service Request_
 ```
 http://192.168.1.131:8090/sources
@@ -2763,6 +2930,30 @@ _Figure 1a - Service Response, ST-10 Speaker_
   <sourceItem source="STORED_MUSIC_MEDIA_RENDERER" sourceAccount="StoredMusicUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">StoredMusicUserName</sourceItem>
   <sourceItem source="TUNEIN" status="READY" isLocal="false" multiroomallowed="true" />
   <sourceItem source="UPNP" sourceAccount="UPnPUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">UPnPUserName</sourceItem>
+</sources>
+```
+_Figure 1b - Service Response, ST-300 SoundBar_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<sources deviceID="E8EB11B9B723">
+  <sourceItem source="PANDORA" sourceAccount="thlucas@yahoo.com" status="READY" isLocal="false" multiroomallowed="true">thlucas@yahoo.com</sourceItem>
+  <sourceItem source="LOCAL_MUSIC" sourceAccount="3f205110-4a57-4e91-810a-ad949d25abb2" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">THLUCASI9 Music</sourceItem>
+  <sourceItem source="QPLAY" sourceAccount="QPlay1UserName" status="UNAVAILABLE" isLocal="true" multiroomallowed="true">QPlay1UserName</sourceItem>
+  <sourceItem source="QPLAY" sourceAccount="QPlay2UserName" status="UNAVAILABLE" isLocal="true" multiroomallowed="true">QPlay2UserName</sourceItem>
+  <sourceItem source="STORED_MUSIC_MEDIA_RENDERER" sourceAccount="StoredMusicUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">StoredMusicUserName</sourceItem>
+  <sourceItem source="BLUETOOTH" status="UNAVAILABLE" isLocal="true" multiroomallowed="true" />
+  <sourceItem source="PRODUCT" sourceAccount="HDMI_1" status="UNAVAILABLE" isLocal="true" multiroomallowed="true">HDMI_1</sourceItem>
+  <sourceItem source="UPNP" sourceAccount="UPnPUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">UPnPUserName</sourceItem>
+  <sourceItem source="PRODUCT" sourceAccount="TV" status="READY" isLocal="true" multiroomallowed="true">TV</sourceItem>
+  <sourceItem source="NOTIFICATION" status="UNAVAILABLE" isLocal="false" multiroomallowed="true" />
+  <sourceItem source="SPOTIFY" sourceAccount="SpotifyConnectUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">SpotifyConnectUserName</sourceItem>
+  <sourceItem source="SPOTIFY" sourceAccount="SpotifyAlexaUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="true">SpotifyAlexaUserName</sourceItem>
+  <sourceItem source="AIRPLAY" sourceAccount="AirPlay2DefaultUserName" status="UNAVAILABLE" isLocal="false" multiroomallowed="false">AirPlay2DefaultUserName</sourceItem>
+  <sourceItem source="ALEXA" status="READY" isLocal="false" multiroomallowed="true" />
+  <sourceItem source="LOCAL_INTERNET_RADIO" status="READY" isLocal="false" multiroomallowed="true" />
+  <sourceItem source="TUNEIN" status="READY" isLocal="false" multiroomallowed="true" />
+  <sourceItem source="SPOTIFY" sourceAccount="31l77y2al5lnn7mxfrmd4bpfhqke" status="READY" isLocal="false" multiroomallowed="true">thlucas2010@gmail.com</sourceItem>
+  <sourceItem source="STORED_MUSIC" sourceAccount="d09708a1-5953-44bc-a413-7d516e04b819/0" status="READY" isLocal="false" multiroomallowed="true">NAS Library THLUCASI9</sourceItem>
 </sources>
 ```
 
