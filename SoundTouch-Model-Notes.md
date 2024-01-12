@@ -8,6 +8,7 @@ This information will grow over time.  Please send me a message if you have info
 - [SoundTouch 300](#soundtouch-300)
 - [SoundTouch 120](#soundtouch-120)
 - [SoundTouch 520](#soundtouch-520)
+- [SoundTouch Wireless Adapter](#links-st-wa)
 
 ## SoundTouch 10
 The SoundTouch 10 supports most features of the integration.  I have 4 of these devices in my home, and regularly use them for testing the integration.
@@ -41,17 +42,7 @@ The SoundTouch 300 supports most features of the integration.  I have 1 of these
 ## SoundTouch 120
 The CineMate 120 Home Theater System utilizes the SoundTouch Wireless Adapter to provide limited functionality.  Per the manual (see [links](#links-st-120)) ... "Once you have set up SoundTouch, you can use the remote to control a subset of features on your system".
 
-What I have found (thus far) is that the SoundTouch Wireless Adapter box simply adds SoundTouch sources (e.g. BLUETOOTH, Pandora, Spotify, TuneIn, etc) that get fed into the main 120 console via a dedicated SoundTouch input, and cannot control the other console inputs (e.g. AUX, HDMI 1-5, etc) themselves.  
-
-For example, you cannot switch to the console's HDMI 1 input via the soundtouchplus integration nor services calls (e.g. `media_player.select_source`).  You can switch to the `LOCAL` source (e.g. the dedicated SoundTouch input) like so:
-```
-# select dedicated SoundTouch source.
-service: media_player.select_source
-data:
-  source: LOCAL
-target:
-  entity_id: media_player.soundtouch_120_1
-```
+Refer to the [SoundTouch Wireless Adapter](#soundtouch-wireless-adapter) section of this document for more information on the capabilities and limitations of the SoundTouch Wireless Adapter.
 
 ### Capabilities
 None of the following have been verified, but I suspect they behave the same as the ST-520 device since they both use the SoundTouch Wireless Adapter.
@@ -75,17 +66,7 @@ None of the following have been verified, but I suspect they behave the same as 
 ## SoundTouch 520
 The SoundTouch 520 5.1 Home Cinema System utilizes the SoundTouch Wireless Adapter to provide limited functionality.  Per the manual (see [links](#links-st-520)) ... "Once you have set up SoundTouch, you can use the remote to control a subset of features on your system".
 
-What I have found (thus far) is that the SoundTouch Wireless Adapter box simply adds SoundTouch sources (e.g. BLUETOOTH, Pandora, Spotify, TuneIn, etc) that get fed into the main 520 console via a dedicated SoundTouch input, and cannot control the other console inputs (e.g. AUX, HDMI 1-5, etc) themselves.  
-
-For example, you cannot switch to the console's HDMI 1 input via the soundtouchplus integration nor services calls (e.g. `media_player.select_source`).  You can switch to the `LOCAL` source (e.g. the dedicated SoundTouch input) like so:
-```
-# select dedicated SoundTouch source.
-service: media_player.select_source
-data:
-  source: LOCAL
-target:
-  entity_id: media_player.soundtouch_520_1
-```
+Refer to the [SoundTouch Wireless Adapter](#soundtouch-wireless-adapter) section of this document for more information on the capabilities and limitations of the SoundTouch Wireless Adapter.
 
 ### Capabilities
 All of the following have been verified with service calls via the HA `Developer Tools \ Services` tab by 520 owners (thank you [Bingo2023](https://github.com/Bingo2023)).
@@ -104,3 +85,35 @@ All of the following have been verified with service calls via the HA `Developer
 - [How To's](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/soundtouch_520/guides.html)
 - [Repair](https://www.bose.co.uk/en_gb/support/self_service/service_and_repair_request.html)
 - [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/soundtouch_520/troubleshooting.html)
+
+
+## SoundTouch Wireless Adapter
+The SoundTouch Wireless Adapter is an add-on product that can be purchased to add SoundTouch capabilities to some of the older Bose devices (e.g. Cinemate, Companion, etc).  
+
+What I have found (thus far) is that the SoundTouch Wireless Adapter box simply adds SoundTouch sources (e.g. Bluetooth, Pandora, Spotify, TuneIn, etc) that get fed into the main console (ST-120, ST-520, etc) via the dedicated "Bose Link" input.  Note that the main console sources (e.g. AUX, HDMI1-5, etc) are not controllable from the SoundTouch WebServices API for these devices (only the Wireless Adapter sources are controllable).  
+
+For example, you cannot switch to the console's HDMI 1 input via the soundtouchplus integration nor via services calls (e.g. `media_player.select_source`).  
+
+You can switch to the `LOCAL` source (e.g. the dedicated SoundTouch input) like so:
+```
+# select dedicated SoundTouch source.
+service: media_player.select_source
+data:
+  source: LOCAL
+target:
+  entity_id: media_player.soundtouch_520_1
+```
+
+### Capabilities
+- control power on \ off via `media_player.turn_on\turn_off` services.
+- control volume up \ down \ mute via `media_player.volume_up\down\mute` services.
+- control playback via the `media_player.media_play\pause\stop\next\etc` services (play, pause, stop, skip to the next track, etc).
+- play Presets via the `soundtouchplus.remote_keypress` service.
+- control source switch to inputs on the Wireless Adapter via `media_player.select_source` service (e.g. BLUETOOTH, SPOTIFY, TUNEIN, etc).
+
+### Limitations
+- cannot switch to sources on the main console via `media_player.select_source` service (e.g. AUX, HDMI1-5, etc).
+
+### Links (ST-WA)
+- [Owners Guide, Series II](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/soundtouch_series_ii_wireless_adapter/pdf/st_sII_wireless_adapter_PDF_ownersguide.pdf)
+- [Owners Guide, Series I](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/SoundTouch%20Series%20I%20Adapter%20-%20non-Airplay/pdf/og_st_adapter_cm_sm1_ENG_DAN_GER_DUT_SPA_FIN_FRE_ITA_HUN_POL_POR_SWE_THAI_KOR_CHI_JAP_ARA.pdf)
