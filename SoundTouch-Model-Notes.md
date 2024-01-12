@@ -6,6 +6,7 @@ This information will grow over time.  Please send me a message if you have info
 - [SoundTouch 20](#soundtouch-20)
 - [SoundTouch 30](#soundtouch-30)
 - [SoundTouch 300](#soundtouch-300)
+- [SoundTouch 120](#soundtouch-120)
 - [SoundTouch 520](#soundtouch-520)
 
 ## SoundTouch 10
@@ -68,7 +69,7 @@ None of the following have been verified, but I suspect they behave the same as 
 - [Downloads](https://www.bose.co.uk/en_gb/support/products/bose_home_theater_support/bose_soundbar_and_1_speaker_home_theater_support/cinemate-120-home-theater-system/manuals_downloads.html)
 - [How To's](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/cinemate_120/guides.html)
 - [Repair](https://www.bose.co.uk/en_gb/support/self_service/service_and_repair_request.html)
-- [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/cinemate_120/troubleshooting.html)
+- [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/cinemate_120/troubleshooting.html) 
 
 
 ## SoundTouch 520
