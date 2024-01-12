@@ -104,6 +104,11 @@ target:
   entity_id: media_player.soundtouch_520_1
 ```
 
+### User Notes
+2024/01/11 - [zdale59](https://community.home-assistant.io/u/zdale59) - [Community Forum](https://community.home-assistant.io/t/bose-soundtouchplus-custom-component/633638/45) post ...
+
+_FYI for anyone who has the Bose 520, cinemate, ST-520, or whatever name may be referenced, it would appear the 412451 is the SoundTouch wireless adapter version 1. This adapter was limited using HA. Some features worked. However I just upgraded to version 2 adapter the model number ends with “SM2”. This adapter adds Bluetooth and gives more options within HA.  You still will not be able to control local source selection like TV, AUX, etc, but everything else seems to be great!_
+
 ### Capabilities
 - control power on \ off via `media_player.turn_on\turn_off` services.
 - control volume up \ down \ mute via `media_player.volume_up\down\mute` services.
