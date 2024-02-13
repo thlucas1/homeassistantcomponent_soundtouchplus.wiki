@@ -91,21 +91,22 @@ The HACS custom mini-media player also supports `media_seek` functions; just mak
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/0f1402ac-8ad2-40c9-b212-8af313e62e02)
 
 
-## `play_media` (Spotify Support)
+## `play_media`
 
 The integration modifies supports of the HA media player `PLAY_MEDIA` feature, which allows you to play media from a given source.  
 
-Note that only a limited number of sources support PLAY_MEDIA functions: Spot
+Note that only a limited number of sources support PLAY_MEDIA functions.  See example YAML below for details.
 
 The following arguments are passed to the `play_media` service:
 
 - `media_content_id`   - content id to play on the specified source.
 - `media_content_type` - source title to select for playing the content; must exactly match (case-sensitive) a source title in the source list.
 
-YAML examples:
+#### Example YAML - Spotify
+Note that a Premium-level membership is required in order to play Spotify content.  
 
 ```
-# Play Spotify album (requires Spotify Premium account).
+# play Spotify music service content - album.
 service: media_player.play_media
 target:
   entity_id: media_player.bose_st10_1
@@ -114,7 +115,7 @@ data:
   media_content_type: "Spotify (yourSpotifySourceAccountName)"
 ```
 ```
-# Play Spotify artist (requires Spotify Premium account).
+# play Spotify music service content - artist.
 service: media_player.play_media
 target:
   entity_id: media_player.bose_st10_1
@@ -123,7 +124,7 @@ data:
   media_content_type: "Spotify (yourSpotifySourceAccountName)"
 ```
 ```
-# Play Spotify playlist (requires Spotify Premium account).
+# play Spotify music service content - playlist.
 service: media_player.play_media
 target:
   entity_id: media_player.bose_st10_1
