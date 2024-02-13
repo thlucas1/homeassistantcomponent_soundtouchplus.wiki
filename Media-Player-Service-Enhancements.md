@@ -101,7 +101,8 @@ Note that only a limited number of sources support PLAY_MEDIA functions.  See ex
 The following arguments are passed to the `play_media` service:
 
 - `media_content_id`   - content id to play on the specified source.
-- `media_content_type` - source title to select for playing the content; must exactly match (case-sensitive) a source title in the source list.
+- `media_content_type` - type of media (album, artist, playlist, track, etc).
+- `source` (extra keyword property) - source title to select for playing the content; must exactly match (case-sensitive) a source title in the source list.
 
 #### Example YAML - Spotify
 Note that a Premium-level membership is required in order to play Spotify content.  
@@ -113,7 +114,9 @@ target:
   entity_id: media_player.bose_st10_1
 data:
   media_content_id: "spotify:album:6vc9OTcyd3hyzabCmsdnwE"
-  media_content_type: "Spotify (yourSpotifySourceAccountName)"
+  media_content_type: album
+  extra:
+    source: "Spotify (yourSpotifySourceAccountName)"
 ```
 ```
 # play Spotify music service content - artist.
@@ -122,7 +125,9 @@ target:
   entity_id: media_player.bose_st10_1
 data:
   media_content_id: "spotify:artist:3jdODvx7rIdq0UGU7BOVR3"
-  media_content_type: "Spotify (yourSpotifySourceAccountName)"
+  media_content_type: artist
+  extra:
+    source: "Spotify (yourSpotifySourceAccountName)"
 ```
 ```
 # play Spotify music service content - playlist.
@@ -131,7 +136,20 @@ target:
   entity_id: media_player.bose_st10_1
 data:
   media_content_id: "spotify:playlist:5v5ETK9WFXAnGQ3MRubKuE"
-  media_content_type: "Spotify (yourSpotifySourceAccountName)"
+  media_content_type: playlist
+  extra:
+    source: "Spotify (yourSpotifySourceAccountName)"
+```
+```
+# play Spotify music service content - track.
+service: media_player.play_media
+target:
+  entity_id: media_player.bose_st10_1
+data:
+  media_content_id: "spotify:track:06p6rTVmcxF7eK6ggOLmua"
+  media_content_type: track
+  extra:
+    source: "Spotify (yourSpotifySourceAccountName)"
 ```
 
 
