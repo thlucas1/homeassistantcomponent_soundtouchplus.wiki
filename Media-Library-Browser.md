@@ -24,7 +24,7 @@ A custom icon (or logo) can be displayed for this library index entry by adding 
 This library node will display content from your [Pandora My Collection](https://www.pandora.com/collection) of items.  For those not familiar, these are a users favorites
 
 ### How it Looks
-![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a015a440-ddb8-4cf3-b193-ce94652e427f)
 
 ### How it Works
 
