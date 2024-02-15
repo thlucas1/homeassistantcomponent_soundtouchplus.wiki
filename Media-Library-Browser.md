@@ -10,9 +10,9 @@ The following library index content is supported:
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a976c5c4-ca35-4fdf-a512-54c57b000c8d)
 
 ### Requirements
-A music service account must be configured in the Bose SoundTouch App to access certain music services; e.g. you will not be able to display Pandora Stations if you have not added the Pandora Music Service to your SoundTouch device.
+Music Service accounts must be configured in the Bose SoundTouch App to access certain music services; e.g. you will not be able to display Pandora Stations if you have not added the Pandora Music Service to your SoundTouch device.  Use the [Bose SoundTouch App](https://downloads.bose.com/ced/soundtouch/soundtouch_controller_app/index.html) (free as of this writing) to add / remove music services to your device.
 
-The `Preset` and `Recently Played` items will always be available, as they do not require a music service account to be active.  Note that in order to play content in these categories you must have a valid music service account configured and in good standing.  To be clear, if you have a preset that is set to a Spotify playlist, but have let your Spotify Premium subscription lapse, then the content cannot be played on the device.
+The `Preset` and `Recently Played` items will always be available, as they do not require a music service account to be active.  Note that in order to play content in these categories you must have a valid music service account configured and in good standing.  For example, if you have a preset that is set to a Spotify playlist, but have let your Spotify Premium subscription lapse, then the content cannot be played on the device.
 
 ### Customized Icon
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_logo_pandora.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  Use the following image if you like (copyright Pandora, all rights reserved):  
