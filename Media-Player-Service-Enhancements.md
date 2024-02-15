@@ -116,7 +116,7 @@ data:
   media_content_id: "spotify:album:6vc9OTcyd3hyzabCmsdnwE"
   media_content_type: album
   extra:
-    source: "Spotify (yourSpotifySourceAccountName)"
+    source: "Spotify (yourSpotifyUserId)"
 ```
 ```
 # play Spotify music service content - artist.
@@ -127,7 +127,7 @@ data:
   media_content_id: "spotify:artist:3jdODvx7rIdq0UGU7BOVR3"
   media_content_type: artist
   extra:
-    source: "Spotify (yourSpotifySourceAccountName)"
+    source: "Spotify (yourSpotifyUserId)"
 ```
 ```
 # play Spotify music service content - playlist.
@@ -138,7 +138,7 @@ data:
   media_content_id: "spotify:playlist:5v5ETK9WFXAnGQ3MRubKuE"
   media_content_type: playlist
   extra:
-    source: "Spotify (yourSpotifySourceAccountName)"
+    source: "Spotify (yourSpotifyUserId)"
 ```
 ```
 # play Spotify music service content - track.
@@ -149,7 +149,7 @@ data:
   media_content_id: "spotify:track:06p6rTVmcxF7eK6ggOLmua"
   media_content_type: track
   extra:
-    source: "Spotify (yourSpotifySourceAccountName)"
+    source: "Spotify (yourSpotifyUserId)"
 ```
 
 
