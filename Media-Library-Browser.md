@@ -32,7 +32,7 @@ This library node will display content from your [Pandora My Collection](https:/
 
 ### Customized Icon
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_logo_pandora.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  Use the following image if you like (copyright Pandora, all rights reserved):  
-![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
+![soundtouchplus_logo_pandora](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/7e3d0627-6ae0-4e89-9540-1e8a9ef10d0e)
 
 
 ## SoundTouch Presets
@@ -49,7 +49,7 @@ This will allow you to select a preset item for play on the device by tapping on
 
 ### Customized Icon
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_logo_presets.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  Use the following image if you like:  
-![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
+![soundtouchplus_logo_presets](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a32c4cdf-4bdd-4221-b013-28d3b399b153)
 
 
 ## SoundTouch Recently Played
@@ -66,4 +66,5 @@ This will allow you to select a recently played item for play on the device by t
 
 ### Customized Icon
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_logo_recently_played.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  Use the following image if you like:  
-![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
+![soundtouchplus_logo_recently_played](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/44b715e8-9cc9-487b-b98d-a225e69d00a1)
+
