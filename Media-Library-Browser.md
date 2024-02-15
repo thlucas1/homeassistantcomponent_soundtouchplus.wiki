@@ -43,7 +43,7 @@ Displays the current SoundTouch preset list for a given device.
 This will allow you to select a preset item for play on the device by tapping on a preset image.  
 
 ### How it Looks
-![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/6b1609ec-a70d-40d0-9567-05d6d1ef7ca3)
 
 ### How it Works
 The list of presets is queried from the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -64,7 +64,7 @@ Displays the current SoundTouch recently played list for a given device.
 This will allow you to select a recently played item for play on the device by tapping on the selected content item.  
 
 ### How it Looks
-![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/8c7a10b2-fa0f-451f-9994-444da49c8dd8)
 
 ### How it Works
 The list of recently played items is queried from the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.  Note that the SoundTouch device software will remove cover images (due to copyright limitations) for some music services (Spotify in particular).
