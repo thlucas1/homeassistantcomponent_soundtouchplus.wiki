@@ -33,7 +33,7 @@ This library node will display content from your [Pandora My Collection](https:/
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_medialib_pandora.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  
 
 Use the following image if you like (copyright Pandora, all rights reserved):  
-![soundtouchplus_logo_pandora](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/7e3d0627-6ae0-4e89-9540-1e8a9ef10d0e)
+![soundtouchplus_medialib_pandora_stations](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/4241cc00-961d-42b6-8dc5-43da89ef6d22)
 
 
 ## SoundTouch Presets
@@ -52,7 +52,7 @@ This will allow you to select a preset item for play on the device by tapping on
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_medialib_presets.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  
 
 Use the following image if you like:  
-![soundtouchplus_logo_presets](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a32c4cdf-4bdd-4221-b013-28d3b399b153)
+![soundtouchplus_medialib_presets](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/8a3b8701-9920-4afc-be21-32c963cf68ed)
 
 
 ## SoundTouch Recently Played
@@ -71,5 +71,6 @@ This will allow you to select a recently played item for play on the device by t
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_medialib_recently_played.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  
 
 Use the following image if you like:  
-![soundtouchplus_logo_recently_played](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/44b715e8-9cc9-487b-b98d-a225e69d00a1)
+![soundtouchplus_medialib_recently_played](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a34e1df2-b1f0-4a58-ab70-d5da05009790)
+
 
