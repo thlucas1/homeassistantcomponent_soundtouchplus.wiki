@@ -1,6 +1,6 @@
 Media Library Browsing support was extended with the 1.0.27 release version of the integration.  It now includes not only the stock My media, Text-To-Speech, and Camera libraries, but also adds SoundTouch specific media content: Pandora Stations, SoundTouch Presets, and SoundTouch Recently Played libraries.
 
-The following library index content is supported:
+The following library index node content is supported:
 
 - [Pandora Stations](#pandora-stations)
 - [SoundTouch Presets](#soundtouch-presets)
@@ -19,7 +19,7 @@ A custom icon (or logo) can be displayed for each library index item by adding t
 
 
 ## Pandora Stations
-This library node will display content from your [Pandora My Collection](https://www.pandora.com/collection) of items.  For those not familiar, these are a users favorites
+This library node will display content from your [Pandora My Collection](https://www.pandora.com/collection) of personalized music library items and playlists.
 
 ### How it Looks
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a015a440-ddb8-4cf3-b193-ce94652e427f)
