@@ -4,6 +4,7 @@ Here are a few helpful links to get you started:
 * [Installation Instructions](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Installation-Instructions)
 * [Services Provided by the Integration](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Services-Provided)
 * [Media Player Service Enhancements](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Media-Player-Service-Enhancements)
+* [Media Library Browser](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Media-Library-Browser)
 * [Device Configuration Options](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Device-Configuration-Options)
 * [Home Assistant UI Dashboards](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/Home-Assistant-UI-Dashboards)
 * [SoundTouch Model Notes](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SoundTouch-Model-Notes)
