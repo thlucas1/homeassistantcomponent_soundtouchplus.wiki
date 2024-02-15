@@ -67,7 +67,7 @@ This will allow you to select a recently played item for play on the device by t
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/8c7a10b2-fa0f-451f-9994-444da49c8dd8)
 
 ### How it Works
-The list of recently played items is queried from the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.  Note that the SoundTouch device software will remove cover images (due to copyright limitations) for some music services (Spotify in particular).
+The list of recently played items is queried from the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.  Note that the SoundTouch device software will remove cover images after a certain period of time (due to copyright limitations) for some music services (Spotify in particular).
 
 ### Requirements
 `Recently Played` items do not require a music service account in order to be listed; however, you must have a valid music service account configured and in good standing in order to PLAY content.  For example, if you have a recently played item that is a Spotify playlist, but have let your Spotify Premium subscription lapse, then the content cannot be played on the device.
