@@ -7,7 +7,7 @@ The following library index content is supported:
 - [SoundTouch Recently Played](#soundtouch-recently-played)
 
 ### How it Looks
-![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
+![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a976c5c4-ca35-4fdf-a512-54c57b000c8d)
 
 ### Requirements
 A music service account must be configured in the Bose SoundTouch App to access certain music services; e.g. you will not be able to display Pandora Stations if you have not added the Pandora Music Service to your SoundTouch device.
