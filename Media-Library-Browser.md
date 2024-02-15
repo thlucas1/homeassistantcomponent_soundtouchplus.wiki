@@ -10,9 +10,9 @@ The following library index node content is supported:
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a976c5c4-ca35-4fdf-a512-54c57b000c8d)
 
 ### Requirements
-Music Service accounts must be configured in the Bose SoundTouch App to access certain music services; e.g. you will not be able to display Pandora Stations if you have not added the Pandora Music Service to your SoundTouch device.  Use the [Bose SoundTouch App](https://downloads.bose.com/ced/soundtouch/soundtouch_controller_app/index.html) (free as of this writing) to add / remove music services to your device.
+Music Service accounts must be configured in the Bose SoundTouch App to access certain music services.  See the Requirements section in the individual services below for more details.  
 
-The `Preset` and `Recently Played` items will always be available, as they do not require a music service account to be active.  Note that in order to play content in these categories you must have a valid music service account configured and in good standing.  For example, if you have a preset that is set to a Spotify playlist, but have let your Spotify Premium subscription lapse, then the content cannot be played on the device.
+Use the [Bose SoundTouch App](https://downloads.bose.com/ced/soundtouch/soundtouch_controller_app/index.html) to add / remove music service accounts to your SoundTouch device.
 
 ### Customized Icon
 A custom icon (or logo) can be displayed for each library index item by adding the images to the `\config\www\images\` location with a filename format or `soundtouchplus_medialib_<NAME>.png`, where `<NAME>` is the index entry name.  For example, the "Pandora Stations" entry image file name would be `soundtouchplus_medialib_pandora_stations.png`.  The specified images will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found for an index entry.
@@ -25,8 +25,10 @@ This library node will display content from your [Pandora My Collection](https:/
 ![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a015a440-ddb8-4cf3-b193-ce94652e427f)
 
 ### How it Works
+The list of stations is queried via the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the Pandora music service.
 
 ### Requirements
+A Pandora Music Service account must be configured in the [SoundTouch App](https://downloads.bose.com/ced/soundtouch/soundtouch_controller_app/index.html) and in good standing at the time the service is called; otherwise, the service will fail.  
 
 ### Customized Icon
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_medialib_pandora.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  
@@ -44,8 +46,10 @@ This will allow you to select a preset item for play on the device by tapping on
 ![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
 
 ### How it Works
+The list of presets is queried from the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
 
 ### Requirements
+`Preset` items do not require a music service account in order to be listed; however, you must have a valid music service account configured and in good standing in order to PLAY content.  For example, if you have a defined preset that is a Spotify playlist, but have let your Spotify Premium subscription lapse, then the content cannot be played on the device.
 
 ### Customized Icon
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_medialib_presets.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  
@@ -63,8 +67,10 @@ This will allow you to select a recently played item for play on the device by t
 ![soundtouchplus_no_image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/1a648cd0-f5ba-442f-98d5-c5a654df39b4)
 
 ### How it Works
+The list of recently played items is queried from the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.  Note that the SoundTouch device software will remove cover images (due to copyright limitations) for some music services (Spotify in particular).
 
 ### Requirements
+`Recently Played` items do not require a music service account in order to be listed; however, you must have a valid music service account configured and in good standing in order to PLAY content.  For example, if you have a recently played item that is a Spotify playlist, but have let your Spotify Premium subscription lapse, then the content cannot be played on the device.
 
 ### Customized Icon
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_medialib_recently_played.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  
