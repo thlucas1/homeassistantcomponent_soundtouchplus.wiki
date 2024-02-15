@@ -31,7 +31,7 @@ The list of stations is queried via the SoundTouch device, and returned to the m
 A Pandora Music Service account must be configured in the [SoundTouch App](https://downloads.bose.com/ced/soundtouch/soundtouch_controller_app/index.html) and in good standing at the time the service is called; otherwise, the service will fail.  
 
 ### Customized Icon
-A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_medialib_pandora.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `soundtouchplus_medialib_pandora_stations.png`.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found for an index entry.
 
 Use the following image if you like (copyright Pandora, all rights reserved):  
 ![soundtouchplus_medialib_pandora_stations](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/4241cc00-961d-42b6-8dc5-43da89ef6d22)
@@ -52,7 +52,7 @@ The list of presets is queried from the SoundTouch device, and returned to the m
 `Preset` items do not require a music service account in order to be listed; however, you must have a valid music service account configured and in good standing in order to PLAY content.  For example, if you have a defined preset that is a Spotify playlist, but have let your Spotify Premium subscription lapse, then the content cannot be played on the device.
 
 ### Customized Icon
-A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_medialib_presets.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `soundtouchplus_medialib_presets.png`.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found for an index entry.
 
 Use the following image if you like:  
 ![soundtouchplus_medialib_presets](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/8a3b8701-9920-4afc-be21-32c963cf68ed)
@@ -73,7 +73,7 @@ The list of recently played items is queried from the SoundTouch device, and ret
 `Recently Played` items do not require a music service account in order to be listed; however, you must have a valid music service account configured and in good standing in order to PLAY content.  For example, if you have a recently played item that is a Spotify playlist, but have let your Spotify Premium subscription lapse, then the content cannot be played on the device.
 
 ### Customized Icon
-A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\soundtouchplus_medialib_recently_played.png` location.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found at the above location.  
+A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `soundtouchplus_medialib_recently_played.png`.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found for an index entry.
 
 Use the following image if you like:  
 ![soundtouchplus_medialib_recently_played](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a34e1df2-b1f0-4a58-ab70-d5da05009790)
