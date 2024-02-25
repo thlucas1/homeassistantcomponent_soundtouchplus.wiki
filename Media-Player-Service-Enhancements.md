@@ -94,7 +94,7 @@ The HACS custom mini-media player also supports `media_seek` functions; just mak
 
 ## `play_media`
 
-The integration modifies supports of the HA media player `PLAY_MEDIA` feature, which allows you to play media from a given source.  
+The integration modifies supports of the HA media player `PLAY_MEDIA` feature, which allows you to play media from a given source.    
 
 Note that only a limited number of sources support PLAY_MEDIA functions.  See example YAML below for details.
 
