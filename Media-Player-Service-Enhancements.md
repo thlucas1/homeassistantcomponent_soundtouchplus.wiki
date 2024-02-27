@@ -89,7 +89,7 @@ data:
 
 The HACS custom mini-media player also supports `media_seek` functions; just make sure you specify the `runtime: false` option under the `hide:` options.  This will show a progress bar with current position, duration, and estimated time remaining values.  You can drag the progress bar to change the play position, like so:
 
-![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/0f1402ac-8ad2-40c9-b212-8af313e62e02)
+<img src="images/MediaPlayerServices/media_seek.png?v01_20240225">   
 
 
 ## `play_media`
@@ -402,5 +402,4 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
 _Figure 1 - Developer Tools, State Display, ST-300_  
 Unique values are hi-lited out for privacy.
 
-![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/66cf0c10-a6ac-4ef8-940c-68a661b2cc53)
-
+<img src="images/MediaPlayerServices/state_enhancement.png?v01_20240225">   
