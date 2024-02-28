@@ -22,7 +22,7 @@ A custom icon (or logo) can be displayed for each library index item by adding t
 This library node will display content from your [Pandora My Collection](https://www.pandora.com/collection) of personalized music library items and playlists.
 
 ### How it Looks
-![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a015a440-ddb8-4cf3-b193-ce94652e427f)
+<img src="images/MediaBrowser/Pandora_Stations.png?v01_20240225">   
 
 ### How it Works
 The list of stations is queried via the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the Pandora music service.
@@ -34,7 +34,7 @@ A Pandora Music Service account must be configured in the [SoundTouch App](https
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `soundtouchplus_medialib_pandora_stations.png`.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found for an index entry.
 
 Use the following image if you like (copyright Pandora, all rights reserved):  
-![soundtouchplus_medialib_pandora_stations](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/4241cc00-961d-42b6-8dc5-43da89ef6d22)
+<img src="images/MediaBrowser/soundtouchplus_medialib_pandora_stations.png?v01_20240225">   
 
 
 ## SoundTouch Presets
@@ -55,7 +55,7 @@ The list of presets is queried from the SoundTouch device, and returned to the m
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `soundtouchplus_medialib_presets.png`.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found for an index entry.
 
 Use the following image if you like:  
-![soundtouchplus_medialib_presets](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/8a3b8701-9920-4afc-be21-32c963cf68ed)
+<img src="images/MediaBrowser/soundtouchplus_medialib_presets.png?v01_20240225">   
 
 
 ## SoundTouch Recently Played
@@ -76,6 +76,4 @@ The list of recently played items is queried from the SoundTouch device, and ret
 A custom icon (or logo) can be displayed for this library index entry by adding the image to the `\config\www\images\` location with a filename of `soundtouchplus_medialib_recently_played.png`.  The specified image will be displayed in the HA media browser index page.  A stock `playlist` image will be displayed if a custom image is not found for an index entry.
 
 Use the following image if you like:  
-![soundtouchplus_medialib_recently_played](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/a34e1df2-b1f0-4a58-ab70-d5da05009790)
-
-
+<img src="images/MediaBrowser/soundtouchplus_medialib_recently_played.png?v01_20240225">   

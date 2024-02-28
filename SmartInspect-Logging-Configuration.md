@@ -15,8 +15,9 @@ As of this writing, the SI Console Viewers can only be installed on a Windows OS
 
 The SI Console Viewer communicates on port 4228, so you may need to add a firewall rule (or allow inbound activity) to the machine the Console Viewer is running on.
 
-Here is an example of an SI Console and what it captures:
-![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/62161e5c-a299-4ae6-9189-a1c08dd6b188)
+Here is an example of an SI Console and what it captures:  
+
+<img src="images/SmartInspectTraceConsole.png?v01_20240225">   
 
 Now that you are somewhat familiar with the SI Console, let's get started on setting up a configuration file and start logging some data!
 
