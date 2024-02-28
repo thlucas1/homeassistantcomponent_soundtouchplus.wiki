@@ -58,3 +58,16 @@ A note about source selection from the media player UI ... for sources that requ
 _Figure 3 - Source List Selection_  
 
 <img src="images/DeviceConfig/AddDevice_03DeviceOptionsSourceList.png?v01_20240225">  
+
+### SpotifyPlus Integration
+This entity selector listbox allows you to select the SpotifyPlus integration media player that will be used to retrieve data from it's associated Spotify user account for play on your SoundTouch device.
+
+The selection can be left blank if you do not utilize the Spotify music service.
+
+The [SpotifyPlus integration](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki) must be installed and configured prior to changing this option, otherwise the list will be empty.
+
+For more information about how this setting is used, please refer to the Spotify Content section of the [Media Library Browser](./Media-Library-Browser) wiki document.
+
+_Figure 3 - Source List Selection_  
+
+<img src="images/DeviceConfig/AddDevice_04DeviceOptionsSpotifyMediaPlayer.png?v01_20240225">  
