@@ -22,7 +22,7 @@ A custom icon (or logo) can be displayed for each library index item by adding t
 This library node will display content from your [Pandora My Collection](https://www.pandora.com/collection) of personalized music library items and playlists.
 
 ### How it Looks
-<img src="images/MediaBrowser/Pandora_Stations.png?v01_20240225">   
+<img src="images/MediaBrowser/Pandora_Stations.png?v01_20240226">   
 
 ### How it Works
 The list of stations is queried via the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the Pandora music service.
@@ -43,7 +43,7 @@ Displays the current SoundTouch preset list for a given device.
 This will allow you to select a preset item for play on the device by tapping on a preset image.  
 
 ### How it Looks
-![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/6b1609ec-a70d-40d0-9567-05d6d1ef7ca3)
+<img src="images/MediaBrowser/SoundTouch_Presets.png?v01_20240225">   
 
 ### How it Works
 The list of presets is queried from the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.
@@ -64,7 +64,7 @@ Displays the current SoundTouch recently played list for a given device.
 This will allow you to select a recently played item for play on the device by tapping on the selected content item.  
 
 ### How it Looks
-![image](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/assets/38439576/8c7a10b2-fa0f-451f-9994-444da49c8dd8)
+<img src="images/MediaBrowser/SoundTouch_RecentlyPlayed.png?v01_20240225">   
 
 ### How it Works
 The list of recently played items is queried from the SoundTouch device, and returned to the media browser for display.  Cover art images (if any) are in the form of url links, supplied by the music service for each item.  Note that the SoundTouch device software will remove cover images after a certain period of time (due to copyright limitations) for some music services (Spotify in particular).
