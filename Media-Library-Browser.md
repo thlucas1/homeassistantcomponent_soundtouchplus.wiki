@@ -64,7 +64,7 @@ Use the following image if you like:
 ## Spotify Content
 This library node will display content from your [Spotify Account](https://open.spotify.com/) of personalized favorites, playlists, and other content.  
 
-This library node is only visible if the SpotifyPlus integration is installed.
+This library node is only visible if the [SpotifyPlus integration](https://github.com/thlucas1/homeassistantcomponent_spotifyplus/wiki) is installed.
 
 This functionality was introduced with v1.0.29 of the integration.
 
