@@ -1,4 +1,21 @@
-The following custom services are provided by this integration:
+The following custom services are provided by this integration.
+
+# Index
+* [Adjust Audio Tone Levels](#adjust-audio-tone-levels)
+* [Clear Source NowPlayingStatus](#clear-source-nowplayingstatus)
+* [Get Music Station List](#get-music-station-list)
+* [Get Preset List](#get-preset-list)
+* [Get Recent List](#get-recent-list)
+* [Play Content Item](#play-content-item)
+* [Play Handoff](#play-handoff)
+* [Play TTS Message](#play-tts-message)
+* [Play URL Media](#play-url-media)
+* [Reboot Device](#reboot-device)
+* [Remote Keypress](#remote-keypress)
+* [Snapshot Restore](#snapshot-restore)
+* [Snapshot Store](#snapshot-store)
+* [Update Source NowPlayingStatus](#update-source-nowplayingstatus)
+* [Zone Member Toggle](#zone-member-toggle)
 
 # Adjust Audio Tone Levels
 Adjusts the Bass and Treble values for SoundTouch devices that support the `/audioproducttonecontrols` feature.  This allows both the bass and treble values to be adjusted.
@@ -16,6 +33,25 @@ data:
   entity_id: media_player.soundtouch_livingroom
   bass_level: 50
   treble_level: 50
+```
+
+
+# Clear Source NowPlayingStatus
+Clears the NowPlayingStatus object for a given source and sourceAccount.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
+- source - Source input this content item is played with (case-sensitive).
+- source_account - Source account this content item is played with (case-sensitive).
+
+#### Example YAML
+```
+service: soundtouchplus.clear_source_nowplayingstatus
+data:
+  entity_id: media_player.soundtouch_livingroom
+  source: PRODUCT
+  source_account: TV
 ```
 
 
@@ -613,6 +649,79 @@ All parameters are required unless otherwise noted.
 service: soundtouchplus.snapshot_store
 data:
   entity_id: media_player.soundtouch_livingroom
+```
+
+
+# Update Source NowPlayingStatus
+Updates the NowPlayingStatus object for a given source and sourceAccount.
+
+Use this service to update a NowPlayingStatus for a specific source, which can be used by external entities that want to keep track of sources that are currently playing on the SoundTouch device.  For example, you could have a Home Assistant media player playing TV content from Kodi media center on the SoundTouch and it could keep track of what is currently playing for a source that the SoundTouch API does not track (e.g. PRODUCT:TV).
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `source` - Source input this content item is played with (case-sensitive).
+- `source_account` - Source account this content item is played with (case-sensitive).
+- `album` - (optional) The album of the playing track (if present).
+- `artist` - (optional) The creator of the track (if present). 
+- `artist_id` - (optional) Unique identifier of the artist, as provided by the source music service (if present).
+- `art_url` - (optional) A url link to the art image of the station (if present).
+- `description` - (optional) A brief description that was added to the track (if present).
+- `duration` - (optional) The track's duration (if present).
+- `genre` - (optional) The genre of the track (if present).
+- `play_status` - (optional) Indicates whether the device is currently playing the embedded track.
+- `position` - (optional) The current position of the playing media (if present).
+- `session_id` - (optional) Unique identifier of the session, as provided by the source music service (if present). 
+- `station_location` - (optional) The station's location.
+- `station_name` - (optional) The station's name (if present).
+- `track` - (optional) The current media track name (if present).
+- `track_id` - (optional) Unique identifier of the track, as provided by the source music service (if present).
+
+#### Example YAML
+```
+service: soundtouchplus.update_source_nowplayingstatus
+data:
+  entity_id: media_player.soundtouch_livingroom
+  source: PRODUCT
+  source_account: TV
+  art_url: "{{ state_attr('media_player.kodi_hearthroom', 'entity_picture') }}"
+  artist: "{{ state_attr('media_player.kodi_hearthroom', 'media_artist') }}"
+  album: "{{ state_attr('media_player.kodi_hearthroom', 'media_album_name') }}"
+  track: "{{ state_attr('media_player.kodi_hearthroom', 'media_title') }}"
+  station_location: Kodi Hearthroom
+```
+
+#### Example Script Kodi
+The following automation will update the SoundTouchPlus media player information from Kodi media center attributes for Movie content.
+```
+alias: Kodi Hearthroom Media Player Image Assign Movie
+description: >-
+  Calls the SoundTouchPlus UpdateNowPlayingStatus service to update the media
+  player information from Kodi media center attributes for Movie content.
+trigger:
+  - platform: state
+    entity_id:
+      - media_player.kodi_hearthroom
+    attribute: media_title
+condition:
+  - condition: state
+    entity_id: media_player.kodi_hearthroom
+    attribute: media_content_type
+    state: movie
+  - condition: state
+    entity_id: media_player.bose_st300
+    attribute: soundtouchplus_source
+    state: PRODUCT:TV
+action:
+  - service: soundtouchplus.update_source_nowplayingstatus
+    data:
+      entity_id: media_player.bose_st300
+      source: PRODUCT
+      source_account: TV
+      art_url: "{{ state_attr('media_player.kodi_hearthroom', 'entity_picture') }}"
+      station_name: "{{ state_attr('media_player.kodi_hearthroom', 'media_title') }}"
+      station_location: Kodi Hearthroom
+mode: single
 ```
 
 
