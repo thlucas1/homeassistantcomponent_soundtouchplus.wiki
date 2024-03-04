@@ -709,13 +709,13 @@ condition:
     attribute: media_content_type
     state: movie
   - condition: state
-    entity_id: media_player.bose_st300
+    entity_id: media_player.bose_hearthroom
     attribute: soundtouchplus_source
     state: PRODUCT:TV
 action:
   - service: soundtouchplus.update_source_nowplayingstatus
     data:
-      entity_id: media_player.bose_st300
+      entity_id: media_player.bose_hearthroom
       source: PRODUCT
       source_account: TV
       art_url: "{{ state_attr('media_player.kodi_hearthroom', 'entity_picture') }}"
