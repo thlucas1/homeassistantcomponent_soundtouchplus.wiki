@@ -49,7 +49,7 @@ _Figure 3 - SoundTouchPlus Device Options Form_
 The following fields are available for this form:
 
 ### Source List Selections
-This multi-select listbox manages the source list that will be displayed in the HA UI for media players that support source selection.  Check all sources that you would like to display in the list.  
+This multi-select listbox manages the source list that will be displayed in the HA UI for media players that support source selection.  Check all sources that you would like to display in the list.  Note that excluding an entry from the list does not disable any functionality for that source; it simply prevents the entry from showing up in the media player source list.
 
 If no selections are made, then ALL available sources will be displayed by default.
 
