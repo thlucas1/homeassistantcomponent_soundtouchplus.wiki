@@ -710,14 +710,13 @@ condition:
     state: movie
   - condition: state
     entity_id: media_player.bose_hearthroom
-    attribute: soundtouchplus_source
-    state: PRODUCT:TV
+    attribute: source
+    state: "Product (TV)"
 action:
   - service: soundtouchplus.update_source_nowplayingstatus
     data:
       entity_id: media_player.bose_hearthroom
-      source: PRODUCT
-      source_account: TV
+      source_title: "Product (TV)"
       art_url: "{{ state_attr('media_player.kodi_hearthroom', 'entity_picture') }}"
       station_name: "{{ state_attr('media_player.kodi_hearthroom', 'media_title') }}"
       station_location: Kodi Hearthroom
