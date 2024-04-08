@@ -7,6 +7,27 @@ As a quick summary, the following options are NOT present in the original `sound
 - [Seek Position Play](#media_seek-seek-support)
 - [Shuffle Modes](#shuffle_set-shuffle-mode)
 - [Sound Modes](#select_sound_mode)
+- [State Custom Variables](#state-custom-variables)
+
+The following HA media player standard features are supported by this integration:
+- BROWSE_MEDIA
+- GROUPING
+- NEXT_TRACK
+- PAUSE
+- PLAY
+- PLAY_MEDIA
+- PREVIOUS_TRACK
+- REPEAT_SET
+- SEEK
+- SELECT_SOUND_MODE
+- SELECT_SOURCE
+- SHUFFLE_SET
+- STOP
+- TURN_OFF
+- TURN_ON
+- VOLUME_MUTE
+- VOLUME_SET
+- VOLUME_STEP
 
 
 ## `join` / `unjoin` (Zone Support)
@@ -383,6 +404,12 @@ For example:
 
 The following custom state variables have been added (see [_Figure 1_](#state-enhancement-screenshot) below):
 
+- `soundtouchplus_nowplaying_isadvertisement`: true / false
+  true if the currently playing source is playing an advertisment; otherwise, false.  
+  note that not all sources support advertisement detection; AFAIK, only Pandora supports this feature.
+- `soundtouchplus_nowplaying_isfavorite`: true / false
+  true if the currently playing source content is marked as a favorite; otherwise, false.  
+  note that not all sources support favorites; AFAIK, only Pandora supports this feature.
 - `soundtouchplus_source`: PRODUCT:TV  
   current source and sourceAccount selection.
 - `soundtouchplus_sound_mode`: AUDIO_MODE_DIALOG  
