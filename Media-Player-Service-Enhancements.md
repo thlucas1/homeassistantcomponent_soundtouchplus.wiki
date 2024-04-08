@@ -9,6 +9,8 @@ As a quick summary, the following options are NOT present in the original `sound
 - [Sound Modes](#select_sound_mode)
 - [State Custom Variables](#state-custom-variables)
 
+The integration also supports a number of custom services.  Check out the [Services Provided](./Services-Provided) wiki document for a complete list.
+
 The following HA media player standard features are supported by this integration:
 - BROWSE_MEDIA
 - GROUPING
