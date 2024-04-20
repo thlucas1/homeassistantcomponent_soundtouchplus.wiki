@@ -1,5 +1,192 @@
 The following dashboards are useful to me in my environment, so I thought I would post them here in case anyone else finds them useful.
 
+# Index
+* [Mini Media Player](#mini-media-player)
+* [Maxi Media Player](#maxi-media-player)
+* [SoundTouch Preset List](#preset-list)
+* [SoundTouch Music Service - Pandora List](#music-service---pandora-list)
+* [SoundTouch Recently Played List](#recently-played-list)
+
+
+## Mini Media Player
+Configuration using the [Mini Media Player](https://github.com/kalkih/mini-media-player) custom card by kalkih.
+
+Check out the [Using the Card page](https://github.com/kalkih/mini-media-player?tab=readme-ov-file#using-the-card) section for details on how to modify the look and feel of the player UI.
+
+### How it Looks
+<img src="images/HAUIDashboards/MiniMediaPlayer_withPresets.png?v01_20240420">   
+
+### Requirements
+The following are required in order to use this dashboard:
+- [Mini Media Player Custom Card](https://github.com/kalkih/mini-media-player) is used to display the player UI.  Install it via HACS using the [Install Instructions](https://github.com/kalkih/mini-media-player?tab=readme-ov-file#installation).
+
+### Lovelace UI Card Definition
+Add the following YAML to a dashboard of your choice.  
+
+This definition also contains custom shortcuts for the SoundTouch presets (1 thu 6) and various inputs (Spotify, BlueTooth, TuneIn, and Pandora).
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
+- change music service shortcuts to match your needs.
+  - (optional) change `SPOTIFY_USER_ID` to your Spotify user id.  Note that this is an ID value (e.g. `31l77y2al5lnn7mxfrmd4bpfhqke`) and not a URI value (e.g. `spotify:user:31l77y2al5lnn7mxfrmd4bpfhqke`).
+  - (optional) change `PANDORA_USER_ID` to your Pandora user id (e.g. youremail.com).
+
+```
+type: custom:mini-media-player
+entity: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+artwork: full-cover-fit
+artwork_border: true
+power_color: true
+show_source: true
+group: false
+source: icon
+info: long
+hide:
+  power: false
+  repeat: true
+  runtime: false
+  shuffle: true
+  source: false
+  volume: false
+shortcuts:
+  columns: 6
+  buttons:
+    - name: 1
+      type: service
+      id: soundtouchplus.remote_keypress
+      data:
+        entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+        key_id: PRESET_1
+        key_state: release
+    - name: 2
+      type: service
+      id: soundtouchplus.remote_keypress
+      data:
+        entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+        key_id: PRESET_2
+        key_state: release
+    - name: 3
+      type: service
+      id: soundtouchplus.remote_keypress
+      data:
+        entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+        key_id: PRESET_3
+        key_state: release
+    - name: 4
+      type: service
+      id: soundtouchplus.remote_keypress
+      data:
+        entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+        key_id: PRESET_4
+        key_state: release
+    - name: 5
+      type: service
+      id: soundtouchplus.remote_keypress
+      data:
+        entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+        key_id: PRESET_5
+        key_state: release
+    - name: 6
+      type: service
+      id: soundtouchplus.remote_keypress
+      data:
+        entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+        key_id: PRESET_6
+        key_state: release
+    - name: Spotify
+      type: service
+      id: soundtouchplus.play_contentitem
+      data:
+        entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+        source: SPOTIFY
+        source_account: SPOTIFY_USER_ID
+        location: spotify:playlist:5v5ETK9WFXAnGQ3MRubKuE
+        item_type: uri
+        is_presetable: true
+    - name: Bluetooth
+      type: service
+      id: media_player.select_source
+      data:
+        entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+        source: Bluetooth
+    - name: Tunein
+      type: service
+      id: media_player.select_source
+      data:
+        entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+        source: Tunein
+    - name: Pandora
+      type: service
+      id: media_player.select_source
+      data:
+        entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+        source: Pandora (PANDORA_USER_ID)
+```
+
+
+## Maxi Media Player
+Configuration using the [Maxi Media Player](https://github.com/punxaphil/maxi-media-player) custom card by punxaphil.
+
+Check out the [Usage](https://github.com/punxaphil/maxi-media-player?tab=readme-ov-file#usage) section for details on how to modify the look and feel of the player UI.
+
+### How it Looks
+<img src="images/HAUIDashboards/MaxiMediaPlayer.png?v01_20240420">   
+
+### Requirements
+The following are required in order to use this dashboard:
+- [Maxi Media Player Custom Card](https://github.com/punxaphil/maxi-media-player) is used to display the player UI.  Install it via HACS using the [Install Instructions](https://github.com/punxaphil/maxi-media-player?tab=readme-ov-file#installation).
+- [Card Mod](https://github.com/thomasloven/lovelace-card-mod) (optional) can be used to customize the look and feel of the card even further (colors, icon height, etc).  Install it via HACS using the [Install Instructions](https://github.com/thomasloven/lovelace-card-mod?tab=readme-ov-file#installing).
+
+### Lovelace UI Card Definition
+Add the following YAML to a dashboard of your choice.  Note that this configuration uses the `card_mod` configuration syntax to style aspects of the card.  You can remove the `card_mod` requirement for standard styling if you wish.
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
+
+```
+type: custom:maxi-media-player
+sections:
+  - player
+entities:
+  - media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+artworkAsBackground: true
+dontSwitchPlayerWhenGrouping: true
+playerVolumeOnlyAffectsMainPlayer: true
+showVolumeUpAndDownButtons: false
+hidePlayerControlPowerButton: false
+hidePlayerControlShuffleButton: true
+hidePlayerControlRepeatButton: true
+card_mod:
+  debug: false
+  style:
+    .: ''
+    mxmp-player$: |
+      mxmp-player-header {
+        background-color: rgba(var(--rgb-card-background-color), 0.8) !important;
+      }
+      mxmp-player-controls {
+        background-color: rgba(var(--rgb-card-background-color), 0.8) !important;
+      }
+    mxmp-player$ mxmp-player-controls$: |
+      .icons * {
+        --mdc-icon-button-size: 2.5rem !important;
+        --mdc-icon-size: 1.5rem !important;
+      }   
+    mxmp-player$ mxmp-player-controls$ mxmp-volume$: |
+      ha-control-slider {
+        height: 14px !important;
+      } 
+      ha-icon-button {
+        --mdc-icon-button-size: 2rem !important;
+        --mdc-icon-size: 1.5rem !important;
+      }   
+      mxmp-ha-player {
+        --mdc-icon-button-size: 2rem !important;
+        --mdc-icon-size: 1.5rem !important;
+      }
+```
+
+
 ## Preset List
 Displays the current SoundTouch preset list for a given device. 
 
