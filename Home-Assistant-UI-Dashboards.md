@@ -138,7 +138,7 @@ The following are required in order to use this dashboard:
 - [Card Mod](https://github.com/thomasloven/lovelace-card-mod) (optional) can be used to customize the look and feel of the card even further (colors, icon height, etc).  Install it via HACS using the [Install Instructions](https://github.com/thomasloven/lovelace-card-mod?tab=readme-ov-file#installing).
 
 ### Lovelace UI Card Definition
-Add the following YAML to a dashboard of your choice.  Note that this configuration uses the `card_mod` configuration syntax to style aspects of the card.  You can remove the `card_mod` requirement for standard styling if you wish.
+Add the following YAML to a dashboard of your choice.  Note that this configuration uses the `card_mod` configuration syntax to style aspects of the card.  You can remove the `card_mod` requirement for standard styling if you wish.  It also hides the repeat and shuffle player control buttons.
 
 You will need to make the following changes to the yaml:
 - change `media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
