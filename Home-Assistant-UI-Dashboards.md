@@ -9,7 +9,14 @@ The following dashboards are useful to me in my environment, so I thought I woul
 * [SoundTouch Recently Played List](#recently-played-list)
 
 ## SoundTouchPlus Card
-Check out the `SoundTouchPlus-Card` custom card, which adds HA front-end support for the SoundTouchPlus integration.
+The `SoundTouchPlus-Card` custom card adds Home Assistant front-end support for the SoundTouchPlus integration.
+
+### Features
+
+* Display / Select / Store SoundTouch Device Presets
+* Display / Select SoundTouch Device Recently Played items
+* Display / Select your Pandora Stations
+and more to come!
 
 Check out the following links for more information:
 
