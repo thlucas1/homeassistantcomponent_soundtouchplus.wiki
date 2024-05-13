@@ -207,7 +207,7 @@ card_mod:
 
 ## Preset List
 
-__NOTE__ - Due to HA template trigger sensor storage limitations (16K), it is recommended that you utilize the [SoundTouchPlus Card](#soundtouchplus-card) for display and selection of Preset content instead of the following solution.
+__NOTE__  - _Due to HA template trigger sensor storage limitations (16K), it is recommended that you utilize the [SoundTouchPlus Card](#soundtouchplus-card) for display and selection of Preset content instead of the following solution._
 
 Displays the current SoundTouch preset list for a given device. 
 
@@ -395,7 +395,7 @@ Save the following to the `\config\www\images\soundtouchplus_no_image.png` locat
 
 ## Music Service - Pandora List
 
-__NOTE__ - Due to HA template trigger sensor storage limitations (16K), it is recommended that you utilize the [SoundTouchPlus Card](#soundtouchplus-card) for display and selection of Pandora Station content instead of the following solution.
+__NOTE__  - _Due to HA template trigger sensor storage limitations (16K), it is recommended that you utilize the [SoundTouchPlus Card](#soundtouchplus-card) for display and selection of Pandora Station content instead of the following solution._
 
 Displays your collection of Pandora Music Service station favorites.
 
@@ -543,7 +543,7 @@ Save the following to the `\config\www\images\soundtouchplus_no_image.png` locat
 
 ## Recently Played List
 
-__NOTE__ - Due to HA template trigger sensor storage limitations (16K), it is recommended that you utilize the [SoundTouchPlus Card](#soundtouchplus-card) for display and selection of Reecently Played content instead of the following solution.
+__NOTE__  - _Due to HA template trigger sensor storage limitations (16K), it is recommended that you utilize the [SoundTouchPlus Card](#soundtouchplus-card) for display and selection of Recently Played content instead of the following solution._
 
 Displays the recently played content list for a given device.  
 
