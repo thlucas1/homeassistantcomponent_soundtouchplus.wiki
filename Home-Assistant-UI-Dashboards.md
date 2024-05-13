@@ -413,6 +413,11 @@ The following are required in order to use this dashboard:
 - `configuration.yaml` trigger definitions (see below).
 - `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
 
+### Limitations
+The returned list of items will be truncated if the size of the list exceeds 16k in length, which it normally does for Pandora Stations and Recently Played items.  This is due to the fact that the HA trigger sensor can only store a maximum of 16k of data in the HA state database entry.
+
+Use the [SoundTouchPlus Card](#soundtouchplus-card) instead to get around this limitation.
+
 ### configuration.yaml Changes
 The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that fires every 2 hours to update a template sensor with the music service list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
 
@@ -555,6 +560,11 @@ The following are required in order to use this dashboard:
 - `soundtouchplus_no_image.png` image to show for items that do not contain cover artwork.
 - `configuration.yaml` trigger definitions (see below).
 - `input_boolean.always_enabled_helper` must be defined as an 'always on' toggle switch.  This is defined in the [HA Configuration Helpers](http://homeassistantvm:8123/config/helpers) page as a toggle switch named `always_enabled_helper`.  Once it is defined set it to `On` and leave it on.
+
+### Limitations
+The returned list of items will be truncated if the size of the list exceeds 16k in length, which it normally does for Pandora Stations and Recently Played items.  This is due to the fact that the HA trigger sensor can only store a maximum of 16k of data in the HA state database entry.
+
+Use the [SoundTouchPlus Card](#soundtouchplus-card) instead to get around this limitation.
 
 ### configuration.yaml Changes
 The following must be added to your `configuration.yaml` (or equivalent `template` definitions file).  It is a trigger that detects when the recent list changes on the device, and updates a template sensor with the updated list.  The `HASS-Browser_Mod Custom Card` detects the change, and updates the dashboard.
