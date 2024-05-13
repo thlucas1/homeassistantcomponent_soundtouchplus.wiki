@@ -11,7 +11,7 @@ Here are a few helpful links to get you started:
 * [SoundTouch WebServices API Reference (my notes)](./SoundTouch-WebServices-API)
 * [Advanced Logging using SmartInspect](./SmartInspect-Logging-Configuration)
 
-Check out the SoundTouchPlus Card to add device specific support to your HA dashboards (Presets, Recently Played, Pandora Stations, etc):
+Also, check out the SoundTouchPlus Card to add device specific support to your HA dashboards:
 * [SoundTouchPlus Card](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus_card/wiki)
 
 ## Related Links
