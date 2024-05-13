@@ -1,7 +1,7 @@
 The following dashboards are useful to me in my environment, so I thought I would post them here in case anyone else finds them useful.
 
 # Index
-* [SoundTouchPlus-Card](#recently-played-list)
+* [SoundTouchPlus-Card](#soundtouchplus-card)
 * [Mini Media Player](#mini-media-player)
 * [Maxi Media Player](#maxi-media-player)
 * [SoundTouch Preset List](#preset-list)
