@@ -1,11 +1,22 @@
 The following dashboards are useful to me in my environment, so I thought I would post them here in case anyone else finds them useful.
 
 # Index
+* [SoundTouchPlus-Card](#recently-played-list)
 * [Mini Media Player](#mini-media-player)
 * [Maxi Media Player](#maxi-media-player)
 * [SoundTouch Preset List](#preset-list)
 * [SoundTouch Music Service - Pandora List](#music-service---pandora-list)
 * [SoundTouch Recently Played List](#recently-played-list)
+
+## SoundTouchPlus Card
+Check out the `SoundTouchPlus-Card` custom card, which adds HA front-end support for the SoundTouchPlus integration.
+
+Check out the following links for more information:
+
+- [SoundTouchPlus Card Wiki Home](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus_card/wiki)
+- [SoundTouchPlus Card Features](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus_card/wiki/Card-Features)
+- [SoundTouchPlus Card Configuration](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus_card/wiki/Configuration-Options)
+- [SoundTouchPlus Card UI Examples](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus_card/wiki/UI-Dashboards)
 
 
 ## Mini Media Player
@@ -188,6 +199,9 @@ card_mod:
 
 
 ## Preset List
+
+__NOTE__ - Due to HA template trigger sensor storage limitations (16K), it is recommended that you utilize the [SoundTouchPlus Card](#soundtouchplus-card) for display and selection of Preset content instead of the following solution.
+
 Displays the current SoundTouch preset list for a given device. 
 
 This will allow you to select a preset item for play on the device by tapping on a preset image.  
@@ -373,6 +387,9 @@ Save the following to the `\config\www\images\soundtouchplus_no_image.png` locat
 
 
 ## Music Service - Pandora List
+
+__NOTE__ - Due to HA template trigger sensor storage limitations (16K), it is recommended that you utilize the [SoundTouchPlus Card](#soundtouchplus-card) for display and selection of Pandora Station content instead of the following solution.
+
 Displays your collection of Pandora Music Service station favorites.
 
 This will allow you to select a station item for play on the device by tapping on an item image.  
@@ -513,6 +530,9 @@ Save the following to the `\config\www\images\soundtouchplus_no_image.png` locat
 
 
 ## Recently Played List
+
+__NOTE__ - Due to HA template trigger sensor storage limitations (16K), it is recommended that you utilize the [SoundTouchPlus Card](#soundtouchplus-card) for display and selection of Reecently Played content instead of the following solution.
+
 Displays the recently played content list for a given device.  
 
 This will allow you to select a preset item for play on the device by tapping on a preset image.  
