@@ -412,6 +412,16 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
 - `soundtouchplus_nowplaying_isfavorite`: true / false
   true if the currently playing source content is marked as a favorite; otherwise, false.  
   note that not all sources support favorites; AFAIK, only Pandora supports this feature.
+- `soundtouchplus_presets_lastupdated`: integer
+  epoch date when the preset list was last updated.
+- `soundtouchplus_recents_cache_enabled`: true / false
+  true if the recently played items cache is enabled; otherwise, false if disabled.
+- `soundtouchplus_recents_cache_max_items`: integer
+  maximum number of items to keep in the recently played cache file.
+- `soundtouchplus_recents_cache_lastupdated`: integer
+  epoch date when the recently played list cache was last updated.
+- `soundtouchplus_recents_lastupdated`: integer
+  epoch date when the recently played list was last updated.
 - `soundtouchplus_source`: PRODUCT:TV  
   current source and sourceAccount selection.
 - `soundtouchplus_sound_mode`: AUDIO_MODE_DIALOG  

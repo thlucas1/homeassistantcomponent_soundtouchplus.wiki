@@ -219,6 +219,61 @@ recents:
 ```
 
 
+# Get Recent List Cache
+Retrieves the cached list of recently played items that are stored on the file system.
+
+This feature overcomes the issue with the device recent list processing where the cover art url's are removed from the list.  Note that the cached recent list could be different than the device recent list, as the cache is a function of the underlying BoseSoundTouchApi and NOT the physical SoundTouch device; e.g. items played on the device outside of this API will not be stored in the cache.
+
+The cache is stored to the local file system each time an item is added to the cache.  
+The file is located in the Home Assistant configuration directory structure, specifically in the `/config/www/soundtouchplus/recently_played_cache_<DEVICE_ID>.xml` location, where DEVICE_ID is the SoundTouch device identifier (e.g. `recently_played_cache_9070658C9D4A.xml`).
+
+The maximum number of items to keep in the cache is currently set to 100.  This value is configurable in the underlying API, but I have it set to a static value for now.  Older items are automatically removed from the cache once the maximum number of items has been reached.
+
+The returned list is sorted by `@createdOn` date descending.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouch device whose recently played list cache will be retrieved.
+
+#### Example YAML
+```
+service: soundtouchplus.recent_list_cache
+data:
+  entity_id: media_player.soundtouch_livingroom
+```
+
+#### Example Response
+```
+recents:
+  recent:
+    - "@id": "2482521126"
+      "@createdOn": "1700942079"
+      "@SourceTitle": Tunein
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s309605
+        "@isPresetable": "true"
+        itemName: My Copy K-Love 90s
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s309605/images/logog.png?t=637986891960000000
+    - "@id": "2482862902"
+      "@createdOn": "1700941687"
+      "@SourceTitle": Tunein
+      ContentItem:
+        "@source": TUNEIN
+        "@type": stationurl
+        "@location": /v1/playback/station/s33828
+        "@isPresetable": "true"
+        itemName: K-LOVE Radio
+        containerArt: >-
+          http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
+...          
+```
+
+
 # Play Content Item
 Play media content from a content item source (e.g. TUNEIN station, etc) on a SoundTouch device.
 
