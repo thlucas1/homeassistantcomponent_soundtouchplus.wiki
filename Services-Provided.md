@@ -227,7 +227,7 @@ This feature overcomes the issue with the device recent list processing where th
 
 The cache is stored to the local file system each time an item is added to the cache.  The file is located in the Home Assistant configuration directory structure, specifically in the `/config/www/soundtouchplus/recently_played_cache_<DEVICE_ID>.xml` location, where DEVICE_ID is the SoundTouch device identifier (e.g. `recently_played_cache_9070658C9D4A.xml`).
 
-The maximum number of items to keep in the cache is currently set to 100.  This value is configurable in the underlying API, but I have it set to a static value for now.  Older items are automatically removed from the cache once the maximum number of items has been reached.
+The maximum number of items to keep in the cache is configured in the SoundTouchPlus device configuration options.  Older items are automatically removed from the cache once the maximum number of items has been reached.
 
 The returned list is sorted by `@createdOn` date descending.
 
