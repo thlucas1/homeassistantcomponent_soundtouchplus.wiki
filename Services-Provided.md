@@ -225,8 +225,7 @@ Retrieves the cached list of recently played items that are stored on the file s
 
 This feature overcomes the issue with the device recent list processing where the cover art url's are removed from the list.  Note that the cached recent list could be different than the device recent list, as the cache is a function of the underlying BoseSoundTouchApi and NOT the physical SoundTouch device; e.g. items played on the device outside of this API will not be stored in the cache.
 
-The cache is stored to the local file system each time an item is added to the cache.  
-The file is located in the Home Assistant configuration directory structure, specifically in the `/config/www/soundtouchplus/recently_played_cache_<DEVICE_ID>.xml` location, where DEVICE_ID is the SoundTouch device identifier (e.g. `recently_played_cache_9070658C9D4A.xml`).
+The cache is stored to the local file system each time an item is added to the cache.  The file is located in the Home Assistant configuration directory structure, specifically in the `/config/www/soundtouchplus/recently_played_cache_<DEVICE_ID>.xml` location, where DEVICE_ID is the SoundTouch device identifier (e.g. `recently_played_cache_9070658C9D4A.xml`).
 
 The maximum number of items to keep in the cache is currently set to 100.  This value is configurable in the underlying API, but I have it set to a static value for now.  Older items are automatically removed from the cache once the maximum number of items has been reached.
 
