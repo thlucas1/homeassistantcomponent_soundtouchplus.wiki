@@ -6,6 +6,7 @@ The following custom services are provided by this integration.
 * [Get Music Station List](#get-music-station-list)
 * [Get Preset List](#get-preset-list)
 * [Get Recent List](#get-recent-list)
+* [Get Recent List Cache](#get-recent-list-cache)
 * [Play Content Item](#play-content-item)
 * [Play Handoff](#play-handoff)
 * [Play TTS Message](#play-tts-message)

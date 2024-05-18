@@ -73,6 +73,11 @@ _Figure 3b - SpotifyPlus Integration Selection_
 <img src="images/DeviceConfig/OptionsForm_SpotifyMediaPlayer.png?v01_20240312">  
 
 
+### TTS Recently Played Cache Max Items
+This integer specifies the maximum number of items to store in the recently played list cache; older items are automatically removed from the cache once the maximum number of items has been reached.  A value of 1 is assigned if the value is less than 1.
+
+For more information about recently played list cache, please refer to the [Get Recent List Cache](./Services-Provided/#get-recent-list-cache) documentation.
+
 ### TTS Force Google Translate
 This boolean selector switch allows you to force all TTS announcements to use the Google Translate service when converting a text message to a playable announcement.  If set to False, the specified TTS service (e.g. Google Cloud, Amazon poly, etc) is used to convert the text.
 
