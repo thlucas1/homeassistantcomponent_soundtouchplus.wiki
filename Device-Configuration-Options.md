@@ -44,7 +44,7 @@ The SoundTouchPlus Device Options Form (Figure 3) allows you to customize variou
 
 _Figure 3 - SoundTouchPlus Device Options Form_  
 
-<img src="images/DeviceConfig/OptionsForm.png?v01_20240312">   
+<img src="images/DeviceConfig/OptionsForm.png?v01_20240520">   
 
 The following fields are available for this form:
 
