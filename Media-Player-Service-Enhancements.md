@@ -406,21 +406,23 @@ For example:
 
 The following custom state variables have been added (see [_Figure 1_](#state-enhancement-screenshot) below):
 
-- `soundtouchplus_nowplaying_isadvertisement`: true / false
+- `soundtouchplus_nowplaying_isadvertisement`: true / false  
   true if the currently playing source is playing an advertisment; otherwise, false.  
   note that not all sources support advertisement detection; AFAIK, only Pandora supports this feature.
-- `soundtouchplus_nowplaying_isfavorite`: true / false
+- `soundtouchplus_nowplaying_isfavorite`: true / false  
   true if the currently playing source content is marked as a favorite; otherwise, false.  
   note that not all sources support favorites; AFAIK, only Pandora supports this feature.
-- `soundtouchplus_presets_lastupdated`: integer
+- `soundtouchplus_polling_enabled`: true / false  
+  true if device polling is enabled; otherwise, false.  This can be a temporary condition, in that polling will be enabled if websocket support is enabled and the connection is lost / has not been re-established.  
+- `soundtouchplus_presets_lastupdated`: integer  
   epoch date when the preset list was last updated.
-- `soundtouchplus_recents_cache_enabled`: true / false
+- `soundtouchplus_recents_cache_enabled`: true / false  
   true if the recently played items cache is enabled; otherwise, false if disabled.
-- `soundtouchplus_recents_cache_max_items`: integer
+- `soundtouchplus_recents_cache_max_items`: integer  
   maximum number of items to keep in the recently played cache file.
-- `soundtouchplus_recents_cache_lastupdated`: integer
+- `soundtouchplus_recents_cache_lastupdated`: integer  
   epoch date when the recently played list cache was last updated.
-- `soundtouchplus_recents_lastupdated`: integer
+- `soundtouchplus_recents_lastupdated`: integer  
   epoch date when the recently played list was last updated.
 - `soundtouchplus_source`: PRODUCT:TV  
   current source and sourceAccount selection.
@@ -434,7 +436,9 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
   current treble level (within treble_level_range), or "not capable" if device does not support `/audioproducttonecontrols` service.
 - `soundtouchplus_tone_treble_level_range`: Min=-100, Max=100  
   current treble level range supported, or "not capable" if device does not support `/audioproducttonecontrols` service.
-
+- `soundtouchplus_websockets_enabled`: true / false  
+  true if websocket support is enabled for the device; 
+  false if device does not support websockets or if websockets were disabled during device setup.
 
 ## State Enhancement Screenshot
 
