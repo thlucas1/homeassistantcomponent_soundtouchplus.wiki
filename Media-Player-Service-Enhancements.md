@@ -427,15 +427,15 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
 - `soundtouchplus_source`: PRODUCT:TV  
   current source and sourceAccount selection.
 - `soundtouchplus_sound_mode`: AUDIO_MODE_DIALOG  
-  current selected sound_mode value, or "not capable" if `/audiodspcontrols` service not supported.
+  current selected sound_mode value, or "not capable" if device does not support the audio dsp controls service.
 - `soundtouchplus_tone_bass_level`: 25  
-  current bass level (within bass_level_range), or "not capable" if device does not support `/audioproducttonecontrols` service.
+  current bass level (within bass_level_range), or "not capable" if device does not support the audio product tone controls service.
 - `soundtouchplus_tone_bass_level_range`: Min=-100, Max=100  
-  current bass level range supported, or "not capable" if device does not support `/audioproducttonecontrols` service.
+  current bass level range supported, or "not capable" if device does not support the audio product tone controls service.
 - `soundtouchplus_tone_treble_level`: 25  
-  current treble level (within treble_level_range), or "not capable" if device does not support `/audioproducttonecontrols` service.
+  current treble level (within treble_level_range), or "not capable" if device does not support the audio product tone controls service.
 - `soundtouchplus_tone_treble_level_range`: Min=-100, Max=100  
-  current treble level range supported, or "not capable" if device does not support `/audioproducttonecontrols` service.
+  current treble level range supported, or "not capable" if device does not support the audio product tone controls service.
 - `soundtouchplus_websockets_enabled`: true / false  
   true if websocket support is enabled for the device; 
   false if device does not support websockets or if websockets were disabled during device setup.
