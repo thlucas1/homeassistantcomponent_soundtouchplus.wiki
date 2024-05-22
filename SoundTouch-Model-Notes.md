@@ -3,7 +3,7 @@ The following are notes on specific models of SoundTouch devices that I put toge
 This information will grow over time.  Please send me a message if you have information on SoundTouch models not listed below, or if something is listed incorrectly.
 
 - [SoundTouch 10](#soundtouch-10)
-- [SoundTouch 20](#soundtouch-20)
+- [SoundTouch 20, Series II](#soundtouch-20-series-ii)
 - [SoundTouch 30](#soundtouch-30)
 - [SoundTouch 300](#soundtouch-300)
 - [SoundTouch 120](#soundtouch-120)
@@ -20,8 +20,20 @@ The SoundTouch 10 supports most features of the integration.  I have 4 of these 
 - [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/soundtouch_10/troubleshooting.html)
 
 
-## SoundTouch 20
-TODO
+## SoundTouch 20, Series II
+
+### Capabilities
+TODO 
+
+### Limitations
+- device does not support websockets.  This has been confirmed by owners of this device.  
+- does not support recent list caching of played content, as websocket support is not supported.
+
+### Links (ST-20)
+- [Owners Guide](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/soundtouch_20_seriesiii_wireless_music_system/pdf/801086_og_soundtouch-20-wireless-music-system-bundle_en.pdf)
+- [Care and Maintenance](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/soundtouch_20/guides.html?category=Care%20and%20maintenance)
+- [Repair](https://support.bose.com/s/repair-and-replacement-request?language=en_US)
+- [Troubleshooting](https://support.bose.com/s/how-to-page?prodId=01t8c00000OydOQAAZ&type=Troubleshooting&category=sound&index=0&language=en_US)
 
 
 ## SoundTouch 30
