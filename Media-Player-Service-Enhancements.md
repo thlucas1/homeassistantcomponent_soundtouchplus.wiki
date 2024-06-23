@@ -7,6 +7,7 @@ As a quick summary, the following options are NOT present in the original `sound
 - [Seek Position Play](#media_seek-seek-support)
 - [Shuffle Modes](#shuffle_set-shuffle-mode)
 - [Sound Modes](#select_sound_mode)
+- [Source Select](#select_source)
 - [State Custom Variables](#state-custom-variables)
 
 The integration also supports a number of custom services.  Check out the [Services Provided](./Services-Provided) wiki document for a complete list.
