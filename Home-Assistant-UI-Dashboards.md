@@ -16,10 +16,12 @@ The `SoundTouchPlus-Card` custom card adds Home Assistant front-end support for 
 
 ### Features
 
+* Media Player UI
+* Display / Select SoundTouch Sources
 * Display / Select / Store SoundTouch Device Presets
+* Display / Select SoundTouch User Presets
 * Display / Select SoundTouch Device Recently Played items
-* Display / Select your Pandora Stations
-and more to come!
+* Display / Select Pandora Stations
 
 Check out the following links for more information:
 
