@@ -11,6 +11,9 @@ The following dashboards are useful to me in my environment, so I thought I woul
 ## SoundTouchPlus Card
 The `SoundTouchPlus-Card` custom card adds Home Assistant front-end support for the SoundTouchPlus integration.
 
+### How it Looks
+<img src="images/HAUIDashboards/SoundTouchPlusCard_Player.png?v01_20240923">   
+
 ### Features
 
 * Display / Select / Store SoundTouch Device Presets
