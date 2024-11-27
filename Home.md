@@ -1,4 +1,4 @@
-Welcome to the SoundTouchPlus custom component integration for Home Assistant wiki.
+Welcome to the SoundTouchPlus Integration custom component for Home Assistant wiki.
 
 Here are a few helpful links to get you started:
 * [Installation Instructions](./Installation-Instructions)
