@@ -8,6 +8,7 @@ This information will grow over time.  Please send me a message if you have info
 - [SoundTouch 300](#soundtouch-300)
 - [SoundTouch 120](#soundtouch-120)
 - [SoundTouch 520](#soundtouch-520)
+- [SoundTouch Wave System IV](#soundtouch-wave-system-iv)
 - [SoundTouch Wireless Adapter](#links-st-wa)
 
 ## SoundTouch 10
@@ -97,6 +98,32 @@ All of the following have been verified with service calls via the HA `Developer
 - [How To's](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/soundtouch_520/guides.html)
 - [Repair](https://www.bose.co.uk/en_gb/support/self_service/service_and_repair_request.html)
 - [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/soundtouch_520/troubleshooting.html)
+
+
+## SoundTouch Wave System IV
+The SoundTouch Wave System IV ... TODO UPDATE
+
+ utilizes the SoundTouch Wireless Adapter to provide limited functionality.  Per the manual (see [links](#links-st-520)) ... "Once you have set up SoundTouch, you can use the remote to control a subset of features on your system".
+
+Refer to the [SoundTouch Wireless Adapter](#soundtouch-wireless-adapter) section of this document for more information on the capabilities and limitations of the SoundTouch Wireless Adapter.
+
+### Capabilities
+All of the following have been verified with service calls via the HA `Developer Tools \ Services` tab by 520 owners (thank you [Bingo2023](https://github.com/Bingo2023)).
+- control power on \ off via `media_player.turn_on\turn_off` services.
+- control volume up \ down \ mute via `media_player.volume_up\down\mute` services.
+- control playback via the `media_player.media_play\pause\stop\next\etc` services (play, pause, stop, skip to the next track, etc).
+- play Presets via the `soundtouchplus.remote_keypress` service.
+- control source switch to inputs on the Wireless Adapter via `media_player.select_source` service (e.g. BLUETOOTH, AIRPLAY, etc).
+
+### Limitations
+- cannot switch to sources on the 520 main console via `media_player.select_source` service (e.g. AUX, HDMI1-5, etc).
+
+### Links (ST-520)
+- [Owners Guide](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/wave_soundtouch_music_system_iv/pdf/785177_og_wave-soundtouch-music-system-bundle_en.pdf)
+- [Downloads](https://www.bose.co.uk/en_gb/support/products/bose_speakers_support/bose_smarthome_speakers_support/wave-soundtouch-music-system/manuals_downloads.html)
+- [How To's](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/wms_soundtouch_4/guides.html)
+- [Repair](https://www.bose.co.uk/en_gb/support/self_service/service_and_repair_request.html)
+- [Troubleshooting](https://www.bose.co.uk/en_gb/support/troubleshooting/articles/productCode/wms_soundtouch_4/troubleshooting.html)
 
 
 ## SoundTouch Wireless Adapter
