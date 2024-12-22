@@ -157,6 +157,7 @@ _FYI for anyone who has the Bose 520, cinemate, ST-520, or whatever name may be 
 
 ### Limitations
 - cannot switch to sources on the main console via `media_player.select_source` service (e.g. AUX, HDMI1-5, etc).
+- state simply reports as `unknown` when the `LOCAL` source is selected.  This is not considered a bug, as the 520 does not report any detailed nowplaying information when `SOURCE="LOCAL"` (hence the unknown status). It's state is not off, but is unknown (e.g. it could be playing, paused, etc, but we don't know because it can't tell us that information).
 
 ### Links (ST-WA)
 - [Owners Guide, Series II](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/soundtouch_series_ii_wireless_adapter/pdf/st_sII_wireless_adapter_PDF_ownersguide.pdf)
