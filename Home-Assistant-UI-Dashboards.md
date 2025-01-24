@@ -249,6 +249,7 @@ You will need to make the following changes to the yaml:
 # SoundTouchPlus Preset List Update Template Sensor.
 # Triggered when the 'soundtouchplus_presets_lastupdated' state changes (or when HA starts).
 # IMPORTANT - Always set the sensor name and unique_id to match
+template:
   - trigger:
       - platform: state
         entity_id:
@@ -440,6 +441,7 @@ You will need to make the following changes to the yaml:
 # SoundTouchPlus Music Service Pandora Station List Update Trigger.
 # Triggered every 4 hours (or when HA starts) to refresh Pandora Music Service station favorites.
 # IMPORTANT - Always set the sensor name and unique_id to match in the sensor step.
+template:
   - trigger:
       - platform: time_pattern
         hours: "/4"
@@ -588,6 +590,7 @@ You will need to make the following changes to the yaml:
 # SoundTouchPlus Recent Station List Update Template Sensor.
 # Triggered when the 'soundtouchplus_recents_lastupdated' state changes (or when HA starts).
 # IMPORTANT - Always set the sensor name and unique_id to match
+template:
   - trigger:
       - platform: state
         entity_id:
