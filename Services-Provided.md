@@ -61,8 +61,43 @@ data:
 ```
 
 
+# Get Balance
+Gets the current balance configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-10 will support this if configured as a stereo pair, but the ST-300 will not.  
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `refresh` - True to query the device for realtime information and refresh the cache;
+otherwise, False to just return the cached information.
+
+#### Example YAML
+```
+action: soundtouchplus.get_balance
+data:
+  entity_id: media_player.bose_st10_1
+  refresh: false
+```
+
+#### Example Response
+```
+device_id: 9070658C9D4A
+actual: 0
+default: 0
+is_available: false
+maximum: 7
+minimum: -7
+target: 0
+```
+
+
 # Get Bass Capabilities
 Gets the current bass capability configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-10 will support this, but the ST-300 will not.  
 
 This service will return service response data.
 
