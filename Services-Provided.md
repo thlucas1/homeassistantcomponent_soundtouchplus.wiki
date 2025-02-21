@@ -3,6 +3,8 @@ The following custom services are provided by this integration.
 # Index
 * [Adjust Audio Tone Levels](#adjust-audio-tone-levels)
 * [Clear Source NowPlayingStatus](#clear-source-nowplayingstatus)
+* [Get Balance Level](#get-balance-level)
+* [Get Bass Capabilities](#get-bass-capabilities)
 * [Get Music Station List](#get-music-station-list)
 * [Get Preset List](#get-preset-list)
 * [Get Recent List](#get-recent-list)
@@ -13,17 +15,20 @@ The following custom services are provided by this integration.
 * [Play URL Media](#play-url-media)
 * [Reboot Device](#reboot-device)
 * [Remote Keypress](#remote-keypress)
+* [Set Balance Level](#set-balance-level)
+* [Set Bass Level](#set-bass-level)
 * [Snapshot Restore](#snapshot-restore)
 * [Snapshot Store](#snapshot-store)
 * [Update Source NowPlayingStatus](#update-source-nowplayingstatus)
 * [Zone Member Toggle](#zone-member-toggle)
+
 
 # Adjust Audio Tone Levels
 Adjusts the Bass and Treble values for SoundTouch devices that support the `/audioproducttonecontrols` feature.  This allows both the bass and treble values to be adjusted.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device whose audio tone levels will be adjusted.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 - bass_level - The bass level to set; range is -100 to +100.
 - treble_level - The treble level to set; range is -100 to +100.
 
@@ -56,6 +61,35 @@ data:
 ```
 
 
+# Get Bass Capabilities
+Gets the current bass capability configuration of the device.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
+- refresh - True to query the device for realtime information and refresh the cache;
+otherwise, False to just return the cached information.
+
+#### Example YAML
+```
+action: soundtouchplus.get_bass_capabilities
+data:
+  entity_id: media_player.bose_st10_1
+  refresh: false
+```
+
+#### Example Response
+```
+device_id: 5072249B7B1D
+default: 0
+is_available: true
+maximum: 0
+minimum: -9
+```
+
+
 # Get Music Station List
 Retrieves a list of your stored stations from the specified music service (e.g. PANDORA, etc).
 
@@ -67,7 +101,7 @@ This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device whose recently played list will be retrieved.  
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 - source - Music service source to navigate (e.g. 'PANDORA', etc); the value is case-sensitive, and should normally be UPPER case.  
 - source_account - Music service source account (e.g. the music service user-id).  Default is none.  
 - sort_type - Sort type used by the Music Service to sort the returned items by ('dateCreated', 'stationName'); the value is case-sensitive.
@@ -139,7 +173,7 @@ This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device whose preset list will be retrieved.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 - include_empty_slots - True (default) to include ALL preset slots (both empty and set); otherwise, False to only include preset slots that have been set.
 
 #### Example YAML
@@ -181,7 +215,7 @@ This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device whose recently played list will be retrieved.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 
 #### Example YAML
 ```
@@ -235,7 +269,7 @@ This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device whose recently played list cache will be retrieved.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 
 #### Example YAML
 ```
@@ -279,7 +313,7 @@ Play media content from a content item source (e.g. TUNEIN station, etc) on a So
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device that is currently playing.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 - name - Name of the content item.
 - source - Source to select to play the content; the value is case-sensitive, and should normally be UPPER case.
 - source_account - (optional )Source account this content item is played with.  Default is none.
@@ -494,7 +528,7 @@ into active mode, and the first second of the played message is lost.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device to play the message.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 - message - The message that will be converted from text to speech and played on the device.
 - artist - (optional) The message text that will appear in the NowPlaying Artist node; if omitted, default is "TTS Notification".
 - album - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Google TTS".
@@ -541,7 +575,7 @@ Play media content from a URL on a SoundTouch device.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device to play the media.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 - url - The url to play; value must start with http or https.
 - artist - (optional) The message text that will appear in the NowPlaying Artist node; if omitted, default is "Unknown Artist".
 - album - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Unknown Album".
@@ -596,7 +630,7 @@ If successful, all communication with the device will be lost while the device i
 
 #### Parameters
 All parameters are required unless otherwise noted.  
-- entity_id - Entity ID of the SoundTouch device to be controlled.  
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 - port - SSH port to connect to; default is 17000.  
 
 #### Example YAML
@@ -615,7 +649,7 @@ Note that some keys on the SoundTouch remote control are not sent to the SoundTo
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device to be controlled.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 - key_id - SoundTouch remote control key identifier. 
 - key_state - SoundTouch remote control key state.  Most key identifiers will use 'both' for state; the 'PRESET_n' key identifiers use 'press' to store a preset, and 'release' to select (or play) a preset.
 
@@ -654,6 +688,46 @@ data:
 ```
 
 
+# Set Balance Level
+Sets the device balance level to the given level for SoundTouch devices that support the `/balance` feature.
+
+This service only works if the device is configured as part of a stereo pair.
+
+The argument level range can vary by device; use the [Get Balance Level](#get-balance-level) service to determine if the device has the capability to adjust the balance, as well as the allowable range (minimum, maximum, default) levels.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
+- level - Balance level to set, usually in the range of -7 (left) to 7 (right).
+
+#### Example YAML
+```
+action: soundtouchplus.set_balance_level
+data:
+  entity_id: media_player.soundtouch_10
+  level: 0
+```
+
+
+# Set Bass Level
+Sets the device bass level to the given level for SoundTouch devices that support the `/bass` feature.
+
+The argument level range can vary by device; use the [Get Bass Capabilities](#get-bass-capabilities) method to retrieve the allowable range for a device.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
+- level - Bass level to set, usually in the range of -9 (no bass) to 0 (full bass).
+
+#### Example YAML
+```
+action: soundtouchplus.set_bass_level
+data:
+  entity_id: media_player.soundtouch_10
+  level: -5
+```
+
+
 # Snapshot Restore
 Restore SoundTouch device settings from a snapshot.
 
@@ -665,7 +739,7 @@ The following settings will be restored from the snapshot:
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device whose settings will be restored from a snapshot.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 - restore_volume - Indicates if the volume also needs to be restored (True, default) or not (False).
 
 #### Example YAML
@@ -696,7 +770,7 @@ The following settings will be stored in the snapshot:
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouch device whose settings will be stored to a snapshot.
+- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
 
 #### Example YAML
 ```
