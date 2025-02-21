@@ -3,6 +3,7 @@ The following custom services are provided by this integration.
 # Index
 * [Adjust Audio Tone Levels](#adjust-audio-tone-levels)
 * [Clear Source NowPlayingStatus](#clear-source-nowplayingstatus)
+* [Get Audio Product Tone Controls](#get-audio-product-tone-controls)
 * [Get Balance](#get-balance)
 * [Get Bass Capabilities](#get-bass-capabilities)
 * [Get Music Station List](#get-music-station-list)
@@ -15,6 +16,7 @@ The following custom services are provided by this integration.
 * [Play URL Media](#play-url-media)
 * [Reboot Device](#reboot-device)
 * [Remote Keypress](#remote-keypress)
+* [Set Audio Product Tone Controls](#set-audio-product-tone-controls)
 * [Set Balance Level](#set-balance-level)
 * [Set Bass Level](#set-bass-level)
 * [Snapshot Restore](#snapshot-restore)
@@ -58,6 +60,44 @@ data:
   entity_id: media_player.soundtouch_livingroom
   source: PRODUCT
   source_account: TV
+```
+
+
+# Get Audio Product Tone Controls
+Gets the current audio product tone controls configuration for SoundTouch devices that support the `/audioproducttonecontrols` feature.  
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `refresh` - True to query the device for realtime information and refresh the cache;
+otherwise, False to just return the cached information.
+
+#### Example YAML
+```
+action: soundtouchplus.get_audio_product_tone_controls
+data:
+  entity_id: media_player.soundtouch_livingroom
+  refresh: true
+```
+
+#### Example Response
+```
+bass:
+  control_type: bass
+  min_value: -100
+  max_value: 100
+  step: 25
+  value: 75
+treble:
+  control_type: treble
+  min_value: -100
+  max_value: 100
+  step: 25
+  value: 75
 ```
 
 
@@ -720,6 +760,27 @@ data:
   entity_id: media_player.soundtouch_10
   key_id: PRESET_2
   key_state: release
+```
+
+
+# Set Audio Product Tone Controls
+Sets the current audio product tone controls configuration for SoundTouch devices that support the `/audioproducttonecontrols` feature.  
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `bass_level` - The bass level to set; range is -100 to +100.
+- `treble_level` - The treble level to set; range is -100 to +100.
+
+#### Example YAML
+```
+service: soundtouchplus.set_audio_product_tone_controls
+data:
+  entity_id: media_player.soundtouch_livingroom
+  bass_level: 50
+  treble_level: 50
 ```
 
 
