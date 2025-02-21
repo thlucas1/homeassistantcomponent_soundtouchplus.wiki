@@ -3,7 +3,7 @@ The following custom services are provided by this integration.
 # Index
 * [Adjust Audio Tone Levels](#adjust-audio-tone-levels)
 * [Clear Source NowPlayingStatus](#clear-source-nowplayingstatus)
-* [Get Balance Level](#get-balance-level)
+* [Get Balance](#get-balance)
 * [Get Bass Capabilities](#get-bass-capabilities)
 * [Get Music Station List](#get-music-station-list)
 * [Get Preset List](#get-preset-list)
@@ -28,9 +28,9 @@ Adjusts the Bass and Treble values for SoundTouch devices that support the `/aud
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- bass_level - The bass level to set; range is -100 to +100.
-- treble_level - The treble level to set; range is -100 to +100.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `bass_level` - The bass level to set; range is -100 to +100.
+- `treble_level` - The treble level to set; range is -100 to +100.
 
 #### Example YAML
 ```
@@ -47,9 +47,9 @@ Clears the NowPlayingStatus object for a given source and sourceAccount.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- source - Source input this content item is played with (case-sensitive).
-- source_account - Source account this content item is played with (case-sensitive).
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `source` - Source input this content item is played with (case-sensitive).
+- `source_account` - Source account this content item is played with (case-sensitive).
 
 #### Example YAML
 ```
@@ -68,8 +68,8 @@ This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- refresh - True to query the device for realtime information and refresh the cache;
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `refresh` - True to query the device for realtime information and refresh the cache;
 otherwise, False to just return the cached information.
 
 #### Example YAML
@@ -101,10 +101,10 @@ This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- source - Music service source to navigate (e.g. 'PANDORA', etc); the value is case-sensitive, and should normally be UPPER case.  
-- source_account - Music service source account (e.g. the music service user-id).  Default is none.  
-- sort_type - Sort type used by the Music Service to sort the returned items by ('dateCreated', 'stationName'); the value is case-sensitive.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `source` - Music service source to navigate (e.g. 'PANDORA', etc); the value is case-sensitive, and should normally be UPPER case.  
+- `source_account` - Music service source account (e.g. the music service user-id).  Default is none.  
+- `sort_type` - Sort type used by the Music Service to sort the returned items by ('dateCreated', 'stationName'); the value is case-sensitive.
 
 #### Example YAML
 ```
@@ -173,8 +173,8 @@ This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- include_empty_slots - True (default) to include ALL preset slots (both empty and set); otherwise, False to only include preset slots that have been set.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `include_empty_slots` - True (default) to include ALL preset slots (both empty and set); otherwise, False to only include preset slots that have been set.
 
 #### Example YAML
 ```
@@ -215,7 +215,7 @@ This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
 
 #### Example YAML
 ```
@@ -269,7 +269,7 @@ This service will return service response data.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
 
 #### Example YAML
 ```
@@ -313,14 +313,14 @@ Play media content from a content item source (e.g. TUNEIN station, etc) on a So
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- name - Name of the content item.
-- source - Source to select to play the content; the value is case-sensitive, and should normally be UPPER case.
-- source_account - (optional )Source account this content item is played with.  Default is none.
-- item_type - Type of content item to play; the value is case-sensitive, and should normally be lower case.
-- location - A direct link to the media content that will be played.  This value should be enclosed in single quotes, as Home Assistant sometimes will try to interpret it as an integer if it's all numeric.
-- container_art - A direct link to the container art (if present).
-- is_presetable - true if this item can be saved as a Preset; otherwise, false.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `name` - Name of the content item.
+- `source` - Source to select to play the content; the value is case-sensitive, and should normally be UPPER case.
+- `source_account` - (optional )Source account this content item is played with.  Default is none.
+- `item_type` - Type of content item to play; the value is case-sensitive, and should normally be lower case.
+- `location` - A direct link to the media content that will be played.  This value should be enclosed in single quotes, as Home Assistant sometimes will try to interpret it as an integer if it's all numeric.
+- `container_art` - A direct link to the container art (if present).
+- `is_presetable` - true if this item can be saved as a Preset; otherwise, false.
 
 #### Example YAML - DLNA
 ```
@@ -479,10 +479,10 @@ Handoff playing source from one SoundTouch device to another.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id_from - Entity ID of the SoundTouch device that is currently playing.
-- entity_id_to - Entity ID of the SoundTouch device that needs to play what the 'from' device is currently playing.
-- restore_volume - True to handoff the FROM device volume level to the TO device; False (default) to leave the TO device volume level as-is.
-- snapshot_only - True to only handoff the snapshot and not trigger the restore and power off; False (default) to handoff the snapshot, restore it, and power off the FROM device.
+- `entity_id_from` - Entity ID of the SoundTouch device that is currently playing.
+- `entity_id_to` - Entity ID of the SoundTouch device that needs to play what the 'from' device is currently playing.
+- `restore_volume` - True to handoff the FROM device volume level to the TO device; False (default) to leave the TO device volume level as-is.
+- `snapshot_only` - True to only handoff the snapshot and not trigger the restore and power off; False (default) to handoff the snapshot, restore it, and power off the FROM device.
 
 #### Example YAML
 ```
@@ -528,15 +528,15 @@ into active mode, and the first second of the played message is lost.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- message - The message that will be converted from text to speech and played on the device.
-- artist - (optional) The message text that will appear in the NowPlaying Artist node; if omitted, default is "TTS Notification".
-- album - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Google TTS".
-- track - (optional) The message text that will appear in the NowPlaying Track node; if omitted, default is the message value.
-- tts_url - (optional) The Text-To-Speech url used to translate the message.  The value should contain a "{saytext}" format parameter, that will be used to insert the encoded message text.  
-default: `http://translate.google.com/translate_tts?ie=UTF-8&tl=EN&client=tw-ob&q={saytext}``
-- volume_level - (optional) The temporary volume level that will be used when the message is played.  Specify a value of zero to play at the current volume.  Default is zero, range is 0 to 100.
-- app_key - (optional) Bose Developer API application key; if omitted, defaults to a pre-defined App Developer Key.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `message` - The message that will be converted from text to speech and played on the device.
+- `artist` - (optional) The message text that will appear in the NowPlaying Artist node; if omitted, default is "TTS Notification".
+- `album` - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Google TTS".
+- `track` - (optional) The message text that will appear in the NowPlaying Track node; if omitted, default is the message value.
+- `tts_url` - (optional) The Text-To-Speech url used to translate the message.  The value should contain a "{saytext}" format parameter, that will be used to insert the encoded message text.  
+default: `http://translate.google.com/translate_tts?ie=UTF-8&tl=EN&client=tw-ob&q={saytext}`
+- `volume_level` - (optional) The temporary volume level that will be used when the message is played.  Specify a value of zero to play at the current volume.  Default is zero, range is 0 to 100.
+- `app_key` - (optional) Bose Developer API application key; if omitted, defaults to a pre-defined App Developer Key.
 
 #### Example YAML
 ```
@@ -575,14 +575,14 @@ Play media content from a URL on a SoundTouch device.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- url - The url to play; value must start with http or https.
-- artist - (optional) The message text that will appear in the NowPlaying Artist node; if omitted, default is "Unknown Artist".
-- album - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Unknown Album".
-- track - (optional) The message text that will appear in the NowPlaying Track node; if omitted, default is "Unknown Track".
-- volume_level - (optional) The temporary volume level that will be used when the media is played.  Specify a value of zero to play at the current volume.  Default is zero, range is 0 - 100.
-- app_key - (optional) Bose Developer API application key; if omitted, defaults to a pre-defined App Developer Key.
-- get_metadata_from_url_file - (optional) If True, the artist, album, and song title metadata details will be retrieved from the ID3 header of the url content (if available); otherwise, False to use the artist, album, and song title arguments specified.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `url` - The url to play; value must start with http or https.
+- `artist` - (optional) The message text that will appear in the NowPlaying Artist node; if omitted, default is "Unknown Artist".
+- `album` - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Unknown Album".
+- `track` - (optional) The message text that will appear in the NowPlaying Track node; if omitted, default is "Unknown Track".
+- `volume_level` - (optional) The temporary volume level that will be used when the media is played.  Specify a value of zero to play at the current volume.  Default is zero, range is 0 - 100.
+- `app_key` - (optional) Bose Developer API application key; if omitted, defaults to a pre-defined App Developer Key.
+- `get_metadata_from_url_file` - (optional) If True, the artist, album, and song title metadata details will be retrieved from the ID3 header of the url content (if available); otherwise, False to use the artist, album, and song title arguments specified.
 
 #### Example YAML
 ```
@@ -630,8 +630,8 @@ If successful, all communication with the device will be lost while the device i
 
 #### Parameters
 All parameters are required unless otherwise noted.  
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- port - SSH port to connect to; default is 17000.  
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `port` - SSH port to connect to; default is 17000.  
 
 #### Example YAML
 ```
@@ -649,9 +649,9 @@ Note that some keys on the SoundTouch remote control are not sent to the SoundTo
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- key_id - SoundTouch remote control key identifier. 
-- key_state - SoundTouch remote control key state.  Most key identifiers will use 'both' for state; the 'PRESET_n' key identifiers use 'press' to store a preset, and 'release' to select (or play) a preset.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `key_id` - SoundTouch remote control key identifier. 
+- `key_state` - SoundTouch remote control key state.  Most key identifiers will use 'both' for state; the 'PRESET_n' key identifiers use 'press' to store a preset, and 'release' to select (or play) a preset.
 
 #### Example YAML
 ```
@@ -693,12 +693,12 @@ Sets the device balance level to the given level for SoundTouch devices that sup
 
 This service only works if the device is configured as part of a stereo pair.
 
-The argument level range can vary by device; use the [Get Balance Level](#get-balance-level) service to determine if the device has the capability to adjust the balance, as well as the allowable range (minimum, maximum, default) levels.
+The argument level range can vary by device; use the [Get Balance](#get-balance) service to determine if the device has the capability to adjust the balance, as well as the allowable range (minimum, maximum, default) levels.
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- level - Balance level to set, usually in the range of -7 (left) to 7 (right).
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `level` - Balance level to set, usually in the range of -7 (left) to 7 (right).
 
 #### Example YAML
 ```
@@ -716,8 +716,8 @@ The argument level range can vary by device; use the [Get Bass Capabilities](#ge
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- level - Bass level to set, usually in the range of -9 (no bass) to 0 (full bass).
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `level` - Bass level to set, usually in the range of -9 (no bass) to 0 (full bass).
 
 #### Example YAML
 ```
@@ -739,8 +739,8 @@ The following settings will be restored from the snapshot:
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
-- restore_volume - Indicates if the volume also needs to be restored (True, default) or not (False).
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `restore_volume` - Indicates if the volume also needs to be restored (True, default) or not (False).
 
 #### Example YAML
 ```
@@ -770,7 +770,7 @@ The following settings will be stored in the snapshot:
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id - Entity ID of the SoundTouchPlus device that will process the request.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
 
 #### Example YAML
 ```
@@ -858,8 +858,8 @@ Toggles the given zone member to or from the master device's zone.  A new zone w
 
 #### Parameters
 All parameters are required unless otherwise noted.
-- entity_id_master - Entity ID of the SoundTouch device master zone.
-- entity_id_member - Entity ID of the SoundTouch device that will be toggled to or from the master zone.
+- `entity_id_master` - Entity ID of the SoundTouch device master zone.
+- `entity_id_member` - Entity ID of the SoundTouch device that will be toggled to or from the master zone.
 
 #### Example YAML
 ```
