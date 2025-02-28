@@ -10,6 +10,7 @@ The following custom services are provided by this integration.
 * [Get Preset List](#get-preset-list)
 * [Get Recent List](#get-recent-list)
 * [Get Recent List Cache](#get-recent-list-cache)
+* [Get Supported URLs](#get-supported-urls)
 * [Play Content Item](#play-content-item)
 * [Play Handoff](#play-handoff)
 * [Play TTS Message](#play-tts-message)
@@ -380,6 +381,45 @@ recents:
         containerArt: >-
           http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
 ...          
+```
+
+
+# Get Supported URLs
+Gets the supported urls configuration of the device.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `refresh` - True to query the device for realtime information and refresh the cache;
+otherwise, False to just return the cached information.
+
+#### Example YAML
+```
+action: soundtouchplus.get_supported_urls
+data:
+  entity_id: media_player.bose_st10_1
+  refresh: false
+```
+
+#### Example Response
+```
+device_id: 9070658C9D4A
+urls:
+  - location: /addGroup
+  - location: /addStation
+  - location: /addWirelessProfile
+  - location: /addZoneSlave
+  - location: /balance
+  - location: /bass
+  - location: /bassCapabilities
+  - location: /bluetoothInfo
+  - location: /bookmark
+  - location: /cancelPairLightswitch
+  - location: /capabilities
+  - location: /clearBluetoothPaired
+...
 ```
 
 
