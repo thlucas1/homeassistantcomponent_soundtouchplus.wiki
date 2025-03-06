@@ -20,6 +20,7 @@ The following custom services are provided by this integration.
 * [Play URL Media](#play-url-media)
 * [Reboot Device](#reboot-device)
 * [Remote Keypress](#remote-keypress)
+* [Set Audio DSP Controls](#set-audio-dsp-controls)
 * [Set Audio Product Tone Controls](#set-audio-product-tone-controls)
 * [Set Balance Level](#set-balance-level)
 * [Set Bass Level](#set-bass-level)
@@ -1058,6 +1059,27 @@ data:
   entity_id: media_player.soundtouch_10
   key_id: PRESET_2
   key_state: release
+```
+
+
+# Set Audio DSP Controls
+Sets the current audio dsp controls configuration for SoundTouch devices that support the `/audiodspcontrols` feature.  
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `audio_mode` - Audio mode value (e.g. "AUDIO_MODE_NORMAL", "AUDIO_MODE_DIALOG", etc).
+- `video_sync_audio_delay` - Video syncronization audio delay value (in milliseconds). Suggested range is 0 - 250ms, in increments of 10.
+
+#### Example YAML
+```
+service: soundtouchplus.set_audio_dsp_controls
+data:
+  entity_id: media_player.soundtouch_livingroom
+  audio_mode: AUDIO_MODE_NORMAL
+  video_sync_audio_delay: 0
 ```
 
 
