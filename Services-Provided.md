@@ -3,9 +3,12 @@ The following custom services are provided by this integration.
 # Index
 * [Adjust Audio Tone Levels](#adjust-audio-tone-levels)
 * [Clear Source NowPlayingStatus](#clear-source-nowplayingstatus)
+* [Get Audio DSP Controls](#get-audio-dsp-controls)
 * [Get Audio Product Tone Controls](#get-audio-product-tone-controls)
 * [Get Balance](#get-balance)
 * [Get Bass Capabilities](#get-bass-capabilities)
+* [Get Bass Level](#get-bass-level)
+* [Get Device Information](#get-device-information)
 * [Get Music Station List](#get-music-station-list)
 * [Get Preset List](#get-preset-list)
 * [Get Recent List](#get-recent-list)
@@ -61,6 +64,35 @@ data:
   entity_id: media_player.soundtouch_livingroom
   source: PRODUCT
   source_account: TV
+```
+
+
+# Get Audio DSP Controls
+Gets the current audio dsp controls configuration for SoundTouch devices that support the `/audiodspcontrols` feature.  
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `refresh` - True to query the device for realtime information and refresh the cache;
+otherwise, False to just return the cached information.
+
+#### Example YAML
+```
+action: soundtouchplus.get_audio_dsp_controls
+data:
+  entity_id: media_player.soundtouch_livingroom
+  refresh: true
+```
+
+#### Example Response
+```
+audio_mode: AUDIO_MODE_DIRECT
+supported_audio_modes: AUDIO_MODE_NORMAL|AUDIO_MODE_DIALOG
+video_sync_audio_delay: 0
 ```
 
 
@@ -125,7 +157,7 @@ data:
 
 #### Example Response
 ```
-device_id: 9070658C9D4A
+device_id: 9030618C7D4C
 actual: 0
 default: 0
 is_available: false
@@ -163,6 +195,232 @@ default: 0
 is_available: true
 maximum: 0
 minimum: -9
+```
+
+
+# Get Bass Level
+Gets the current bass configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-10 will support this, but the ST-300 will not.  
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `refresh` - True to query the device for realtime information and refresh the cache;
+otherwise, False to just return the cached information.
+
+#### Example YAML
+```
+action: soundtouchplus.get_bass_level
+data:
+  entity_id: media_player.bose_st10_1
+  refresh: true
+```
+
+#### Example Response
+```
+device_id: 9030618C7D4C
+actual: 0
+target: 0
+```
+
+
+# Get Device Information
+Gets information about the device.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+
+#### Example YAML
+```
+action: soundtouchplus.get_device_info
+data:
+  entity_id: media_player.bose_st10_1
+  refresh: true
+```
+
+#### Example Response
+```
+device_id: A8EB31B0B723
+device_name: Bose-ST300
+device_type: SoundTouch 300
+country_code: US
+connect_timeout: 30
+host: 192.168.1.80
+ip_port: 8090
+log_read_url: http://192.168.1.80/logread.dat
+mac_address: A8EB31B0B723
+module_type: sm2
+pts_url: http://192.168.1.80/pts.dat
+region_code: US
+streaming_account_uuid: "1234567"
+streaming_url: https://streaming.bose.com
+upnp_url: http://192.168.1.80:8091/XD/BO5EBO5E-F00D-F00D-FEED-A8EB31B0B723.xml
+variant: ginger
+variant_mode: noap
+components:
+  - component_category: SCM
+    software_version: 27.0.6.46330.5043500 epdbuild.trunk.hepdswbld04.2022-08-04T11:20:29
+    serial_number: A8EB31B0B723
+  - component_category: PackagedProduct
+    software_version: 1.16.7.5043495
+    serial_number: 073992P72221440AE
+  - component_category: F0
+    software_version: 1.8.1.12410
+    serial_number: n/a
+  - component_category: BLOB
+    software_version: 1.16.7.5043495
+    serial_number: n/a
+  - component_category: LPM
+    software_version: "1.16.7.12619: 2021-06-15T12:16:01 (Release)"
+    serial_number: n/a
+  - component_category: LPMBL
+    software_version: 1.0.0.7617
+    serial_number: n/a
+  - component_category: LLW
+    software_version: "25"
+    serial_number: n/a
+  - component_category: DSP
+    software_version: 1.9.12.12429
+    serial_number: n/a
+  - component_category: HDMI
+    software_version: 1.00.21.20
+    serial_number: n/a
+  - component_category: BASS
+    software_version: 01.09.15
+    serial_number: n/a
+network_info:
+  - mac_address: A8EB31B0B723
+    ip_address: 192.168.1.80
+    type_value: SCM
+  - mac_address: A43739210527
+    ip_address: 192.168.1.80
+    type_value: SMSC
+supported_uris:
+  - addGroup
+  - addStation
+  - addWirelessProfile
+  - addZoneSlave
+  - audiodspcontrols
+  - audioproductlevelcontrols
+  - audioproducttonecontrols
+  - audiospeakerattributeandsetting
+  - balance
+  - bass
+  - bassCapabilities
+  - bluetoothInfo
+  - bookmark
+  - cancelPairLightswitch
+  - capabilities
+  - clearBluetoothPaired
+  - clearPairedList
+  - clockDisplay
+  - clockTime
+  - criticalError
+  - DSPMonoStereo
+  - enterBluetoothPairing
+  - enterPairingMode
+  - factoryDefault
+  - genreStations
+  - getActiveWirelessProfile
+  - getBCOReset
+  - getGroup
+  - getZone
+  - info
+  - introspect
+  - key
+  - language
+  - listMediaServers
+  - lowPowerStandby
+  - marge
+  - masterMsg
+  - name
+  - nameSource
+  - navigate
+  - netStats
+  - networkInfo
+  - notification
+  - nowPlaying
+  - nowSelection
+  - pairLightswitch
+  - pdo
+  - performWirelessSiteSurvey
+  - playbackRequest
+  - playNotification
+  - powerManagement
+  - powersaving
+  - presets
+  - productcechdmicontrol
+  - producthdmiassignmentcontrols
+  - pushCustomerSupportInfoToMarge
+  - rebroadcastlatencymode
+  - recents
+  - removeGroup
+  - removeMusicServiceAccount
+  - removePreset
+  - removeStation
+  - removeZoneSlave
+  - requestToken
+  - search
+  - searchStation
+  - select
+  - selectLastSoundTouchSource
+  - selectLastSource
+  - selectLastWiFiSource
+  - selectLocalSource
+  - selectPreset
+  - serviceAvailability
+  - setBCOReset
+  - setComponentSoftwareVersion
+  - setMargeAccount
+  - setMusicServiceAccount
+  - setMusicServiceOAuthAccount
+  - setPairedStatus
+  - setPairingStatus
+  - setProductSerialNumber
+  - setProductSoftwareVersion
+  - setup
+  - setWiFiRadio
+  - setZone
+  - slaveMsg
+  - soundTouchConfigurationStatus
+  - sourceDiscoveryStatus
+  - sources
+  - speaker
+  - standby
+  - stationInfo
+  - storePreset
+  - supportedURLs
+  - swUpdateAbort
+  - swUpdateCheck
+  - swUpdateQuery
+  - swUpdateStart
+  - systemtimeout
+  - systemtimeoutcontrol
+  - test
+  - trackInfo
+  - updateGroup
+  - userActivity
+  - userPlayControl
+  - userRating
+  - userTrackControl
+  - volume
+unknown_url_names:
+  - now_playing
+unsupported_url_names:
+  - AbortSoftwareUpdate
+  - addStereoPair
+  - art
+  - removeStereoPair
+  - services
+  - setPower
+  - SoftwareUpdateExit
+  - StartSoftwareUpdate
 ```
 
 
@@ -335,7 +593,7 @@ Retrieves the cached list of recently played items that are stored on the file s
 
 This feature overcomes the issue with the device recent list processing where the cover art url's are removed from the list.  Note that the cached recent list could be different than the device recent list, as the cache is a function of the underlying BoseSoundTouchApi and NOT the physical SoundTouch device; e.g. items played on the device outside of this API will not be stored in the cache.
 
-The cache is stored to the local file system each time an item is added to the cache.  The file is located in the Home Assistant configuration directory structure, specifically in the `/config/www/soundtouchplus/recently_played_cache_<DEVICE_ID>.xml` location, where DEVICE_ID is the SoundTouch device identifier (e.g. `recently_played_cache_9070658C9D4A.xml`).
+The cache is stored to the local file system each time an item is added to the cache.  The file is located in the Home Assistant configuration directory structure, specifically in the `/config/www/soundtouchplus/recently_played_cache_<DEVICE_ID>.xml` location, where DEVICE_ID is the SoundTouch device identifier (e.g. `recently_played_cache_9030618C7D4C.xml`).
 
 The maximum number of items to keep in the cache is configured in the SoundTouchPlus device configuration options.  Older items are automatically removed from the cache once the maximum number of items has been reached.
 
@@ -405,7 +663,7 @@ data:
 
 #### Example Response
 ```
-device_id: 9070658C9D4A
+device_id: 9030618C7D4C
 urls:
   - location: /addGroup
   - location: /addStation
