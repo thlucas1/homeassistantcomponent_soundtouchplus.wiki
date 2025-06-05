@@ -16,7 +16,7 @@ SmartInspect logging is controlled for the integration by creating a configurati
 SmartInspect logging CANNOT log data from other applications or Home Assistant base code.  The information logged by the integration is controlled by lines of code embedded in the integration source code.  It's the same thing as using a standard Python logger - it won't log anything unless you tell it to via coding.
 
 > [!WARNING]
-> The resulting logs could contain sensitive information that is logged by the integration: login credentials, authentication tokens, etc.  Just be aware of this prior to attaching the file to a public forum.  I also recommend using the supported `encrypt=true` option to ensure the file contents are encrypted.
+> The resulting logs could contain sensitive information that is logged by the integration: login credentials, authentication tokens, etc.  Just be aware of this prior to attaching the file to a public forum.  Note that encryption options are not supported when used with Home Assistant, as encryption is only supported for single-threaded processes.
 
 ## SmartInspect Redistributable Console Viewer
 
@@ -51,13 +51,11 @@ Using your editor of choice, create a new file in the HA configuration folder pa
 ; remove the semi-colon (;) from a single "Connections = " line below to enable the option.
 ; only one "Connections = " line below can be active.
 ; - Log to SmartInspect Console Viewer running on the specified network address.
-Connections = tcp(host=192.168.1.1,port=4228,timeout=30000,reconnect=true,reconnect.interval=10s,async.enabled=true)
+Connections = tcp(host=192.168.1.1,port=4228,timeout=30000,reconnect=true,reconnect.interval=10s,async.enabled=false)
 ; - Log to a file, keeping 3 days worth of logs, with a new log file created each day.
 ;Connections = file(filename="/config/smartinspect.sil", rotate=daily, maxparts=3, append=true)
-; - Log to an encrypted file, keeping 3 days worth of logs, with a new log file created each day.
-;Connections = file(filename="/config/smartinspectEncrypted.sil", encrypt=true, key="1234567890123456", rotate=daily, maxparts=3, append=true)
 ; - Log to SmartInspect Console Viewer AND to a local log file.
-;Connections = tcp(host=192.168.1.1,port=4228,timeout=5000,reconnect=true,reconnect.interval=10s,async.enabled=true), file(filename="/config/smartinspect.sil",rotate=daily,maxparts=3,append=true)
+;Connections = tcp(host=192.168.1.1,port=4228,timeout=5000,reconnect=true,reconnect.interval=10s,async.enabled=false), file(filename="/config/smartinspect.sil",rotate=daily,maxparts=3,append=true)
 
 ; SmartInspect Logging Configuration General settings.
 Enabled = True
@@ -77,25 +75,11 @@ SessionDefaults.ColorBG = 0xFFFFFF
 ;Session.Main.Active = True
 ;Session.Main.Level = Verbose
 ;Session.Main.ColorBG = 0xFFFFFF
-
-; configure SoundTouchPlus integration sessions.
-Session.custom_components.soundtouchplus.ColorBG = 0x1AAE54
-Session.custom_components.soundtouchplus.config_flow.ColorBG = 0x1AAE54
-Session.custom_components.soundtouchplus.media_player.ColorBG = 0x40A9FB
-
-; configure bosesoundtouchapi package sessions.
-Session.bosesoundtouchapi.soundtouchdiscovery.ColorBG = 0xFBD340
-Session.bosesoundtouchapi.websockets.soundtouchwebsocket.ColorBG = 0xFBD340
-
-; configure SpotifyPlus integration sessions.
-Session.custom_components.spotifyplus.ColorBG = 0x1AAE54
-Session.custom_components.spotifyplus.config_flow.ColorBG = 0x1AAE54
-Session.custom_components.spotifyplus.media_player.ColorBG = 0x40A9FB
 ```
 
 The settings (as listed above) tell SmartInspect to route all logging activity to an SI Console viewer that is running on a Windows OS machine IP address of 192.168.1.1.  Tracing is enabled (e.g. `Enabled=True`) with a verbose logging level (e.g. `Level=Verbose`).
 
-If you prefer not to log packets over the network, then adjust the `Connection =` setting by commenting out (semi-colon ';' in position 1) the option you don't want and uncommenting the one you DO want.  I have included several commented `Connection =` options to route log data to various types of connections, including encrypted files.
+If you prefer not to log packets over the network, then adjust the `Connection =` setting by commenting out (semi-colon ';' in position 1) the option you don't want and uncommenting the one you DO want.  I have included several commented `Connection =` options to route log data to various types of connections.
 
 SmartInspect Logging support can be turned on and off for the integration without restarting Home Assistant.  Just set `Enabled=True` or `Enabled=False` and save the file.  The SmartInspect logger will detect the change, and reload the configuration to enable or disable logging immediately.
 
@@ -122,10 +106,13 @@ Using your editor of choice, create a new file in the HA configuration folder pa
 ``` ini
 ; smartinspect.cfg
 ; SmartInspect Configuration File settings.
+; Used by the following custom integrations:
+; - SpotifyPlus
+; - SoundTouchPlus
 
 ; SmartInspect Logging output settings.
-; - Log to a encrypted file, keeping 3 days worth of logs, with a new log file created each day.
-Connections = file(filename="/config/smartinspect.sil", encrypt=true, key="123456", rotate=daily, maxparts=3, append=true)
+; - Log to a file, keeping 3 days worth of logs, with a new log file created each day.
+Connections = file(filename="/config/smartinspect.sil", rotate=daily, maxparts=3, append=true)
 
 ; SmartInspect Logging Configuration General settings.
 Enabled = True
@@ -140,11 +127,14 @@ SessionDefaults.Level = Verbose
 SessionDefaults.ColorBG = 0xFFFFFF
 ```
 
-You can select your own encryption key by changing the `key="123456"` value to the key of your choice (e.g. key="8675309").  The `key` value cannot exceed 16 characters.
+Note that `encrypt=true` option cannot be specified for Home Assistant tracing connections, as encryption is only supported for single-threaded processes.
 
 Restart Home Assistant, waiting for the "Home Assistant has started" message to appear in the browser window (e.g. restarted fully).  This will allow the integration you are tracing time to fully start.
 
-This should generate a new (encrypted) trace file in the config folder with a date stamp suffix (e.g. `/config/smartinspect-yyyy-mm-dd-hh-mm-ss.sil`).  I will then ask you to send me that file for diagnosis, as well as the encryption key value you specified.
+This should generate a new trace file(s) in the config folder with a date stamp suffix (e.g. `/config/smartinspect-yyyy-mm-dd-hh-mm-ss.sil`).  I will then ask you to send me that file(s) for diagnosis.
+
+> [!WARNING]
+> The resulting logs could contain sensitive information that is logged by the integration: login credentials, authentication tokens, etc.  Just be aware of this prior to sending me the file; DO NOT ATTACH TO A PUBLIC FORUM!
 
 
 # More Information
