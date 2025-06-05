@@ -127,7 +127,7 @@ SessionDefaults.Level = Verbose
 SessionDefaults.ColorBG = 0xFFFFFF
 ```
 
-Note that `encrypt=true` option cannot be specified for Home Assistant tracing connections, as encryption is only supported for single-threaded processes.
+Note that `encrypt=true` option cannot be specified for Home Assistant tracing connections, as encryption is only supported for single-threaded processes. 
 
 Restart Home Assistant, waiting for the "Home Assistant has started" message to appear in the browser window (e.g. restarted fully).  This will allow the integration you are tracing time to fully start.
 
