@@ -17,7 +17,8 @@ The following custom services are provided by this integration.
 * [Play Content Item](#play-content-item)
 * [Play Handoff](#play-handoff)
 * [Play TTS Message](#play-tts-message)
-* [Play URL Media](#play-url-media)
+* [Play URL DLNA](#play-url-dlna)
+* [Play URL Notification](#play-url-notification)
 * [Reboot Device](#reboot-device)
 * [Remote Keypress](#remote-keypress)
 * [Set Audio DSP Controls](#set-audio-dsp-controls)
@@ -944,8 +945,61 @@ data:
   ```
 
 
-# Play URL Media
-Play media content from a URL on a SoundTouch device.
+# Play URL DLNA
+Play media content from a URL on a SoundTouch device via the SoundTouch DLNA service.  Note that HTTPS URL's are NOT supported by this service due to DLNA restrictions.
+
+The given url content is played using the DLNA server on the SoundTouch device.  This service calls the `SetAVTransportURI` DLNA command to play the media.  
+
+If the `updateNowPlayingStatus` argument is True, then a call is made to the underlying `UpdateNowPlayingStatusForSource` method to update source-specific nowPlaying details (artist, album, track, and art) for the specified source / source account.  It does this as a convenience method, since the Bose `nowPlaying` service will not return any media-specific information for UPNP context.
+
+If the device is the master controller of a zone, then the given url content will 
+be played on all devices that are members of the zone.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `url` - The url to play; value must start with http.
+- `artist` - (optional) The message text that will appear in the NowPlaying Artist node; if omitted, default is "Unknown Artist".
+- `album` - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Unknown Album".
+- `track` - (optional) The message text that will appear in the NowPlaying Track node; if omitted, default is "Unknown Track".
+- `art_url` - (optional) A url link to the art image of the station (if present).
+- `update_now_playing_status` - (optional) True (default) to update the source-specific nowPlaying information; False to not update the source-specific nowPlaying information.
+- `delay` - (optional) Time delay (in seconds) to wait AFTER sending the play next track request if the currently playing media is a notification source.  This delay will give the device time to process the change before another command is accepted.  Default is 1; value range is 0 - 10.  
+
+#### Example YAML
+```
+# play the given http url.
+service: soundtouchplus.play_url_dlna
+data:
+  entity_id: media_player.soundtouch_livingroom
+  url: http://edge-bauerall-01-gos2.sharp-stream.com/ghr70s.aac
+  artist: Greatest Hits Radio
+  album: 70's Classic Hits
+  track: ghr70s.aac
+  art_url: https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da849d37dd221d8aa1b35c545057
+```
+
+
+# Play URL Notification
+Plays media from the given URL as a notification message, interrupting the currently playing media to play the specified url.  The currently playing will then resume playing once play of the specified URL is complete.
+
+This service should only be used to play URL streams that are short in nature, as they will
+be played as notification messages on the device.  The currently playing content (if any) is paused while the given url content is played, and then resumed once the given url content ends.  If the currently playing content is a url (or other "notification" source type), then the `MediaNextTrack` method will be called to stop the current play and the new source will be played.
+
+The given url content is played at the level specified by the volumeLevel argument.  Specify a volumeLevel of zero to play the given url content at the current volume level.  The volume level is restored to the level it was before the given url content was played after play is complete; e.g. if you made changes to the volume while the given url content is playing then they are changed back to the volume level that was in effect prior to playing the given url content.  The SoundTouch device automatically takes care of the volume level switching; there are no calls in the method to change the volume or currently playing content status.
+
+If the device is the master controller of a zone, then the given url content will be played on all devices that are members of the zone.
+
+This method calls the `play_info` SoundTouch API service for the notification.  There are models of SoundTouch speakers that do not support notifications.  Per the SoundTouch WebServices API reference: audio Notifications are only available for SoundTouch 10, SoundTouch 20 Series III, and SoundTouch 30 Series III. Attempting to send an Audio Notification to an incompatible device will return a `403 Forbidden` error.
+
+`play_info` supports the following file formats and bit rates:  
+- MP3: 8 kbit/s ~ 320 kbit/s  
+- AAC: 24 kbit/s ~ 128 kbit/s  
+- HE-AAC: 48 kbit/s ~ 64 kbit/s  
+- WMA: 8 kbit/s ~ 329 kbit/s  
+- Vorbis: 32 kbit/S ~ 500 kbit/s  
+- FLAC: VBR: 0bit/s ~ 1.4 Mbit/s, up to CD quality (2 channels / 48 kHz / 16 bit)  
+- ALAC: 300 kbit/s ~ 5 Mbit/s, HD (2 channels / 96 kHz / 32 bit)  
 
 #### Parameters
 All parameters are required unless otherwise noted.
