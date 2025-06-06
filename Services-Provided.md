@@ -968,7 +968,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-# # play the given url via the SoundTouch DLNA web server.
+# play the given url via the SoundTouch DLNA web server.
 service: soundtouchplus.play_url_dlna
 data:
   entity_id: media_player.soundtouch_livingroom
