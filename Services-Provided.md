@@ -974,7 +974,7 @@ data:
   entity_id: media_player.soundtouch_livingroom
   url: http://edge-bauerall-01-gos2.sharp-stream.com/ghr70s.aac
   artist: Greatest Hits Radio
-  album: 70's Classic Hits
+  album: "70's Classic Hits"
   track: ghr70s.aac
   art_url: https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da849d37dd221d8aa1b35c545057
 ```
