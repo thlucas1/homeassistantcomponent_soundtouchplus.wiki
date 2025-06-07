@@ -962,7 +962,7 @@ All parameters are required unless otherwise noted.
 - `artist` - (optional) The message text that will appear in the NowPlaying Artist node; if omitted, default is "Unknown Artist".
 - `album` - (optional) The message text that will appear in the NowPlaying Album node; if omitted, default is "Unknown Album".
 - `track` - (optional) The message text that will appear in the NowPlaying Track node; if omitted, default is "Unknown Track".
-- `art_url` - (optional) A url link to the art image of the station (if present).
+- `art_url` - (optional) A url link to the cover art image that represents the url (if present).
 - `update_now_playing_status` - (optional) True (default) to update the source-specific nowPlaying information; False to not update the source-specific nowPlaying information.
 - `delay` - (optional) Time delay (in seconds) to wait AFTER sending the play next track request if the currently playing media is a notification source.  This delay will give the device time to process the change before another command is accepted.  Default is 1; value range is 0 - 10.  
 
