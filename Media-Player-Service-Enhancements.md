@@ -425,10 +425,10 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
   epoch date when the recently played list cache was last updated.
 - `soundtouchplus_recents_lastupdated`: integer  
   epoch date when the recently played list was last updated.
-- `soundtouchplus_source`: PRODUCT:TV  
-  current source and sourceAccount selection.
 - `soundtouchplus_sound_mode`: AUDIO_MODE_DIALOG  
   current selected sound_mode value, or "not capable" if device does not support the audio dsp controls service.
+- `soundtouchplus_source`: PRODUCT:TV  
+  current source and sourceAccount selection.
 - `soundtouchplus_tone_bass_level`: 25  
   current bass level (within bass_level_range), or "not capable" if device does not support the audio product tone controls service.
 - `soundtouchplus_tone_bass_level_range`: Min=-100, Max=100  
@@ -440,6 +440,10 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
 - `soundtouchplus_websockets_enabled`: true / false  
   true if websocket support is enabled for the device; 
   false if device does not support websockets or if websockets were disabled during device setup.
+- `stp_device_type`: string
+  type (e.g. model number) of the device (e.g. "SoundTouch 10", "SoundTouch 300", "Cinemate", etc).
+- `stp_nowplaying_image_url`: string
+  Url of the nowplaying image if one is present; otherwise, None.
 
 ## State Enhancement Screenshot
 
