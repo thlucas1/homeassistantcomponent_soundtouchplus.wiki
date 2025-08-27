@@ -871,13 +871,13 @@ data:
 
 
 # Play TTS Message
-Play Text-To-Speech notification on a SoundTouch device.  Note that this is limited to ST-10,20,30 devices, as Bose ST-300 does not support notifications (AFAIK).
+Play Text-To-Speech notification on a SoundTouch device.
 
 The default service to use is Google Translate, with an american translation language.
 
 There are models of Bose SoundTouch speakers that do not support notifications. Only the 
-Bose SoundTouch 10, 20, and 30 in the III series support notifications, as far as I know.
-I could not get this to work on my SoundTouch 300, but it did work on my ST 10.
+Bose SoundTouch 10 series III supports notifications.
+I could not get this to work on my SoundTouch 300.
 
 The notification message is played at the level specified by the volume_level argument.
 Specify a volume_level of zero to play the notification at the current volume level.
