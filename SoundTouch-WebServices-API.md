@@ -798,7 +798,7 @@ The key value to send must be one of the following supported values:
 - `ADD_FAVORITE` - Adds the currently playing media to the device favorites.  
   Note that this key is reserved for source music services that support favorites (e.g. PANDORA, SPOTIFY, etc).  
 - `AUX_INPUT` - Switches the device source to AUX input.  
-- `BOOKMARK` - Mutes the volume of the device.  
+- `BOOKMARK` - ? not sure what this does.  
 - `MUTE` - Mutes the volume on the device.  
 - `NEXT_TRACK` - Move to the next track in the current media playlist.  
 - `PAUSE` - Pause the current media playing.  
