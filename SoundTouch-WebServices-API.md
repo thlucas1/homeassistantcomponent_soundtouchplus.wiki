@@ -3241,7 +3241,9 @@ The `/addWirelessProfile` service adds a wireless profile configuration to the d
 
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
-I don't believe there are any endpoints to set which wireless profile is active, nor to delete wireless profiles.  I believe it uses whichever wireless profile can connect to the network first.  The only way to clear wireless profiles from the device it to factory reset the device.
+Some things to keep in mind when using this service:
+- There is no service to set which wireless profile is active; the active profile is whichever wireless profile can connect to the network first.  
+- There is no service to delete wireless profiles; the only way to clear wireless profiles is to factory reset the device.
 
 Prior to calling this endpoint, connect your device to the Bose WiFi (Bose ST 10 (XXXXXX)); the speaker will have a default IP address of `192.0.2.1`.
 
@@ -3252,7 +3254,7 @@ The `securityType` attribute can be one of the following:
 - `wpaaes` - WPA/AES
 - `wpa2tkip` - WPA2/TKIP
 - `wpa2aes` - WPA2/AES
-- `wpa_or_wpa2` - WPA/WPA2
+- `wpa_or_wpa2` - WPA/WPA2  (recommended)
 
 _Figure 1 - Service Request_  
 ```
