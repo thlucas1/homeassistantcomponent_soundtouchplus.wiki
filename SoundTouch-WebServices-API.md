@@ -3275,6 +3275,16 @@ _Figure 1b - Service Response, ST-10 Speaker_
 <status>/addWirelessProfile</status>
 ```
 
+To end the setup (and disable the built-in access point), send the following to the endpoint.  
+_Figure 2 - Service Request_  
+```
+`http://192.0.2.1:8090/setup`
+```
+_Figure 2a - Service Request, POST Body_  
+```
+<setupState state="SETUP_WIFI_LEAVE" />
+```
+
 
 # Wireless - Get Active Profile
 
