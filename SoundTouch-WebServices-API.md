@@ -3235,6 +3235,42 @@ _Figure 1c - Service Websocket Update Event_
 ```
 
 
+# Wireless - Add Wireless Profile
+
+The `/addWirelessProfile` service adds a wireless profile configuration to the device.
+
+Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
+
+I don't believe there are any endpoints to set which wireless profile is active, nor to delete wireless profiles.  I believe it uses whichever wireless profile can connect to the network first.  The only way to clear wireless profiles from the device it to factory reset the device.
+
+Prior to calling this endpoint, connect your device to the Bose WiFi (Bose ST 10 (XXXXXX)); the speaker will have a default IP address of `192.0.2.1`.
+
+The `securityType` attribute can be one of the following:
+- `none` - No security
+- `wep` - WEP
+- `wpatkip` - WPA/TKIP
+- `wpaaes` - WPA/AES
+- `wpa2tkip` - WPA2/TKIP
+- `wpa2aes` - WPA2/AES
+- `wpa_or_wpa2` - WPA/WPA2
+
+_Figure 1 - Service Request_  
+```
+http://192.0.2.1:8090/addWirelessProfile
+```
+_Figure 1a - Service Request, POST Body_  
+```
+<addWirelessProfile timeout="30">
+  <profile ssid="YourSSIDName" password="YourSSIDPassword" securityType="wpa_or_wpa2" ></profile>
+</addWirelessProfile>
+```
+_Figure 1b - Service Response, ST-10 Speaker_  
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/addWirelessProfile</status>
+```
+
+
 # Wireless - Get Active Profile
 
 The `/getActiveWirelessProfile` service gets the current wireless profile configuration of the device.
