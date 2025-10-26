@@ -3241,11 +3241,14 @@ The `/addWirelessProfile` service adds a wireless profile configuration to the d
 
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
-Some things to keep in mind when using this service:
-- There is no service to set which wireless profile is active; the active profile is whichever wireless profile can connect to the network first.  
-- There is no service to delete wireless profiles; the only way to clear wireless profiles is to factory reset the device.
+Prior to calling this service, connect your device to the Bose WiFi via your wifi settings (e.g. `Bose ST XX (XXXXXXXX)`); the speaker will have a default IP address of `192.0.2.1`.  This address could vary depending on how many devices you are adding at the same time.  I believe it increments the ending octet for each device it finds on the network, but have not tested this.  You may just want to power on one new device at a time.
 
-Prior to calling this endpoint, connect your device to the Bose WiFi (Bose ST 10 (XXXXXX)); the speaker will have a default IP address of `192.0.2.1`.
+Some things to keep in mind when using this service:
+- use the [`/performWirelessSiteSurvey`](#wireless---site-survey) service to get a list of wireless networks that can be detected by the device.
+- use the [`/getActiveWirelessProfile`](#wireless---get-active-profile) service to get the current wireless profile configuration of the device.
+- there is no service to set which wireless profile is active; the active profile is whichever wireless profile can connect to the network first.  
+- there is no service to delete wireless profiles; the only way to clear wireless profiles is to factory reset the device.
+- you should also be able to browse to the webpage of the device (e.g. `http://192.0.2.1`), and connect the device to the network via an html form.
 
 The `securityType` attribute can be one of the following:
 - `none` - No security
