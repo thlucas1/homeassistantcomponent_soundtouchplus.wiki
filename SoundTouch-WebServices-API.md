@@ -868,6 +868,34 @@ The `/language` service returns the current language configuration of the device
 
 Note that some SoundTouch devices do not support this functionality.  You should first query the [/supportedUrls](#supportedurls) service to determine if the device supports the service.
 
+Available language codes are:
+```
+    DANISH = 1
+    GERMAN = 2
+    ENGLISH = 3
+    SPANISH = 4
+    FRENCH = 5
+    ITALIAN = 6
+    DUTCH = 7
+    SWEDISH = 8
+    JAPANESE = 9
+    SIMPLIFIED_CHINESE = 10
+    TRADITIONAL_CHINESE = 11
+    KOREAN = 12
+    THAI = 13
+    CZECH = 15
+    FINNISH = 16
+    GREEK = 17
+    NORWEGIAN = 18
+    POLISH = 19
+    PORTUGUESE = 20
+    ROMANIAN = 21
+    RUSSIAN = 22
+    SLOVENIAN = 23
+    TURKISH = 24
+    HUNGARIAN = 25
+```
+
 _Figure 1 - Service Request_  
 ```
 http://192.168.1.131:8090/language
@@ -875,6 +903,16 @@ http://192.168.1.131:8090/language
 _Figure 1a - Service Response, ST-300 SoundBar_
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
+<sysLanguage>3</sysLanguage>
+```
+_Figure 2a - Service Request, POST Body_  
+This will change the language to `English`.
+```
+<sysLanguage>3</sysLanguage>
+```
+_Figure 2b - Service Response, ST-300 SoundBar_
+```
+<?xml version='1.0' encoding='utf-8'?>
 <sysLanguage>3</sysLanguage>
 ```
 
