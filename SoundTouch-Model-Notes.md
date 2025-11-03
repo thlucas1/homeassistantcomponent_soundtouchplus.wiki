@@ -32,9 +32,8 @@ Use the following steps to add a wireless profile while an ST-10 device is in fa
   Within 30 seconds, you should see a new network appear under your wifi settings.  
   Also ensure that it's not saved as a "remembered" network (forget the network if so).
 - The new network will be named similar to the following:  
-  "Bose ST 10 (XXXXXX)"  
-  "Bose ST 10" = device model number.  
-  "(XXXXXX)" = device serial number (e.g. "3115DA").  
+  "Bose ST 10 (XXXXXX)" 
+  - `XXXXXX` is device serial number (e.g. "3265AC").  
 - Connect to the "Bose ST 10 (XXXXXX)" network.
 - If it does not connect initially, retry a few times (it took my Windows 11 Pro 2 times).  
   Also ensure you do not have wireless access control (in router settings) blocking the connection.  
