@@ -25,8 +25,8 @@ The following custom services are provided by this integration.
 * [Set Audio Product Tone Controls](#set-audio-product-tone-controls)
 * [Set Balance Level](#set-balance-level)
 * [Set Bass Level](#set-bass-level)
-* [Set Language](#set-language)
-* [Set Name](#set-name)
+* [Set Device Language](#set-device-language)
+* [Set Device Name](#set-device-name)
 * [Set Product CEC HDMI Control](#set-product-cec-hdmi-control)
 * [Snapshot Restore](#snapshot-restore)
 * [Snapshot Store](#snapshot-store)
@@ -1201,8 +1201,8 @@ data:
 ```
 
 
-# Set Language
-Sets the device language code for SoundTouch devices that have been factory reset.
+# Set Device Language
+Sets the language code of the device.
 
 #### Parameters
 All parameters are required unless otherwise noted.
@@ -1243,8 +1243,8 @@ data:
 ```
 
 
-# Set Name
-Sets the device name for SoundTouch devices that have been factory reset.
+# Set Device Name
+Sets the name of the device.
 
 #### Parameters
 All parameters are required unless otherwise noted.
