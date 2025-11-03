@@ -25,6 +25,9 @@ The following custom services are provided by this integration.
 * [Set Audio Product Tone Controls](#set-audio-product-tone-controls)
 * [Set Balance Level](#set-balance-level)
 * [Set Bass Level](#set-bass-level)
+* [Set Language](#set-language)
+* [Set Name](#set-name)
+* [Set Product CEC HDMI Control](#set-product-cec-hdmi-control)
 * [Snapshot Restore](#snapshot-restore)
 * [Snapshot Store](#snapshot-store)
 * [Update Source NowPlayingStatus](#update-source-nowplayingstatus)
@@ -42,7 +45,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.audio_tone_levels
+action: soundtouchplus.audio_tone_levels
 data:
   entity_id: media_player.soundtouch_livingroom
   bass_level: 50
@@ -61,7 +64,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.clear_source_nowplayingstatus
+action: soundtouchplus.clear_source_nowplayingstatus
 data:
   entity_id: media_player.soundtouch_livingroom
   source: PRODUCT
@@ -444,7 +447,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.musicservice_station_list
+action: soundtouchplus.musicservice_station_list
 data:
   entity_id: media_player.bose_st10_1
   source: PANDORA
@@ -514,7 +517,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.preset_list
+action: soundtouchplus.preset_list
 data:
   entity_id: media_player.soundtouch_livingroom
   include_empty_slots: true
@@ -555,7 +558,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.recent_list
+action: soundtouchplus.recent_list
 data:
   entity_id: media_player.soundtouch_livingroom
 ```
@@ -609,7 +612,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.recent_list_cache
+action: soundtouchplus.recent_list_cache
 data:
   entity_id: media_player.soundtouch_livingroom
 ```
@@ -700,7 +703,7 @@ All parameters are required unless otherwise noted.
 #### Example YAML - DLNA
 ```
 # play dlna local music content.
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.soundtouch_10
   name: Welcome to the New
@@ -714,7 +717,7 @@ data:
 #### Example YAML - NAS
 ```
 # play music library on NAS content.
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.soundtouch_10
   name: Welcome to the New
@@ -727,7 +730,7 @@ data:
 #### Example YAML - Pandora
 ```
 # play Pandora music service content.
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.soundtouch_10
   name: Zach Williams
@@ -745,7 +748,7 @@ I prefer playing Spotify content using the `uri` item type, as the location valu
 With that said, you can also play Spotify content using the `tracklisturl` item type, and specifying the container url (e.g. "/playback/container/c3BvdGlmeTphcnRpc3Q6NkFQbThFanhPSFNZTTVCNGkzdlQzcQ==") in the location value.  The `tracklisturl` item type is what shows in the [\nowPlaying](https://github.com/thlucas1/homeassistantcomponent_soundtouchplus/wiki/SoundTouch-WebServices-API#now-playing-status) service status under the `ContentItem` parameters.
 ```
 # play Spotify music service content - artist.
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.bose_st10_1
   name: MercyMe
@@ -758,7 +761,7 @@ data:
 ```
 ```
 # play Spotify music service content - artist (by tracklisturl type).
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.bose_st10_1
   name: MercyMe
@@ -771,7 +774,7 @@ data:
 ```
 ```
 # play Spotify music service content - album.
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.bose_st10_1
   name: Welcome to the New
@@ -784,7 +787,7 @@ data:
 ```
 ```
 # play Spotify music service content - track.
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.bose_st10_1
   name: Flawless
@@ -797,7 +800,7 @@ data:
 ```
 ```
 # play Spotify music service content - playlist.
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.bose_st10_1
   name: Worship Playlist
@@ -810,7 +813,7 @@ data:
 ```
 ```
 # play Spotify music service content - episode.
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.bose_st10_1
   name: We Can Do Hard Things
@@ -823,7 +826,7 @@ data:
 ```
 ```
 # play Spotify music service content - podcast, audiobook.
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.bose_st10_1
   name: K-Love On The Mic
@@ -837,7 +840,7 @@ data:
 #### Example YAML - TuneIn
 ```
 # play tunein radio station content.
-service: soundtouchplus.play_contentitem
+action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.soundtouch_10
   name: K-LOVE Radio
@@ -861,7 +864,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.play_handoff
+action: soundtouchplus.play_handoff
 data:
   entity_id_from: media_player.soundtouch_livingroom
   entity_id_to: media_player.soundtouch_bedroom
@@ -916,7 +919,7 @@ default: `http://translate.google.com/translate_tts?ie=UTF-8&tl=EN&client=tw-ob&
 #### Example YAML
 ```
 # play message using default english voice.
-service: soundtouchplus.play_tts
+action: soundtouchplus.play_tts
 data:
   entity_id: media_player.soundtouch_livingroom
   message: Hello World, How are you today?
@@ -924,7 +927,7 @@ data:
 ```
 ```
 # play message using dutch voice.
-service: soundtouchplus.play_tts
+action: soundtouchplus.play_tts
 data:
   entity_id: media_player.soundtouch_livingroom
   message: Hello World, How are you today?
@@ -934,7 +937,7 @@ data:
 ```
 ```
 # play message using custom status messages.
-service: soundtouchplus.play_tts
+action: soundtouchplus.play_tts
 data:
   entity_id: media_player.soundtouch_livingroom
   message: There is someone at the front door.
@@ -969,7 +972,7 @@ All parameters are required unless otherwise noted.
 #### Example YAML
 ```
 # play the given url via the SoundTouch DLNA web server.
-service: soundtouchplus.play_url_dlna
+action: soundtouchplus.play_url_dlna
 data:
   entity_id: media_player.soundtouch_livingroom
   url: http://edge-bauerall-01-gos2.sharp-stream.com/ghr70s.aac
@@ -1015,7 +1018,7 @@ All parameters are required unless otherwise noted.
 #### Example YAML
 ```
 # play the given https url at the current volume level.
-service: soundtouchplus.play_url
+action: soundtouchplus.play_url
 data:
   entity_id: media_player.soundtouch_livingroom
   url: >-
@@ -1027,7 +1030,7 @@ data:
 ```
 ```
 # play the given http url at the current volume level.
-service: soundtouchplus.play_url
+action: soundtouchplus.play_url
 data:
   entity_id: media_player.soundtouch_livingroom
   url: >-
@@ -1039,7 +1042,7 @@ data:
 ```
 ```
 # play the given url, retrieving metadata (artist,album,track) from the url content.
-service: soundtouchplus.play_url
+action: soundtouchplus.play_url
 data:
   entity_id: media_player.soundtouch_livingroom
   url: >-
@@ -1064,7 +1067,7 @@ All parameters are required unless otherwise noted.
 #### Example YAML
 ```
 # reboot the speaker.
-service: soundtouchplus.reboot_device
+action: soundtouchplus.reboot_device
 data:
   entity_id: media_player.soundtouch_10
 ```
@@ -1084,7 +1087,7 @@ All parameters are required unless otherwise noted.
 #### Example YAML
 ```
 # press the mute button.
-service: soundtouchplus.remote_keypress
+action: soundtouchplus.remote_keypress
 data:
   entity_id: media_player.soundtouch_10
   key_id: MUTE
@@ -1092,7 +1095,7 @@ data:
 ```
 ```
 # press and release the power button.
-service: soundtouchplus.remote_keypress
+action: soundtouchplus.remote_keypress
 data:
   entity_id: media_player.soundtouch_10
   key_id: POWER
@@ -1100,7 +1103,7 @@ data:
 ```
 ```
 # press preset 2 button to store the currently playing content as preset slot 2.
-service: soundtouchplus.remote_keypress
+action: soundtouchplus.remote_keypress
 data:
   entity_id: media_player.soundtouch_10
   key_id: PRESET_2
@@ -1108,7 +1111,7 @@ data:
 ```
 ```
 # release preset 2 button to play stored preset slot 2 content.
-service: soundtouchplus.remote_keypress
+action: soundtouchplus.remote_keypress
 data:
   entity_id: media_player.soundtouch_10
   key_id: PRESET_2
@@ -1129,7 +1132,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.set_audio_dsp_controls
+action: soundtouchplus.set_audio_dsp_controls
 data:
   entity_id: media_player.soundtouch_livingroom
   audio_mode: AUDIO_MODE_NORMAL
@@ -1150,7 +1153,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.set_audio_product_tone_controls
+action: soundtouchplus.set_audio_product_tone_controls
 data:
   entity_id: media_player.soundtouch_livingroom
   bass_level: 50
@@ -1198,6 +1201,88 @@ data:
 ```
 
 
+# Set Language
+Sets the device language code for SoundTouch devices that have been factory reset.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `language` - Language name to set; must be one of the following:
+  - NOT_SET
+  - CZECH
+  - DANISH
+  - DUTCH
+  - ENGLISH
+  - FINNISH
+  - FRENCH
+  - GERMAN
+  - GREEK
+  - HUNGARIAN
+  - ITALIAN
+  - JAPANESE
+  - KOREAN
+  - NORWEGIAN
+  - POLISH
+  - PORTUGUESE
+  - ROMANIAN
+  - RUSSIAN
+  - SIMPLIFIED_CHINESE
+  - SLOVENIAN
+  - SPANISH
+  - SWEDISH
+  - THAI
+  - TRADITIONAL_CHINESE
+  - TURKISH
+
+#### Example YAML
+```
+action: soundtouchplus.set_language
+data:
+  entity_id: media_player.soundtouch_livingroom
+  language: ENGLISH
+```
+
+
+# Set Name
+Sets the device name for SoundTouch devices that have been factory reset.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `name` - Name to assign to the device.
+
+#### Example YAML
+```
+action: soundtouchplus.set_name
+data:
+  entity_id: media_player.soundtouch_livingroom
+  name: Bose SoundBar
+```
+
+
+# Set Product CEC HDMI Control
+Sets the device CEC HDMI Control mode to the given value for SoundTouch devices that support the `/productcechdmicontrol` feature.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `cec_mode` - CEC HDMI Mode to set; must be one of the following values:
+  - `CEC_MODE_ALTERNATE`
+  - `CEC_MODE_FINE`
+  - `CEC_MODE_OFF`
+  - `CEC_MODE_ON`
+
+#### Example YAML
+```
+action: soundtouchplus.set_product_cec_hdmi_control
+data:
+  entity_id: media_player.soundtouch_livingroom
+  cec_mode: CEC_MODE_ON
+```
+
+
 # Snapshot Restore
 Restore SoundTouch device settings from a snapshot.
 
@@ -1215,14 +1300,14 @@ All parameters are required unless otherwise noted.
 #### Example YAML
 ```
 # restore snapshot data, including volume level.
-service: soundtouchplus.snapshot_restore
+action: soundtouchplus.snapshot_restore
 data:
   entity_id: media_player.soundtouch_livingroom
   restore_volume: true
 ```
 ```
 # restore snapshot data; do not restore volume level.
-service: soundtouchplus.snapshot_restore
+action: soundtouchplus.snapshot_restore
 data:
   entity_id: media_player.soundtouch_livingroom
   restore_volume: false
@@ -1245,7 +1330,7 @@ All parameters are required unless otherwise noted.
 #### Example YAML
 ```
 # store snapshot data.
-service: soundtouchplus.snapshot_store
+action: soundtouchplus.snapshot_store
 data:
   entity_id: media_player.soundtouch_livingroom
 ```
@@ -1278,7 +1363,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.update_source_nowplayingstatus
+action: soundtouchplus.update_source_nowplayingstatus
 data:
   entity_id: media_player.soundtouch_livingroom
   source: PRODUCT
@@ -1311,8 +1396,8 @@ condition:
     entity_id: media_player.bose_hearthroom
     attribute: source
     state: "Product (TV)"
-action:
-  - service: soundtouchplus.update_source_nowplayingstatus
+actions:
+  - action: soundtouchplus.update_source_nowplayingstatus
     data:
       entity_id: media_player.bose_hearthroom
       source_title: "Product (TV)"
@@ -1333,7 +1418,7 @@ All parameters are required unless otherwise noted.
 
 #### Example YAML
 ```
-service: soundtouchplus.zone_toggle_member
+action: soundtouchplus.zone_toggle_member
 data:
   entity_id_master: media_player.bose_st10_1
   entity_id_member: media_player.bose_st10_2
