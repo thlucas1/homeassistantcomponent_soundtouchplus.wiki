@@ -14,6 +14,50 @@ This information will grow over time.  Please send me a message if you have info
 ## SoundTouch 10
 The SoundTouch 10 supports most features of the integration.  I have 4 of these devices in my home, and regularly use them for testing the integration.
 
+### ST-10 Factory Reset
+Use the following steps to factory reset an ST-10 device:
+- Press and hold BOTH the "preset 1" and "volume -" keys down for @15 seconds.  
+  All 4 front LED's should go solid within 10-15 seconds.  
+  Keep holding the 2 keys down until all 4 front LED's start blinking.  
+- Release the 2 keys after all 4 front LED's start blinking.
+- The 4 front LED's will go through various phases, but will end up with LED1 a solid orange.  
+  This indicates the device is in setup mode.
+
+### ST-10 Add Wireless Profile to a Factory Reset Device
+Use the following steps to add a wireless profile while an ST-10 device is in factory reset mode; factory reset mode is indicated by LED1 being a solid orange.
+- This assumes you have reset your device to factory defaults.
+- Ensure the SoundTouchApp is not running!
+- Plug in the device to electrical power; LED1 should be solid orange indicating setup mode.
+- Bring up your list of wifi networks (on your desktop or phone - I tested using desktop Windows 11 Pro with Chrome browser).  
+  Within 30 seconds, you should see a new network appear under your wifi settings.  
+  Also ensure that it's not saved as a "remembered" network (forget the network if so).
+- The new network will be named similar to the following:  
+  "Bose ST 10 (XXXXXX)"  
+  "Bose ST 10" = device model number.  
+  "(XXXXXX)" = device serial number (e.g. "3115DA").  
+- Connect to the "Bose ST 10 (XXXXXX)" network.
+- If it does not connect initially, retry a few times (it took my Windows 11 Pro 2 times).  
+  Also ensure you do not have wireless access control (in router settings) blocking the connection.  
+- Once connected, it should assign the device to IP=`192.0.2.2`, Default Gateway=`192.0.2.1`.
+- Open up a new browser window (or tab) to the Default Gateway address: `http://192.0.2.1`.
+- This should display a page where you can select your wifi network, enter the password, and click submit.
+<img src="images/DeviceConfig/soundtouch_setup_initial_wifi.png?v01_20251102b">   
+- That will allow wireless connection going forward.
+- Note that the device is not registered to Bose Cloud services at this point, so you will not be
+  able to play Spotify / Pandora / etc.
+- You will be able to use the following to stream music:
+  - DLNA streaming.
+  - Aux In.
+  - Bluetooth (you can stream spotify this way as well).
+
+You can also use the following if you can't use the `http://192.0.2.1` web page to add the wireless profile:
+- ** IMPORTANT ** - you have to send the command to the default gateway address (192.0.2.1).
+```
+curl -X POST "http://192.0.2.1:8090/addWirelessProfile" \
+  -H "Content-Type: application/xml" \
+  -d '<AddWirelessProfile timeout="30"><profile ssid="YourSSIDName" password="YourSSIDPassword" securityType="wpa_or_wpa2" /></AddWirelessProfile>'
+```
+
 ### Links (ST-10)
 - [Owners Guide](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/soundtouch_10_wireless_music_system/pdf/785169_og_soundtouch-10-wireless-system_en.pdf)
 - [How To's](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/soundtouch_10/guides.html)
