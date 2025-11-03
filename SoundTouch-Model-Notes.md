@@ -50,7 +50,7 @@ Use the following steps to add a wireless profile while an ST-10 device is in fa
   - Bluetooth (you can stream spotify this way as well).
 
 You can also use the following if you can't use the `http://192.0.2.1` web page to add the wireless profile:
-- ** IMPORTANT ** - you have to send the command to the default gateway address (192.0.2.1).
+- ** IMPORTANT ** - you have to send the command to the default gateway address (192.0.2.1) from the computer (or phone) that established the wifi connection to the SoundTouch device.
 ```
 curl -X POST "http://192.0.2.1:8090/addWirelessProfile" \
   -H "Content-Type: application/xml" \
