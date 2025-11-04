@@ -26,6 +26,7 @@ The following custom services are provided by this integration.
 * [Reboot Device](#reboot-device)
 * [Remote Keypress](#remote-keypress)
 * [Set Audio DSP Controls](#set-audio-dsp-controls)
+* [Set Audio Product Level Controls](#set-audio-product-level-controls)
 * [Set Audio Product Tone Controls](#set-audio-product-tone-controls)
 * [Set Balance Level](#set-balance-level)
 * [Set Bass Level](#set-bass-level)
@@ -1281,6 +1282,27 @@ data:
   entity_id: media_player.soundtouch_livingroom
   audio_mode: AUDIO_MODE_NORMAL
   video_sync_audio_delay: 0
+```
+
+
+# Set Audio Product Level Controls
+Sets the current audio product level controls configuration for SoundTouch devices that support the `/audioproductlevelcontrols` feature.  
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `front_center_speaker_level` - Front center speaker level to set, usually in the range of -100 (low) to 100 (high).
+- `rear_surround_speakers_level` - Rear surround speaker level to set, usually in the range of -100 (low) to 100 (high)
+
+#### Example YAML
+```
+action: soundtouchplus.set_audio_product_level_controls
+data:
+  entity_id: media_player.soundtouch_livingroom
+  front_center_speaker_level: 50
+  rear_surround_speakers_level: 50
 ```
 
 
