@@ -11,6 +11,8 @@ The following custom services are provided by this integration.
 * [Get Device Information](#get-device-information)
 * [Get Music Station List](#get-music-station-list)
 * [Get Preset List](#get-preset-list)
+* [Get Product CEC HDMI Control](#get-product-cec-hdmi-control)
+* [Get Product HDMI Assignment Controls](#get-product-hdmi-assignment-controls)
 * [Get Recent List](#get-recent-list)
 * [Get Recent List Cache](#get-recent-list-cache)
 * [Get Supported URLs](#get-supported-urls)
@@ -542,6 +544,60 @@ presets:
         itemName: empty preset
     - "@id": "3"
     ...      
+```
+
+
+# Get Product CEC HDMI Control
+Gets the product CEC HDMI control configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `refresh` - True to query the device for realtime information and refresh the cache;
+otherwise, False to just return the cached information.
+
+#### Example YAML
+```
+action: soundtouchplus.get_product_cec_hdmi_control
+data:
+  entity_id: media_player.soundtouch_livingroom
+  refresh: true
+```
+
+#### Example Response
+```
+cec_mode: CEC_MODE_ON
+```
+
+
+# Get Product HDMI Assignment Controls
+Gets the product HDMI assignment controls configuration of the device.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `refresh` - True to query the device for realtime information and refresh the cache;
+otherwise, False to just return the cached information.
+
+#### Example YAML
+```
+action: soundtouchplus.get_product_hdmi_assignment_controls
+data:
+  entity_id: media_player.soundtouch_livingroom
+  refresh: true
+```
+
+#### Example Response
+```
+hdmi_input_selection_01: HDMI_IN_BUTTON_NONE
 ```
 
 
@@ -1280,6 +1336,31 @@ action: soundtouchplus.set_product_cec_hdmi_control
 data:
   entity_id: media_player.soundtouch_livingroom
   cec_mode: CEC_MODE_ON
+```
+
+
+# Set Product HDMI Assignment Controls
+Sets the product HDMI assignment controls configuration of the device for SoundTouch devices that support the `/producthdmiassignmentcontrols` feature.
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `hdmi_input_selection_01` - HDMI input selection 1 value to set; must be one of the following values:
+  - `HDMI_IN_BUTTON_NONE`
+  - `HDMI_IN_BUTTON_SOURCE_01`
+  - `HDMI_IN_BUTTON_SOURCE_02`
+  - `HDMI_IN_BUTTON_SOURCE_03`
+
+#### Example YAML
+```
+action: soundtouchplus.set_product_hdmi_assignment_controls
+data:
+  entity_id: media_player.soundtouch_livingroom
+  hdmi_input_selection_01: HDMI_IN_BUTTON_SOURCE_01
 ```
 
 
