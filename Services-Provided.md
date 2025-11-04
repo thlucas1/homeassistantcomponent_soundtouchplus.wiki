@@ -5,6 +5,8 @@ The following custom services are provided by this integration.
 * [Clear Source NowPlayingStatus](#clear-source-nowplayingstatus)
 * [Get Audio DSP Controls](#get-audio-dsp-controls)
 * [Get Audio Product Tone Controls](#get-audio-product-tone-controls)
+* [Get Audio Product Level Controls](#get-audio-product-level-controls)
+* [Get Audio Speaker Attribute and Setting](#get-audio-speaker-attribute-and-setting)
 * [Get Balance](#get-balance)
 * [Get Bass Capabilities](#get-bass-capabilities)
 * [Get Bass Level](#get-bass-level)
@@ -139,6 +141,91 @@ treble:
   max_value: 100
   step: 25
   value: 75
+```
+
+
+# Get Audio Product Level Controls
+Gets the current audio product level controls configuration for SoundTouch devices that support the `/audioproductlevelcontrols` feature.  
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `refresh` - True to query the device for realtime information and refresh the cache;
+otherwise, False to just return the cached information.
+
+#### Example YAML
+```
+action: soundtouchplus.get_audio_product_level_controls
+data:
+  entity_id: media_player.soundtouch_livingroom
+  refresh: true
+```
+
+#### Example Response
+```
+front_center_speaker_level:
+  control_type: frontCenterSpeakerLevel
+  min_value: -100
+  max_value: 100
+  step: 10
+  value: 0
+rear_surround_speakers_level:
+  control_type: rearSurroundSpeakersLevel
+  min_value: -100
+  max_value: 100
+  step: 10
+  value: 0
+```
+
+
+# Get Audio Speaker Attribute and Setting
+Gets the current audio speaker attribute and setting configuration for SoundTouch devices that support the `/audiospeakerattributeandsetting` feature.  
+
+Note that some SoundTouch devices do not support this functionality.  For example, the ST-300 will support this, but the ST-10 will not.
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `refresh` - True to query the device for realtime information and refresh the cache;
+otherwise, False to just return the cached information.
+
+#### Example YAML
+```
+action: soundtouchplus.get_audio_speaker_attribute_and_setting
+data:
+  entity_id: media_player.soundtouch_livingroom
+  refresh: true
+```
+
+#### Example Response
+```
+rear:
+  control_type: rear
+  active: false
+  available: false
+  controllable: true
+  wireless: false
+  is_any_property_set: true
+subwoofer_01:
+  control_type: subwoofer01
+  active: true
+  available: false
+  controllable: true
+  wireless: true
+  is_any_property_set: true
+subwoofer_02:
+  control_type: subwoofer02
+  active: null
+  available: null
+  controllable: null
+  wireless: null
+  is_any_property_set: false
 ```
 
 
