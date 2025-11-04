@@ -30,6 +30,7 @@ The following custom services are provided by this integration.
 * [Set Device Language](#set-device-language)
 * [Set Device Name](#set-device-name)
 * [Set Product CEC HDMI Control](#set-product-cec-hdmi-control)
+* [Set Product HDMI Assignment Controls](#set-product-hdmi-assignment-controls)
 * [Snapshot Restore](#snapshot-restore)
 * [Snapshot Store](#snapshot-store)
 * [Update Source NowPlayingStatus](#update-source-nowplayingstatus)
