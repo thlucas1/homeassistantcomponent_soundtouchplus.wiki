@@ -17,6 +17,7 @@ The following custom services are provided by this integration.
 * [Get Product HDMI Assignment Controls](#get-product-hdmi-assignment-controls)
 * [Get Recent List](#get-recent-list)
 * [Get Recent List Cache](#get-recent-list-cache)
+* [Get Source List](#get-source-list)
 * [Get Supported URLs](#get-supported-urls)
 * [Play Content Item](#play-content-item)
 * [Play Handoff](#play-handoff)
@@ -789,6 +790,145 @@ recents:
         containerArt: >-
           http://cdn-profiles.tunein.com/s33828/images/logog.png?t=637986894890000000
 ...          
+```
+
+
+# Get Source List
+Retrieves the list of sources defined to the device.  
+
+This service will return service response data.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+
+#### Example YAML
+```
+action: soundtouchplus.get_source_list
+data:
+  entity_id: media_player.soundtouch_livingroom
+```
+
+#### Example Response
+```
+DeviceId: 9070658C9D4A
+SourceItems:
+  - IsLocal: false
+    IsMultiroomAllowed: false
+    Source: AIRPLAY
+    SourceAccount: AirPlay2DefaultUserName
+    Status: UNAVAILABLE
+    FriendlyName: AirPlay2DefaultUserName
+    SourceTitle: Airplay
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: ALEXA
+    Status: READY
+    SourceTitle: Alexa
+  - IsLocal: true
+    IsMultiroomAllowed: true
+    Source: AUX
+    SourceAccount: AUX
+    Status: READY
+    FriendlyName: AUX IN
+    SourceTitle: Aux In
+  - IsLocal: true
+    IsMultiroomAllowed: true
+    Source: BLUETOOTH
+    Status: UNAVAILABLE
+    SourceTitle: Bluetooth
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: LOCAL_INTERNET_RADIO
+    Status: READY
+    SourceTitle: Local Internet Radio
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: LOCAL_MUSIC
+    SourceAccount: 3f205110-xxxx-xxxx-xxxx-ad949d2xxxx
+    Status: UNAVAILABLE
+    FriendlyName: My music library
+    SourceTitle: My music library
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: NOTIFICATION
+    Status: UNAVAILABLE
+    SourceTitle: Notification
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: PANDORA
+    SourceAccount: youremail@yourisp.com
+    Status: READY
+    FriendlyName: youremail@yourisp.com
+    SourceTitle: Pandora (youremail@yourisp.com)
+  - IsLocal: true
+    IsMultiroomAllowed: true
+    Source: QPLAY
+    SourceAccount: QPlay1UserName
+    Status: UNAVAILABLE
+    FriendlyName: QPlay1UserName
+    SourceTitle: Qplay (QPlay1UserName)
+  - IsLocal: true
+    IsMultiroomAllowed: true
+    Source: QPLAY
+    SourceAccount: QPlay2UserName
+    Status: UNAVAILABLE
+    FriendlyName: QPlay2UserName
+    SourceTitle: Qplay (QPlay2UserName)
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: SPOTIFY
+    SourceAccount: 31l77xxxxx
+    Status: READY
+    FriendlyName: youremail@yourisp.com
+    SourceTitle: Spotify (youremail@yourisp.com)
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: SPOTIFY
+    SourceAccount: SpotifyConnectUserName
+    Status: UNAVAILABLE
+    FriendlyName: SpotifyConnectUserName
+    SourceTitle: Spotify (SpotifyConnectUserName)
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: SPOTIFY
+    SourceAccount: SpotifyAlexaUserName
+    Status: UNAVAILABLE
+    FriendlyName: SpotifyAlexaUserName
+    SourceTitle: Spotify (SpotifyAlexaUserName)
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: STORED_MUSIC
+    SourceAccount: 0b64719b-xxxx-xxxx-xxxx-7b315e62xxxx/0
+    Status: READY
+    FriendlyName: Jellyfin Media Server
+    SourceTitle: Jellyfin Media Server
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: STORED_MUSIC
+    SourceAccount: d09708a1-xxxx-xxxx-xxxx-7d516e04xxxx/0
+    Status: READY
+    FriendlyName: "My NAS Library"
+    SourceTitle: "My NAS Library"
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: STORED_MUSIC_MEDIA_RENDERER
+    SourceAccount: StoredMusicUserName
+    Status: UNAVAILABLE
+    FriendlyName: StoredMusicUserName
+    SourceTitle: Stored Music Media Renderer (StoredMusicUserName)
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: TUNEIN
+    Status: READY
+    SourceTitle: Tunein
+  - IsLocal: false
+    IsMultiroomAllowed: true
+    Source: UPNP
+    SourceAccount: UPnPUserName
+    Status: UNAVAILABLE
+    FriendlyName: UPnPUserName
+    SourceTitle: Upnp
 ```
 
 
