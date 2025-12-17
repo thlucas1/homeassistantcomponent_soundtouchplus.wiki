@@ -2448,7 +2448,7 @@ _Figure 1c - Service Websocket Update Event_
 ```
 
 
-# Select (LOCAL_INTERNET_RADIO - non-base64 encoded format)
+# Select (LOCAL_INTERNET_RADIO - streamUrl format)
 
 The `/select` service selects new media content to play on the device.
 
