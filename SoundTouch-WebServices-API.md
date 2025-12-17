@@ -2448,6 +2448,52 @@ _Figure 1c - Service Websocket Update Event_
 ```
 
 
+# Select (LOCAL_INTERNET_RADIO - non-base64 encoded format)
+
+The `/select` service selects new media content to play on the device.
+
+This uses the `&streamUrl=x` format in the `location` parameter to play the designated stream.
+
+The POST method of this service request will generate a `nowPlayingUpdated` websocket event, which contains the updated NowPlaying status information.
+
+_Figure 1 - Service Request_
+```
+http://192.168.1.131:8090/select
+```
+_Figure 1a - Service Request, POST Body_
+```
+<ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="http://contentapi.gmuth.de/station.php?name=Antenne%20Chillout&streamUrl=https://stream.antenne.de/chillout/stream/aacp" isPresetable="false">
+  <itemName>Antenne Chillout</itemName>
+  <containerArt>https://www.radio.net/300/antennechillout.png?version=7fddbc7d3f37557ad3291d66fff40f323e1779d6</containerArt>
+</ContentItem>
+```
+_Figure 1b - Service Response, ST-10 Speaker_
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<status>/select</status>
+```
+_Figure 1c - Service Websocket Update Event_
+```
+<updates deviceID="1004567890AA">
+  <nowPlayingUpdated>
+    <nowPlaying deviceID="9070658C9D4A" source="LOCAL_INTERNET_RADIO" sourceAccount="">
+      <ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="http://contentapi.gmuth.de/station.php?name=Antenne%20ChilloutstreamUrl=https://stream.antenne.de/chillout/stream/aacp" sourceAccount="" isPresetable="false">
+        <itemName>Antenne Chillout</itemName>
+        <containerArt>https://www.radio.net/300/antennechillout.png?version=7fddbc7d3f37557ad3291d66fff40f323e1779d6</containerArt>
+      </ContentItem>
+      <track>Antenne ChilloutstreamUrl=https://stream.antenne.de/chillout/stream/aacp</track>
+      <artist />
+      <album />
+      <stationName>Antenne ChilloutstreamUrl=https://stream.antenne.de/chillout/stream/aacp</stationName>
+      <art artImageStatus="SHOW_DEFAULT_IMAGE" />
+      <playStatus>PLAY_STATE</playStatus>
+      <streamType>RADIO_STREAMING</streamType>
+    </nowPlaying>
+  </nowPlayingUpdated>
+</updates>
+```
+
+
 # Select (LOCAL_MUSIC)
 
 The `/select` service selects new media content to play on the device.
