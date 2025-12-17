@@ -2476,20 +2476,21 @@ _Figure 1c - Service Websocket Update Event_
 ```
 <updates deviceID="1004567890AA">
   <nowPlayingUpdated>
+  <nowPlayingUpdated>
     <nowPlaying deviceID="9070658C9D4A" source="LOCAL_INTERNET_RADIO" sourceAccount="">
-      <ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="http://contentapi.gmuth.de/station.php?name=Antenne%20ChilloutstreamUrl=https://stream.antenne.de/chillout/stream/aacp" sourceAccount="" isPresetable="false">
+      <ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="http://contentapi.gmuth.de/station.php?name=Antenne%20Chillout&amp;streamUrl=https://stream.antenne.de/chillout/stream/aacp" sourceAccount="" isPresetable="false">
         <itemName>Antenne Chillout</itemName>
         <containerArt>https://www.radio.net/300/antennechillout.png?version=7fddbc7d3f37557ad3291d66fff40f323e1779d6</containerArt>
       </ContentItem>
-      <track>Antenne ChilloutstreamUrl=https://stream.antenne.de/chillout/stream/aacp</track>
+      <track>Antenne Chillout</track>
       <artist />
       <album />
-      <stationName>Antenne ChilloutstreamUrl=https://stream.antenne.de/chillout/stream/aacp</stationName>
+      <stationName>Antenne Chillout</stationName>
       <art artImageStatus="SHOW_DEFAULT_IMAGE" />
       <playStatus>PLAY_STATE</playStatus>
       <streamType>RADIO_STREAMING</streamType>
     </nowPlaying>
-  </nowPlayingUpdated>
+  </nowPlayingUpdated>  
 </updates>
 ```
 
