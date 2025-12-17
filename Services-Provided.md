@@ -1000,7 +1000,7 @@ data:
   is_presetable: true
 ```
 
-#### Example YAML - LOCAL_INTERNET_RADIO
+#### Example YAML - LOCAL_INTERNET_RADIO (streamUrl format)
 ```
 # play local internet radio station content.
 action: soundtouchplus.play_contentitem
