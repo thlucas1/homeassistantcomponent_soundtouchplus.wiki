@@ -999,6 +999,21 @@ data:
   container_art: http://192.168.1.1:8085/v1/albums/983/image?_=1&amp;w=62
   is_presetable: true
 ```
+
+#### Example YAML - LOCAL_INTERNET_RADIO
+```
+# play local internet radio station content.
+action: soundtouchplus.play_contentitem
+data:
+  entity_id: media_player.soundtouch_10
+  name: Antenne Chillout Radio
+  source: LOCAL_INTERNET_RADIO
+  item_type: stationurl
+  location: http://contentapi.gmuth.de/station.php?name=Antenne%20Chillout&amp;streamUrl=https://stream.antenne.de/chillout/stream/aacp
+  container_art: https://www.radio.net/300/antennechillout.png?version=7fddbc7d3f37557ad3291d66fff40f323e1779d6
+  is_presetable: false
+```
+
 #### Example YAML - NAS
 ```
 # play music library on NAS content.
