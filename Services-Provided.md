@@ -1009,7 +1009,7 @@ data:
   name: Antenne Chillout Radio
   source: LOCAL_INTERNET_RADIO
   item_type: stationurl
-  location: http://contentapi.gmuth.de/station.php?name=Antenne%20Chillout&amp;streamUrl=https://stream.antenne.de/chillout/stream/aacp
+  location: http://contentapi.gmuth.de/station.php?name=Antenne%20Chillout&streamUrl=https://stream.antenne.de/chillout/stream/aacp
   container_art: https://www.radio.net/300/antennechillout.png?version=7fddbc7d3f37557ad3291d66fff40f323e1779d6
   is_presetable: false
 ```

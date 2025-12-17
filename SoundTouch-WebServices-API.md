@@ -2462,7 +2462,7 @@ http://192.168.1.131:8090/select
 ```
 _Figure 1a - Service Request, POST Body_
 ```
-<ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="http://contentapi.gmuth.de/station.php?name=Antenne%20Chillout&streamUrl=https://stream.antenne.de/chillout/stream/aacp" isPresetable="false">
+<ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="http://contentapi.gmuth.de/station.php?name=Antenne%20Chillout&amp;streamUrl=https://stream.antenne.de/chillout/stream/aacp" isPresetable="false">
   <itemName>Antenne Chillout</itemName>
   <containerArt>https://www.radio.net/300/antennechillout.png?version=7fddbc7d3f37557ad3291d66fff40f323e1779d6</containerArt>
 </ContentItem>
