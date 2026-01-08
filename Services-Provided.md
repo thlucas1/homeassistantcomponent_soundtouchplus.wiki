@@ -750,7 +750,7 @@ The maximum number of items to keep in the cache is configured in the SoundTouch
 
 The returned list is sorted by `@createdOn` date descending.
 
-Note that the device must support websockets in order to update the recent list cache - not all Bose devices support websockets.  The [`soundtouchplus_websockets_enabled`](Media-Player-Service-Enhancements/#state-custom-variables) custom state variable contains whether websockets are supported for a device or not.
+Note that the device must support websockets in order to update the recent list cache - not all Bose devices support websockets.  The [`soundtouchplus_websockets_enabled`](./Media-Player-Service-Enhancements.md/#state-custom-variables) custom state variable contains whether websockets are supported for a device or not.
 
 This service will return service response data.
 
