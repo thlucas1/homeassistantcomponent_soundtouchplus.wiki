@@ -74,7 +74,7 @@ _Figure 3b - SpotifyPlus Integration Selection_
 
 
 ### Recently Played Cache Max Items
-This integer specifies the maximum number of items to store in the recently played list cache; older items are automatically removed from the cache once the maximum number of items has been reached.  A value of 1 is assigned if the value is less than 1.
+This integer specifies the maximum number of items to store in the recently played list cache; older items are automatically removed from the cache once the maximum number of items has been reached.  A value of 1 is assigned if the value is less than 1.  Note that the recently played list cache is not the same as the Bose device recent list.
 
 For more information about recently played list cache, please refer to the [Get Recent List Cache](./Services-Provided/#get-recent-list-cache) documentation.
 

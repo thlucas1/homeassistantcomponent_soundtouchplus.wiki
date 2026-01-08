@@ -742,13 +742,15 @@ recents:
 # Get Recent List Cache
 Retrieves the cached list of recently played items that are stored on the file system.
 
-This feature overcomes the issue with the device recent list processing where the cover art url's are removed from the list.  Note that the cached recent list could be different than the device recent list, as the cache is a function of the underlying BoseSoundTouchApi and NOT the physical SoundTouch device; e.g. items played on the device outside of this API will not be stored in the cache.
+This feature overcomes the issue with the device recent list processing where the cover art url's are removed from the list.  Note that the cached recent list could be different than the device recent list, as the cache is a function of the underlying BoseSoundTouchApi and NOT the physical SoundTouch device; e.g. items played on the device outside of this API will not be stored in the cache.  
 
 The cache is stored to the local file system each time an item is added to the cache.  The file is located in the Home Assistant configuration directory structure, specifically in the `/config/www/soundtouchplus/recently_played_cache_<DEVICE_ID>.xml` location, where DEVICE_ID is the SoundTouch device identifier (e.g. `recently_played_cache_9030618C7D4C.xml`).
 
 The maximum number of items to keep in the cache is configured in the SoundTouchPlus device configuration options.  Older items are automatically removed from the cache once the maximum number of items has been reached.
 
 The returned list is sorted by `@createdOn` date descending.
+
+Note that the device must support websockets in order to update the recent list cache - not all Bose devices support websockets.  The [`soundtouchplus_websockets_enabled`](./Media-Player-Service-Enhancements/#state-custom-variables) custom state variable contains whether websockets are supported for a device or not.
 
 This service will return service response data.
 
