@@ -3318,6 +3318,10 @@ _Figure 1c - Service Websocket Update Event_
   </volumeUpdated>
 </updates>
 ```
+_Figure 1 - Service Request (curl)_
+```
+curl -X POST http://192.168.1.131:8090/volume -H "Content-Type: text/xml; charset=utf-8" -d "<volume>15</volume>"
+```
 
 
 # Wireless - Add Wireless Profile
