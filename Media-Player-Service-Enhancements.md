@@ -445,8 +445,8 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
 - `stp_nowplaying_image_url`: string
   Url of the nowplaying image if one is present; otherwise, None.
 - `stp_nowselection_id`: string
-  Preset Id (0-6) of the preset button that was selected.  This value will be zero (0) if a non-preset entry was selected (e.g. BLUETOOTH, AUXIN, etc).  
-  Note that empty preset slots will NOT fire the nowSelectionUpdated websocket event, which in turn will not update the `stp_nowselection_id` and `stp_nowselection_dateutc` state variables.  This variable will not be updated if websockets are disabled / not available.
+  Preset Id (0-6) of the preset (or source) button that was selected.  This value will be zero (0) if a non-preset entry was selected (e.g. BLUETOOTH, AUXIN, etc).  
+  Note that empty preset slots will NOT fire the nowSelectionUpdated websocket event, which in turn will not update the `stp_nowselection_x` state variables.  This variable will not be updated if websockets are disabled / not available.
 - `stp_nowselection_dateutc`: string
   Date and time (in epoch format) of when the selection update event took place.
   This variable will not be updated if websockets are disabled / not available.
