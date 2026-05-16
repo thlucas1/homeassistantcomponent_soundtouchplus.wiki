@@ -33,7 +33,7 @@ Enter the port number that the SoundTouch WebSocket API server uses to communica
 
 Enabling websocket support (with a value of 8080) is more efficient, as the device will send status updates to the integration when something changes (e.g. volume level, now playing media content status, preset updates, and many more).  
 
-Disabling websocket support (with a value of 0) is inefficient, as it causes the integration to manually poll the device every 10 seconds for ALL status updates.  
+Disabling websocket support (with a value of 0) is inefficient, as it causes the integration to manually poll the device every 10 seconds for ALL status updates.   This will also disable event detection for the detection of Preset button presses, and bypass updating related state variables.
 
 ### WebSocket Ping Interval
 Enter the ping interval (in seconds) used to keep the websocket connection alive, or a value of zero to disable ping intervals.  If enabled (e.g. not zero), the value must be in the range of 30 (seconds) to 3600 (60 minutes).  It is recommended that you disable websocket pings, unless you have network issues that require it.
