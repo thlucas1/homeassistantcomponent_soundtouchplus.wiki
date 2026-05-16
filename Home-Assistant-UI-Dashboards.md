@@ -7,6 +7,7 @@ The following dashboards are useful to me in my environment, so I thought I woul
 * [SoundTouch Preset List](#preset-list)
 * [SoundTouch Music Service - Pandora List](#music-service---pandora-list)
 * [SoundTouch Recently Played List](#recently-played-list)
+* [SoundTouch NowSelected Preset Button Event Handler Example](#soundtouch-nowselected-preset-button-event-handler-example)
 
 ## SoundTouchPlus Card
 The `SoundTouchPlus-Card` custom card adds Home Assistant front-end support for the SoundTouchPlus integration.
@@ -709,3 +710,166 @@ Or if you prefer a button type of look without cover art images, replace the `pi
 ### No Image File
 Save the following to the `\config\www\images\soundtouchplus_no_image.png` location.  This image will be displayed for grid items that do not have cover art assigned.  
 <img src="images/HAUIDashboards/soundtouchplus_no_image.png?v01_20240225">   
+
+
+## SoundTouch NowSelected Preset Button Event Handler Example
+
+Overrides SoundTouch device input selections via an automation scripts, for devices that support websocket notifications (e.g. ST-10, etc).  
+
+__NOTE__  - _This automation will not trigger if websockets are disabled / not supported on the SoundTouch device._
+
+This will allow you to override preset selections via the automation, or even trigger scripts when a specific input selection is made on the physical SoundTouch device.  
+
+### How it Works
+When an input selection update is made on the SoundTouch device, the websocket interface will raise a `nowSelectionUpdated` event to notify interested parties that the input selection is changing.  The input selection update is only triggered by pressing a physical input selection button on the device (e.g. Prefix 1-6, AUX IN, BLUETOOTH, etc).  Also, the Prefix 1-6 buttons MUST have a preset previously stored in the slot - empty prefixes DO NOT raise a `nowSelectionUpdated` event!
+
+As of v1.0.174, the SoundTouchPlus integration listens for the `nowSelectionUpdated` event and updates the following state attributes:
+- `stp_nowselection_id`: int
+  Preset Id (0-6) of the preset (or source) button that was selected.  This value will be zero (0) if a non-preset entry was selected (e.g. BLUETOOTH, AUXIN, etc).  
+  Note that empty preset slots will NOT fire the nowSelectionUpdated websocket event, which in turn will not update the `stp_nowselection_x` state variables.  This variable will not be updated if websockets are disabled / not available.
+- `stp_nowselection_dateutc`: string
+  Date and time (in epoch format) of when the selection update event took place.
+  This variable will not be updated if websockets are disabled / not available.
+- `stp_nowselection_source`: string
+  Source that was selected when the selection update event took place.
+  This variable will not be updated if websockets are disabled / not available.
+
+The automation is triggered when the `stp_nowselection_dateutc` state attribute changes.  It then evaluates which input / preset button was pressed, and takes the appropriate action
+
+### Limitations
+- Prefix 1-6 buttons MUST have a preset previously stored in the slot - empty prefixes DO NOT raise a `nowSelectionUpdated` event.
+- The `stp_nowselection_x` variables will not be updated if websockets are disabled / not available on the device.
+
+### Automation YAML
+The following can be pasted into a new integration YAML editor.
+
+You will need to make the following changes to the yaml:
+- change `media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID` to your SoundTouch device entity_id (e.g. `media_player.familyroom_soundbar`)
+
+```
+alias: SoundTouch NowSelected Preset Button Event Handler Example
+description: >-
+  Bose SoundTouch Button Now Selected Button Event Handler Intercepts a Bose
+  SoundTouch input selection button press that occurs on the  specified device. 
+  This restores Bose SoundTouch Preset behavior for music services that Bose
+  still supports (Spotify, Pandora, DLNA, etc).  It also allows the Bose Prefix
+  buttons to be used for other automation purposes. Note that state attribute
+  changes will not be detected for empty Presets. Note that state attribute
+  changes will not be detected if websocket functionality is disabled, or is not
+  supported by the device.
+triggers:
+  - alias: SoundTouch Device Selection Changes (Prefix, AuxIn, Bluetooth, etc)
+    entity_id: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+    attribute: stp_nowselection_dateutc
+    trigger: state
+conditions: []
+actions:
+  - variables:
+      selected_id: "{{ state_attr('media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID', 'stp_nowselection_id') }}"
+      selected_source: "{{ state_attr('media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID', 'stp_nowselection_source') }}"
+      media_player_target: media_player.YOUR_SOUNDTOUCH_DEVICE_ENTITY_ID
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ selected_id == 1 }}"
+        sequence:
+          - action: soundtouchplus.play_contentitem
+            data:
+              name: Playlist Daily Mix 1
+              location: spotify:playlist:37i9dQZF1E39vTG3GurFPW
+              source: SPOTIFY
+              source_account: YOUR_SPOTIFY_LOGONID_VALUE
+              item_type: uri
+              container_art: >-
+                https://dailymix-images.scdn.co/v2/img/ab6761610000e5ebcd3f796bd7ea49ed7615a550/1/en/default
+              is_presetable: true
+              entity_id: "{{ media_player_target }}"
+        alias: When Preset Button 1 is selected (Play Spotify Playlist)
+      - conditions:
+          - condition: template
+            value_template: "{{ selected_id == 2 }}"
+        sequence:
+          - action: soundtouchplus.play_contentitem
+            data:
+              name: Zach Williams Radio
+              location: "126740707481236361"
+              source: PANDORA
+              source_account: YOUR_PANDORA_ACCOUNT_VALUE
+              container_art: >-
+                https://content-images.p-cdn.com/images/68/88/0d/fb/aed34095a11118d2aa7b02a2/_500W_500H.jpg
+              is_presetable: true
+              entity_id: "{{ media_player_target }}"
+        alias: When Preset Button 2 is selected (Play Pandora Station)
+      - conditions:
+          - condition: template
+            value_template: "{{ selected_id == 3 }}"
+        sequence:
+          - action: soundtouchplus.play_contentitem
+            data:
+              name: Test3 Local Internet Radio
+              location: http://homeassistantvm:8123/local/soundtouchplus/test.m3u
+              source: LOCAL_INTERNET_RADIO
+              source_account: ""
+              item_type: stationurl
+              container_art: ""
+              is_presetable: false
+              entity_id: "{{ media_player_target }}"
+        alias: When Preset Button 3 is selected (Play Local HTTP Media)
+      - conditions:
+          - condition: template
+            value_template: "{{ selected_id == 4 }}"
+        sequence:
+          - action: light.toggle
+            metadata: {}
+            target:
+              entity_id: light.office
+        alias: When Preset Button 4 is selected (Toggle Light)
+      - conditions:
+          - condition: template
+            value_template: "{{ selected_id == 5 }}"
+        sequence:
+          - action: soundtouchplus.play_url
+            data:
+              url: >-
+                http://192.168.1.2:8096/Audio/c72cd63a2fb33bfafad841f130a1eda3/universal?UserId=737d8e7ee4d041108ec052757dd6a6c7&DeviceId=8ee021ed862683f168237279fd5e894a&MaxStreamingBitrate=140000000&AudioCodec=mp3&api_key=2d926eaa5e274cf6a7ee20802c25cffd
+              artist: Greatest Hits Radio
+              album: 70's Classic Hits
+              track: ghr70s.aac
+              entity_id: "{{ media_player_target }}"
+        alias: When Preset Button 5 is selected (Play Jellyfin URL)
+      - conditions:
+          - condition: template
+            value_template: "{{ selected_id == 6 }}"
+        sequence:
+          - action: soundtouchplus.play_url_dlna
+            data:
+              url: >-
+                http://192.168.1.2:8096/dlna/audio/2d643595-e001-751f-e83c-d8b89a290d38/stream.mp3?MediaSourceId=2d643595e001751fe83cd8b89a290d38
+              artist: Eve 6
+              album: Eve 6 (debut album)
+              track: Open Road Song
+              art_url: https://i.scdn.co/image/ab67616d0000b273859d6607e67a7bea86f9e924
+              update_now_playing_status: true
+              delay: 1
+              entity_id: "{{ media_player_target }}"
+        alias: When Preset Button 6 is selected (Play Jellyfin URL DLNA)
+      - conditions:
+          - condition: template
+            value_template: "{{ selected_id == 0 and selected_source == 'BLUETOOTH' }}"
+        sequence:
+          - action: light.toggle
+            metadata: {}
+            target:
+              entity_id: light.office
+        alias: When BLUETOOTH Button is selected (Light Toggle)
+      - conditions:
+          - condition: template
+            value_template: "{{ selected_id == 0 and selected_source == 'AUX' }}"
+        sequence:
+          - action: light.toggle
+            metadata: {}
+            target:
+              entity_id: light.office
+        alias: When AUX Button is selected (Light Toggle)
+mode: single
+```
