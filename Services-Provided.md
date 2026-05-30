@@ -24,6 +24,8 @@ The following custom services are provided by this integration.
 * [Play TTS Message](#play-tts-message)
 * [Play URL DLNA](#play-url-dlna)
 * [Play URL Notification](#play-url-notification)
+* [Preset Remove](#preset-remove)
+* [Preset Store](#preset-store)
 * [Reboot Device](#reboot-device)
 * [Remote Keypress](#remote-keypress)
 * [Set Audio DSP Controls](#set-audio-dsp-controls)
@@ -987,6 +989,22 @@ All parameters are required unless otherwise noted.
 - `container_art` - A direct link to the container art (if present).
 - `is_presetable` - true if this item can be saved as a Preset; otherwise, false.
 
+#### Helpful Links
+Use the following Radio Station Browser links to find streamable radio content for the `LOCAL_INTERNET_RADIO` source ([see YAML example below](#example-yaml---local_internet_radio-streamurl-format)).  
+- https://www.radio-browser.info/search?page=1&order=clickcount&reverse=true&hidebroken=true&-name=KLOVE
+- https://fmstream.org/index.php?s=KLOVE
+- https://simplesmartradio.com/search/?q=KLOVE&protocol=any
+- https://directory.shoutcast.com/Search
+
+Bose SoundTouch supports the following file formats and bit rates:
+- MP3: 8 kbit/s ~ 320 kbit/s  
+- AAC: 24 kbit/s ~ 128 kbit/s  
+- HE-AAC: 48 kbit/s ~ 64 kbit/s  
+- WMA: 8 kbit/s ~ 329 kbit/s  
+- Vorbis: 32 kbit/S ~ 500 kbit/s  
+- FLAC: VBR: 0bit/s ~ 1.4 Mbit/s, up to CD quality (2 channels / 48 kHz / 16 bit)  
+- ALAC: 300 kbit/s ~ 5 Mbit/s, HD (2 channels / 96 kHz / 32 bit)
+
 #### Example YAML - DLNA
 ```
 # play dlna local music content.
@@ -1003,17 +1021,20 @@ data:
 ```
 
 #### Example YAML - LOCAL_INTERNET_RADIO (streamUrl format)
+This example uses the `?bosetype=play_url_dlna` querystring parameter to force the stream to play via the [Play Url DLNA service](#play-url-dlna).  This parameter is required since the shutdown of the Bose SoundTouch cloud services.  Note that only `http://` url's are supported at this time.
 ```
 # play local internet radio station content.
 action: soundtouchplus.play_contentitem
 data:
   entity_id: media_player.soundtouch_10
-  name: Antenne Chillout Radio
+  name: K-LOVE 90's Radio
   source: LOCAL_INTERNET_RADIO
   item_type: stationurl
-  location: http://contentapi.gmuth.de/station.php?name=Antenne%20Chillout&streamUrl=https://stream.antenne.de/chillout/stream/aacp
-  container_art: https://www.radio.net/300/antennechillout.png?version=7fddbc7d3f37557ad3291d66fff40f323e1779d6
-  is_presetable: false
+  location: >-
+    http://maestro.emfcdn.com/stream_for/k-love-90s/airable/aac?bosetype=play_url_dlna
+  container_art: >-
+    https://cdn-profiles.tunein.com/s309605/images/logod.png?t=637986891960000000
+  is_presetable: true
 ```
 
 #### Example YAML - NAS
@@ -1140,6 +1161,7 @@ data:
   is_presetable: true
 ```
 #### Example YAML - TuneIn
+Note that TUNEIN Music Service support was disabled with shutdown of the Bose SoundTouch cloud services in May 2026.  This might still work for open-source cloud replacement solutions, but is not guarenteed.
 ```
 # play tunein radio station content.
 action: soundtouchplus.play_contentitem
@@ -1351,6 +1373,55 @@ data:
     http://homeassistant.local:8123/media/local/06%20Flawless.mp3?authSig=xxxx
   volume_level: 0
   get_metadata_from_url_file: true
+```
+
+
+# Preset Remove
+Removes the preset at the specified preset id.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `preset_id` - Preset ID to remove (1-6).
+
+#### Example YAML
+```
+# remove preset number 2 from the device.
+action: soundtouchplus.preset_remove
+data:
+  entity_id: media_player.soundtouch_10
+  preset_id: 2
+```
+
+
+# Preset Store
+Stores the given Preset information to the device's list of presets.
+
+#### Parameters
+All parameters are required unless otherwise noted.
+- `entity_id` - Entity ID of the SoundTouchPlus device that will process the request.
+- `preset_id` - Preset ID to store (1-6).
+- `name` - Name of the content item (e.g. `K-LOVE 90's Radio`).
+- `source` - (optional) Source to select to play the content; the value is case-sensitive, and should normally be UPPER case (e.g. `LOCAL_INTERNET_RADIO`).
+- `source_account` - (optional) Source account this content item is played with.  Default is none.
+- `item_type` - (optional) Type of content item to play; the value is case-sensitive, and should normally be lower case (e.g. `stationurl`).
+- `location` - (optional) A direct link to the media content that will be played. Add the `bosetype=play_url_dlna` querystring argument to force the location to play via the play_url_dlna service (e.g. `http://maestro.emfcdn.com/stream_for/k-love-90s/airable/aac?bosetype=play_url_dlna`).
+- `container_art` - (optional) A direct link to the container art, if present (e.g. `https://cdn-profiles.tunein.com/s309605/images/logod.png?t=637986891960000000`).
+
+#### Example YAML
+```
+# store preset number 2 information to the device.
+action: soundtouchplus.preset_store
+data:
+  entity_id: media_player.soundtouch_10
+  preset_id: 2
+  name: K-LOVE 90's Radio
+  source: LOCAL_INTERNET_RADIO
+  item_type: stationurl
+  location: >-
+    http://maestro.emfcdn.com/stream_for/k-love-90s/airable/aac?bosetype=play_url_dlna
+  container_art: >-
+    https://cdn-profiles.tunein.com/s309605/images/logod.png?t=637986891960000000
 ```
 
 

@@ -721,7 +721,7 @@ __NOTE__  - _This automation will not trigger if websockets are disabled / not s
 This will allow you to override preset selections via the automation, or even trigger scripts when a specific input selection is made on the physical SoundTouch device.  
 
 ### How it Works
-When an input selection update is made on the SoundTouch device, the websocket interface will raise a `nowSelectionUpdated` event to notify interested parties that the input selection is changing.  The input selection update is only triggered by pressing a physical input selection button on the device (e.g. Prefix 1-6, AUX IN, BLUETOOTH, etc).  Also, the Prefix 1-6 buttons MUST have a preset previously stored in the slot - empty prefixes DO NOT raise a `nowSelectionUpdated` event!
+When an input selection update is made on the SoundTouch device, the websocket interface will raise a `nowSelectionUpdated` event to notify interested parties that the input selection is changing.  The input selection update is only triggered by pressing a physical input selection button on the device (e.g. Prefix 1-6, AUX IN, BLUETOOTH, etc) or the remote control.  Also, the Prefix 1-6 buttons MUST have a preset previously stored in the slot - empty prefixes DO NOT raise a `nowSelectionUpdated` event.
 
 As of v1.0.174, the SoundTouchPlus integration listens for the `nowSelectionUpdated` event and updates the following state attributes:
 - `stp_nowselection_id`: int
