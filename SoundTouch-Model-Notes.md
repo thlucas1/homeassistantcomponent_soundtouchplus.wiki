@@ -74,7 +74,7 @@ TODO
 - does not support recent list caching of played content, as websocket support is not supported.
 
 ### Links (ST-20)
-- [Owners Guide](https://assets.bose.com/content/dam/Bose_DAM/Web/consumer_electronics/global/products/speakers/soundtouch_20_seriesiii_wireless_music_system/pdf/801086_og_soundtouch-20-wireless-music-system-bundle_en.pdf)
+- [Owners Guide](https://assets.bosecreative.com/m/49f9dd867fe30256/original/OG_ST20II-30II-SPEAKERWIRELESS_enUS.pdf)
 - [Care and Maintenance](https://www.bose.co.uk/en_gb/support/guides/articles/productCode/soundtouch_20/guides.html?category=Care%20and%20maintenance)
 - [Repair](https://support.bose.com/s/repair-and-replacement-request?language=en_US)
 - [Troubleshooting](https://support.bose.com/s/how-to-page?prodId=01t8c00000OydOQAAZ&type=Troubleshooting&category=sound&index=0&language=en_US)
