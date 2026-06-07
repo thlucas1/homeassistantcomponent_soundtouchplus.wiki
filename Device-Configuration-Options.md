@@ -31,6 +31,8 @@ Enter the port number that the SoundTouch WebServices API server listens on for 
 ### WebSocket Port
 Enter the port number that the SoundTouch WebSocket API server uses to communicate device status to interested parties.  This is hard-coded by the manufacturer, and is usually 8080.  You can also specify a value of zero (0) to disable websocket support.  
 
+Some Bose models support websockets even though `wsapiproxy=false` is reported in the capabilities (e.g. Bose Wave SoundTouch).  The user must disable websocket support if their device does not support websocket notifications.
+
 Enabling websocket support (with a value of 8080) is more efficient, as the device will send status updates to the integration when something changes (e.g. volume level, now playing media content status, preset updates, and many more).  
 
 Disabling websocket support (with a value of 0) is inefficient, as it causes the integration to manually poll the device every 10 seconds for ALL status updates.   This will also disable event detection for the detection of Preset button presses, and bypass updating related state variables.

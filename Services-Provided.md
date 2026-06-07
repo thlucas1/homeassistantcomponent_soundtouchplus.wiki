@@ -1415,13 +1415,13 @@ action: soundtouchplus.preset_store
 data:
   entity_id: media_player.soundtouch_10
   preset_id: 2
-  name: K-LOVE 90's Radio
+  name: K-LOVE Radio
   source: LOCAL_INTERNET_RADIO
   item_type: stationurl
   location: >-
-    http://maestro.emfcdn.com/stream_for/k-love-90s/airable/aac?bosetype=play_url_dlna
+    http://maestro.emfcdn.com/stream_for/k-love/iheart/aac?bosetype=play_url_dlna
   container_art: >-
-    https://cdn-profiles.tunein.com/s309605/images/logod.png?t=637986891960000000
+    https://cdn-profiles.tunein.com/s33828/images/logod.png?t=637986894890000000
 ```
 
 
