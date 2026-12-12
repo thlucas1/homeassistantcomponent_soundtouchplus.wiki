@@ -444,6 +444,10 @@ The following custom state variables have been added (see [_Figure 1_](#state-en
   type (e.g. model number) of the device (e.g. "SoundTouch 10", "SoundTouch 300", "Cinemate", etc).
 - `stp_nowplaying_image_url`: string
   Url of the nowplaying image if one is present; otherwise, None.
+- `stp_nowplaying_isratingenabled`: true / false  
+  true if the current source content has been marked as rated; otherwise, False.  Note that not all sources support ratings.  AFAIK, only Pandora supports this feature.
+- `stp_nowplaying_rating`: string  
+  current rating value, if the current source content has been marked as rated.  Note that not all sources support ratings.  AFAIK, only Pandora supports this feature.
 - `stp_nowselection_id`: int
   Preset Id (1-6) of the preset button that was selected.  This value will be zero (0) if a non-preset button was selected (e.g. BLUETOOTH, AUXIN, etc).  
   Note that empty preset slots will NOT fire the nowSelectionUpdated websocket event, which in turn will not update the `stp_nowselection_x` state variables.  This variable will not be updated if websockets are disabled / not available.
