@@ -1457,6 +1457,35 @@ All parameters are required unless otherwise noted.
 - `key_id` - SoundTouch remote control key identifier. 
 - `key_state` - SoundTouch remote control key state.  Most key identifiers will use 'both' for state; the 'PRESET_n' key identifiers use 'press' to store a preset, and 'release' to select (or play) a preset.
 
+The following `key_id` values are available:
+- ADD_FAVORITE
+- AUX_INPUT
+- BOOKMARK
+- MUTE
+- NEXT_TRACK
+- PAUSE
+- PLAY
+- PLAY_PAUSE
+- POWER
+- PRESET_1
+- PRESET_2
+- PRESET_3
+- PRESET_4
+- PRESET_5
+- PRESET_6
+- PREV_TRACK
+- REMOVE_FAVORITE
+- REPEAT_ALL
+- REPEAT_OFF
+- REPEAT_ONE
+- SHUFFLE_OFF
+- SHUFFLE_ON
+- STOP
+- THUMBS_DOWN
+- THUMBS_UP
+- VOLUME_DOWN
+- VOLUME_UP
+
 #### Example YAML
 ```
 # press the mute button.
